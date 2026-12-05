@@ -787,6 +787,12 @@ def after_any_app_install(app_name: str):
 		return
 	if getattr(frappe.flags, "omnexa_suppress_after_app_workspace_sync", False):
 		return
+	try:
+		from omnexa_core.omnexa_core.activity_manifest import sync_activity_manifests
+
+		sync_activity_manifests(app_name)
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: activity manifest sync")
 	run_workspace_desk_sync()
 
 
@@ -829,6 +835,12 @@ def after_migrate():
 	ensure_omnexa_roles()
 	apply_default_branding()
 	run_site_hardening_after_app_changes()
+	try:
+		from omnexa_core.omnexa_core.activity_manifest import sync_activity_manifests
+
+		sync_activity_manifests()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: activity manifest sync")
 
 
 def run_site_hardening_after_app_changes():

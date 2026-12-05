@@ -1,0 +1,198 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"autoname": "field:app_slug",
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"engine": "InnoDB",
+	"field_order": [
+		"activity",
+		"app_slug",
+		"version",
+		"status",
+		"classification_section",
+		"parent_category",
+		"business_sector",
+		"sidebar_sector",
+		"dependencies_section",
+		"required_apps",
+		"optional_apps",
+		"shared_services",
+		"content_section",
+		"company_activities",
+		"workspaces",
+		"capabilities",
+		"governance_section",
+		"uninstall_group",
+		"data_retention_policy",
+		"manifest_json",
+		"sync_section",
+		"last_synced_on"
+	],
+	"fields": [
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "app_slug",
+			"fieldtype": "Data",
+			"label": "App Slug",
+			"reqd": 1,
+			"unique": 1,
+			"in_list_view": 1,
+			"description": "Installed Frappe app that owns this manifest."
+		},
+		{
+			"fieldname": "version",
+			"fieldtype": "Data",
+			"label": "Manifest Version",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Active\nDisabled",
+			"default": "Active",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "classification_section",
+			"fieldtype": "Section Break",
+			"label": "Classification"
+		},
+		{
+			"fieldname": "parent_category",
+			"fieldtype": "Data",
+			"label": "Parent Category"
+		},
+		{
+			"fieldname": "business_sector",
+			"fieldtype": "Data",
+			"label": "Business Sector"
+		},
+		{
+			"fieldname": "sidebar_sector",
+			"fieldtype": "Data",
+			"label": "Sidebar Sector"
+		},
+		{
+			"fieldname": "dependencies_section",
+			"fieldtype": "Section Break",
+			"label": "Dependencies"
+		},
+		{
+			"fieldname": "required_apps",
+			"fieldtype": "Small Text",
+			"label": "Required Apps",
+			"description": "JSON array of required app slugs."
+		},
+		{
+			"fieldname": "optional_apps",
+			"fieldtype": "Small Text",
+			"label": "Optional Apps",
+			"description": "JSON array of optional app slugs."
+		},
+		{
+			"fieldname": "shared_services",
+			"fieldtype": "Small Text",
+			"label": "Shared Services",
+			"description": "JSON array of shared platform services used (accounting, einvoice, edms, ...)."
+		},
+		{
+			"fieldname": "content_section",
+			"fieldtype": "Section Break",
+			"label": "Content"
+		},
+		{
+			"fieldname": "company_activities",
+			"fieldtype": "Small Text",
+			"label": "Company Activity Labels",
+			"description": "JSON array of Company.business_activity Select labels this manifest satisfies."
+		},
+		{
+			"fieldname": "workspaces",
+			"fieldtype": "Small Text",
+			"label": "Workspaces",
+			"description": "JSON array of workspace names owned by this activity."
+		},
+		{
+			"fieldname": "capabilities",
+			"fieldtype": "Small Text",
+			"label": "Capabilities",
+			"description": "JSON array of capability keys (boq, progress_billing, ...)."
+		},
+		{
+			"fieldname": "governance_section",
+			"fieldtype": "Section Break",
+			"label": "Governance"
+		},
+		{
+			"fieldname": "uninstall_group",
+			"fieldtype": "Data",
+			"label": "Uninstall Group"
+		},
+		{
+			"fieldname": "data_retention_policy",
+			"fieldtype": "Select",
+			"label": "Data Retention Policy",
+			"options": "archive\nretain\ndelete",
+			"default": "archive"
+		},
+		{
+			"fieldname": "manifest_json",
+			"fieldtype": "Code",
+			"label": "Manifest JSON",
+			"options": "JSON",
+			"read_only": 1,
+			"no_copy": 1
+		},
+		{
+			"fieldname": "sync_section",
+			"fieldtype": "Section Break",
+			"label": "Sync"
+		},
+		{
+			"fieldname": "last_synced_on",
+			"fieldtype": "Datetime",
+			"label": "Last Synced On",
+			"read_only": 1
+		}
+	],
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Core",
+	"name": "Activity Manifest",
+	"owner": "Administrator",
+	"permissions": [
+		{
+			"create": 1,
+			"delete": 1,
+			"email": 1,
+			"export": 1,
+			"print": 1,
+			"read": 1,
+			"report": 1,
+			"role": "System Manager",
+			"share": 1,
+			"write": 1
+		},
+		{
+			"read": 1,
+			"role": "All"
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 1
+}
