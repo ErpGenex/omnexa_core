@@ -12,6 +12,15 @@ class BranchActivity(Document):
 		self._validate_activity_active()
 		self._validate_unique()
 		self._validate_dates()
+		self._validate_partners_total()
+
+	def _validate_partners_total(self):
+		total = sum((row.share_percent_in_activity or 0) for row in (self.partners or []))
+		if total > 100:
+			frappe.throw(
+				_("Total partner share in this activity cannot exceed 100% (got {0}%).").format(total),
+				title=_("Validation"),
+			)
 
 	def _validate_branch_company(self):
 		branch_company = frappe.db.get_value("Branch", self.branch, "company")

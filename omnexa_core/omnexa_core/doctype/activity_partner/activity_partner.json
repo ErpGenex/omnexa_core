@@ -1,0 +1,53 @@
+{
+	"actions": [],
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"field_order": [
+		"partner",
+		"share_percent_in_activity",
+		"profit_share_percent",
+		"role_in_activity"
+	],
+	"fields": [
+		{
+			"fieldname": "partner",
+			"fieldtype": "Link",
+			"label": "Partner",
+			"options": "Company Partner",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "share_percent_in_activity",
+			"fieldtype": "Float",
+			"label": "Share % in Activity",
+			"description": "Ownership share of this partner within the activity's legal scope."
+		},
+		{
+			"fieldname": "profit_share_percent",
+			"fieldtype": "Float",
+			"label": "Profit Share %"
+		},
+		{
+			"fieldname": "role_in_activity",
+			"fieldtype": "Select",
+			"label": "Role in Activity",
+			"options": "\nPartner\nShareholder\nManager\nManaging Partner\nSilent Partner"
+		}
+	],
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"istable": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Core",
+	"name": "Activity Partner",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": []
+}

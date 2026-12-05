@@ -17,6 +17,8 @@
 		"status",
 		"effective_from",
 		"effective_to",
+		"partners_section",
+		"partners",
 		"notes"
 	],
 	"fields": [
@@ -95,6 +97,18 @@
 			"fieldname": "effective_to",
 			"fieldtype": "Date",
 			"label": "Effective To"
+		},
+		{
+			"fieldname": "partners_section",
+			"fieldtype": "Section Break",
+			"label": "Activity Partners"
+		},
+		{
+			"fieldname": "partners",
+			"fieldtype": "Table",
+			"label": "Partners",
+			"options": "Activity Partner",
+			"description": "Company partners with their share within this activity's legal scope."
 		},
 		{
 			"fieldname": "notes",

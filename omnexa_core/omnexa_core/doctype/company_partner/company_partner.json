@@ -1,0 +1,154 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"autoname": "format:{company}-{partner_name}",
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"engine": "InnoDB",
+	"field_order": [
+		"company",
+		"partner_section",
+		"partner_name",
+		"partner_type",
+		"role",
+		"nationality",
+		"identity_section",
+		"id_number",
+		"id_issue_date",
+		"id_expiry",
+		"ownership_section",
+		"share_percent",
+		"status",
+		"legal_docs",
+		"notes"
+	],
+	"fields": [
+		{
+			"fieldname": "company",
+			"fieldtype": "Link",
+			"label": "Company",
+			"options": "Company",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "partner_section",
+			"fieldtype": "Section Break",
+			"label": "Partner"
+		},
+		{
+			"fieldname": "partner_name",
+			"fieldtype": "Data",
+			"label": "Partner Name",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "partner_type",
+			"fieldtype": "Select",
+			"label": "Partner Type",
+			"options": "Individual\nCorporate",
+			"default": "Individual",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "role",
+			"fieldtype": "Select",
+			"label": "Role",
+			"options": "\nPartner\nShareholder\nManager\nManaging Partner",
+			"default": "Partner"
+		},
+		{
+			"fieldname": "nationality",
+			"fieldtype": "Data",
+			"label": "Nationality"
+		},
+		{
+			"fieldname": "identity_section",
+			"fieldtype": "Section Break",
+			"label": "Identity"
+		},
+		{
+			"fieldname": "id_number",
+			"fieldtype": "Data",
+			"label": "ID / Registration Number",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "id_issue_date",
+			"fieldtype": "Date",
+			"label": "ID Issue Date"
+		},
+		{
+			"fieldname": "id_expiry",
+			"fieldtype": "Date",
+			"label": "ID Expiry Date"
+		},
+		{
+			"fieldname": "ownership_section",
+			"fieldtype": "Section Break",
+			"label": "Ownership"
+		},
+		{
+			"fieldname": "share_percent",
+			"fieldtype": "Float",
+			"label": "Share %",
+			"description": "Ownership share within this company's legal entity."
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Active\nInactive\nSuspended",
+			"default": "Active",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "legal_docs",
+			"fieldtype": "Table",
+			"label": "Legal Documents",
+			"options": "Partner Legal Document"
+		},
+		{
+			"fieldname": "notes",
+			"fieldtype": "Small Text",
+			"label": "Notes"
+		}
+	],
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Core",
+	"name": "Company Partner",
+	"owner": "Administrator",
+	"permissions": [
+		{
+			"create": 1,
+			"delete": 1,
+			"email": 1,
+			"export": 1,
+			"print": 1,
+			"read": 1,
+			"report": 1,
+			"role": "System Manager",
+			"share": 1,
+			"write": 1
+		},
+		{
+			"read": 1,
+			"role": "HR Manager"
+		},
+		{
+			"read": 1,
+			"role": "Accounts Manager"
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 1
+}
