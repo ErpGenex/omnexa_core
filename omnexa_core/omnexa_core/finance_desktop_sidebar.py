@@ -32,6 +32,43 @@ def _drop_uninstalled_app_workspaces(pages: list) -> list:
 	return kept
 
 
+def _drop_uninstalled_module_workspaces(pages: list) -> list:
+	"""Drop workspaces whose ``module`` belongs to an app not installed on this site.
+
+	Ported from the former frappe.desk.desktop patch — keeps framework pristine
+	while preserving identical sidebar filtering (module -> Module Def -> app_name).
+	"""
+	try:
+		installed_apps = set(frappe.get_installed_apps(_ensure_on_bench=True) or [])
+		app_modules = getattr(frappe.local, "app_modules", None) or {}
+		installed_modules = {
+			frappe.scrub(module)
+			for app, modules in app_modules.items()
+			if app in installed_apps
+			for module in modules
+		}
+		module_app_names = {
+			d.name: d.app_name
+			for d in frappe.get_all("Module Def", fields=["name", "app_name"], ignore_permissions=True)
+		}
+	except Exception:
+		return pages
+
+	def _belongs(module) -> bool:
+		if not module:
+			return True
+		if frappe.scrub(module) in installed_modules:
+			return True
+		if module in module_app_names:
+			app_name = module_app_names[module]
+			# custom modules have no app_name; they don't belong to any app
+			return not app_name or app_name in installed_apps
+		# module does not resolve to any Module Def -> cannot belong to an installed app
+		return False
+
+	return [p for p in pages if _belongs(p.get("module"))]
+
+
 def _drop_empty_sector_groups(pages: list) -> list:
 	"""Sector group headers only stay while at least one child workspace is visible."""
 	try:
@@ -105,7 +142,9 @@ def filter_workspace_sidebar(result: dict) -> dict:
 	# Never list workspaces of apps that are not installed, and never show an
 	# empty sector group — a group stays only while it has at least one visible child.
 	pages = result.get("pages") or []
-	filtered = _drop_empty_sector_groups(_drop_uninstalled_app_workspaces(pages))
+	filtered = _drop_empty_sector_groups(
+		_drop_uninstalled_app_workspaces(_drop_uninstalled_module_workspaces(pages))
+	)
 	if len(filtered) != len(pages):
 		result = {**result, "pages": filtered}
 
