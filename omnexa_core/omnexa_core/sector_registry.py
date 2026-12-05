@@ -57,6 +57,10 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"parent_workspace": "Operations & Industry",
 		"workspaces": [
 			"Construction",
+			"Agriculture",
+			"Manufacturing",
+			"Trading",
+			"Car Rental",
 		],
 	},
 	"engineering_projects": {
@@ -71,6 +75,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 			"projects",
 			"Maintenance Core",
 			"Document Control",
+			"Engineering Consulting",
 		],
 	},
 	"real_estate": {
