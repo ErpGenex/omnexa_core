@@ -128,8 +128,13 @@ def scope_pqc(doctype: str | None, user: str | None = None) -> str:
 	return " AND ".join(parts)
 
 
-def validate_document_scope(doc, user: str | None = None) -> None:
-	"""Save-time check: reject documents carrying out-of-scope dimension values."""
+def validate_document_scope(doc, method=None, user: str | None = None) -> None:
+	"""Save-time check: reject documents carrying out-of-scope dimension values.
+
+	``method`` is the doc-event name injected by the hook composer (same
+	convention as ``branch_access.enforce_branch_access``); ``user`` may be
+	passed explicitly by internal callers.
+	"""
 	user = user or frappe.session.user
 	doctype = getattr(doc, "doctype", None)
 	if not doctype or doctype in _SCOPE_EXEMPT_DOCTYPES:
