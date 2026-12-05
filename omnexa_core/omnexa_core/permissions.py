@@ -8,6 +8,7 @@ from frappe.utils import get_table_name
 
 from omnexa_core.omnexa_core.activity_pqc import activity_permission_query_conditions
 from omnexa_core.omnexa_core.branch_access import permission_query_conditions_for_branch_field
+from omnexa_core.omnexa_core.org_scope import scope_pqc
 
 
 def global_branch_permission_query_conditions(user=None, doctype=None):
@@ -30,7 +31,7 @@ def global_branch_permission_query_conditions(user=None, doctype=None):
 	else:
 		branch_sql = ""
 
-	parts = [part for part in (branch_sql, activity_sql) if part]
+	parts = [part for part in (branch_sql, activity_sql, scope_pqc(doctype, user)) if part]
 	if not parts:
 		return ""
 	if len(parts) == 1:
