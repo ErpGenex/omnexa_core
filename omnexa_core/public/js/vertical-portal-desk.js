@@ -474,6 +474,14 @@ frappe.provide("omnexa_core.vertical_portal");
 
 	omnexa_core.vertical_portal.mountWorkcenter = function (wrapper, appName, opts) {
 		opts = opts || {};
+		if (window.omnexa_desk && omnexa_desk.mount) {
+			omnexa_desk.mount(wrapper, Object.assign({}, opts, {
+				app: appName,
+				callSpec: resolveWorkcenterCall(appName, opts),
+				pageTitle: opts.pageTitle || opts.title_en || opts.title_ar || __("Workcenter"),
+			}));
+			return;
+		}
 		const currentRoute = `/app/${frappe.get_route_str().replace(/ /g, "-")}`;
 		document.body.classList.add("omnexa-role-portal-active");
 		$(wrapper).closest(".page-container").addClass("omnexa-role-portal-page");
@@ -506,6 +514,16 @@ frappe.provide("omnexa_core.vertical_portal");
 	};
 
 	omnexa_core.vertical_portal.mountRoleDesk = function (wrapper, appName, roleKey) {
+		if (window.omnexa_desk && omnexa_desk.mount) {
+			omnexa_desk.mount(wrapper, {
+				app: appName,
+				role: true,
+				roleKey: roleKey,
+				pageTitle: __("Role Portal"),
+				callSpec: resolveContextCall(appName, roleKey),
+			});
+			return;
+		}
 		const currentRoute = `/app/${frappe.get_route_str().replace(/ /g, "-")}`;
 		const $mount = prepareMount(wrapper, __("Role Portal"));
 		$mount.html(`<div class="omnexa-portal-loading text-muted">${t("جاري التحميل...", "Loading...")}</div>`);

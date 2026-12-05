@@ -49,6 +49,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/demo_wizard.css",
 	"/assets/omnexa_core/css/sidebar_categories.css",
 	"/assets/omnexa_core/css/omnexa_navbar_scope.css",
+	"/assets/omnexa_core/css/omnexa-desk.css",
 ]
 app_include_js = [
 	"/assets/omnexa_core/js/frappe_ready_shim.js",
@@ -73,6 +74,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/branch_eta_signing.js",
 	"/assets/omnexa_core/js/desk_navbar_lang_activity.js",
 	"/assets/omnexa_core/js/desk_context_switcher.js",
+	"/assets/omnexa_core/js/omnexa-desk.js",
 	"/assets/omnexa_core/js/activity_menu_guard.js",
 	"/assets/omnexa_core/js/activity_sidebar_filter.js",
 	"/assets/omnexa_core/js/desk_clear_cache_logout.js",
