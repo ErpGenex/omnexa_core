@@ -407,6 +407,40 @@ PROJECTS_GENERIC_DESK = PROJECTS_DESK
 # --- ENTERPRISE SETTINGS (Operations → configuration reports; KPI/chart rows from control tower) ---
 SETTINGS_DESK: list[DeskSection] = [
 	(
+		"Company & organization",
+		[
+			("Company", "DocType", "Company", None),
+			("Branches", "DocType", "Branch", None),
+			("Activities", "DocType", "Activity", None),
+			("Global Defaults", "DocType", "Global Defaults", None),
+		],
+	),
+	(
+		"Chart of accounts & numbering",
+		[
+			("CoA Settings", "DocType", "CoA Settings", None),
+			("Account Numbering", "DocType", "COA Numbering Segment", None),
+			("Chart of Accounts", "DocType", "GL Account", None),
+			("Fiscal Years", "DocType", "Fiscal Year", None),
+		],
+	),
+	(
+		"Users & access",
+		[
+			("Users", "DocType", "User", None),
+			("Roles", "DocType", "Role", None),
+			("User Permissions", "DocType", "User Permission", None),
+			("Workflows", "DocType", "Workflow", None),
+		],
+	),
+	(
+		"System",
+		[
+			("System Settings", "DocType", "System Settings", None),
+			("Activity Log", "DocType", "Activity Log", None),
+		],
+	),
+	(
 		"Operations",
 		[
 			("Company Settings", "DocType", "Company", None),
