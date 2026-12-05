@@ -201,11 +201,16 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
 	"Settings": [
 		"Theme Manager",
+		"Theme 0426",
 		"Website",
 		"Build",
 		"Integrations",
 		"Integrations Hub",
 		"Tax Countries",
+		"Intelligence Core",
+		"Setup Intelligence",
+		"Reporting Compliance",
+		"N8N Bridge",
 	],
 	"Admin": [
 		"Tools",
