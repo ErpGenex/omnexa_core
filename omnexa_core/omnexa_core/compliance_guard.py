@@ -304,8 +304,9 @@ def enforce_global_submit_compliance(doc, method=None):
 						"Stock adjustment requires manager approval role (Accounts Manager/System Manager).",
 					)
 
-	# Finance governance (GL, payment, period-sensitive entries).
-	if doc.doctype in {"Journal Entry", "Payment Entry"}:
+	# Finance governance (GL, payment, period-sensitive entries + posting-rule-covered docs).
+	if doc.doctype in {"Journal Entry", "Payment Entry", "Sales Invoice", "Purchase Invoice",
+					   "Delivery Note", "Purchase Receipt", "Stock Entry"}:
 		try:
 			validate_finance_submit_controls(doc)
 		except frappe.ValidationError:
