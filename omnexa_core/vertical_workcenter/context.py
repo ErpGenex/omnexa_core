@@ -210,6 +210,25 @@ def get_workcenter_context(app: str | None = None) -> dict:
 
 
 @frappe.whitelist()
+def get_desk_context(app: str | None = None, role_key: str | None = None) -> dict:
+	"""Unified desk-context endpoint for the Omnexa Desk Engine.
+
+	Single entry point for every app dashboard/portal: returns the shared
+	context schema consumed by omnexa-desk.js. ``role_key`` switches to the
+	role-portal payload; otherwise the workcenter payload is returned.
+	"""
+	app = (app or "").strip()
+	if not app:
+		frappe.throw(_("app is required"))
+	role_key = (role_key or "").strip()
+	if role_key:
+		from omnexa_core.vertical_workcenter.role_portal_context import get_role_portal_context
+
+		return get_role_portal_context(app, role_key)
+	return get_workcenter_context(app)
+
+
+@frappe.whitelist()
 def audit_all_workcenters() -> dict:
 	from omnexa_core.vertical_workcenter.audit import audit_vertical_workcenters
 
