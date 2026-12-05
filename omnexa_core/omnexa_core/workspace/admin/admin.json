@@ -115,9 +115,79 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Access Manager",
+   "link_count": 0,
+   "link_to": "access-manager",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Access Matrix",
+   "link_count": 0,
+   "link_to": "access-matrix",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dashboard Designer",
+   "link_count": 0,
+   "link_to": "dashboard-designer",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "My Dashboard",
+   "link_count": 0,
+   "link_to": "my-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role Templates",
+   "link_count": 0,
+   "link_to": "Role Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dynamic Dashboards",
+   "link_count": 0,
+   "link_to": "Dynamic Dashboard",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Access Change Log",
+   "link_count": 0,
+   "link_to": "Access Change Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-04 23:21:11.278477",
+ "modified": "2026-12-05 18:42:56.251854",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Admin",
