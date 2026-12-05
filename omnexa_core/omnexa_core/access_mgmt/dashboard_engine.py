@@ -97,6 +97,11 @@ def _run_widget(widget, user):
 			"links": links,
 		}
 
+	if wtype == "schedule":
+		cfg = _cfg(widget)
+		limit = cint(widget.limit) or 50
+		return _run_schedule_widget(widget, cfg, user, limit)
+
 	if not doctype or not frappe.db.exists("DocType", doctype):
 		return None
 	if not frappe.has_permission(doctype, "read", user=user):
@@ -171,6 +176,96 @@ def _run_widget(widget, user):
 	return None
 
 
+_SCHEDULE_PARTY_CANDIDATES = ("customer", "student", "patient", "lead", "appointment", "guest")
+_SCHEDULE_EXCLUDED = {"company", "branch", "activity", "linked_doctype", "owner", "modified_by", "docstatus"}
+
+
+def _party_field_for(doctype, cfg_map):
+	"""Resolve the party Link field for a schedule doctype."""
+	if cfg_map and cfg_map.get(doctype):
+		return cfg_map[doctype]
+	fields = frappe.get_all(
+		"DocField",
+		filters={"parent": doctype, "fieldtype": "Link"},
+		fields=["fieldname"],
+	)
+	names = {f.fieldname for f in fields}
+	for cand in _SCHEDULE_PARTY_CANDIDATES:
+		if cand in names:
+			return cand
+	for n in sorted(names):
+		if n not in _SCHEDULE_EXCLUDED:
+			return n
+	return None
+
+
+def _run_schedule_widget(widget, cfg, user, limit):
+	"""Unified schedule aggregation (T2.14): read-only merge of per-activity
+	schedule doctypes. Each doctype is still gated by has_permission."""
+	doctypes = cfg.get("schedule_doctypes") or []
+	if not doctypes:
+		return None
+	date_mode = (cfg.get("date") or "today").lower()
+	party_map = cfg.get("party_fields") or {}
+	from frappe.utils import nowdate, add_days
+
+	if date_mode == "today":
+		day = nowdate()
+	elif date_mode == "upcoming":
+		day = add_days(nowdate(), -30)  # rolling month incl. today
+	elif date_mode == "all":
+		day = None
+	else:
+		day = date_mode  # explicit YYYY-MM-DD
+
+	rows = []
+	for dt in doctypes:
+		if not frappe.db.exists("DocType", dt):
+			continue
+		if not frappe.has_permission(dt, "read", user=user):
+			continue
+		meta = frappe.get_meta(dt)
+		has_slot = meta.get_field("slot_start") is not None
+		has_sdate = meta.get_field("schedule_date") is not None
+		party = _party_field_for(dt, party_map)
+		fields = ["name"]
+		for f in ("schedule_date", "slot_start", "slot_end", "status", "schedule_type", "activity", "company", "branch", party):
+			if f and f not in fields and meta.get_field(f):
+				fields.append(f)
+		conds = {}
+		if day and has_sdate:
+			conds["schedule_date"] = day
+		elif day and has_slot:
+			conds["slot_start"] = ["between", [f"{day} 00:00:00", f"{day} 23:59:59"]]
+		order = "slot_start asc" if has_slot else "schedule_date asc, name asc"
+		for r in frappe.get_list(dt, filters=conds or None, fields=fields, order_by=order, limit_page_length=limit):
+			rows.append(
+				{
+					"doctype": dt,
+					"name": r.name,
+					"party": r.get(party) if party else None,
+					"party_field": party,
+					"schedule_date": str(r.get("schedule_date") or ""),
+					"slot_start": str(r.get("slot_start") or ""),
+					"slot_end": str(r.get("slot_end") or ""),
+					"status": r.get("status"),
+					"schedule_type": r.get("schedule_type"),
+					"activity": r.get("activity"),
+				}
+			)
+	rows.sort(key=lambda r: (r["slot_start"] or r["schedule_date"], r["name"]))
+	return {
+		"type": "schedule",
+		"schedule": True,
+		"title": widget.title,
+		"title_ar": widget.title_ar,
+		"color": widget.color,
+		"date": day or date_mode,
+		"columns": ["doctype", "name", "party", "schedule_date", "slot_start", "slot_end", "schedule_type", "status", "activity"],
+		"rows": rows[:limit],
+	}
+
+
 def dashboard_for_user(user, company=None, activity=None):
 	"""Return unified dashboard JSON for `user`."""
 	doc = _dashboard_for(user)
@@ -189,5 +284,7 @@ def dashboard_for_user(user, company=None, activity=None):
 		if not result:
 			continue
 		t = result.pop("type")
-		payload[{"kpi": "kpis", "chart": "charts", "table": "tables", "shortcuts": "shortcuts"}[t]].append(result)
+		payload[
+			{"kpi": "kpis", "chart": "charts", "table": "tables", "schedule": "tables", "shortcuts": "shortcuts"}[t]
+		].append(result)
 	return payload

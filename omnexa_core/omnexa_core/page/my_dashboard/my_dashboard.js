@@ -55,8 +55,17 @@ frappe.pages["my-dashboard"].on_page_load = function (wrapper) {
 				$table.find("tbody").append(
 					`<tr>${t.columns
 						.map((c) => {
-							const v = r[c];
-							const label = t.doctype && c === "name" ? `<a href="/app/${t.doctype}/${encodeURIComponent(v)}">${frappe.utils.escape_html(String(v))}</a>` : frappe.utils.escape_html(String(v ?? ""));
+							let v = r[c];
+							let label;
+							if (t.schedule && c === "name") {
+								label = `<a href="/app/${r.doctype}/${encodeURIComponent(v)}">${frappe.utils.escape_html(String(v))}</a>`;
+							} else if (t.schedule && c === "doctype") {
+								label = frappe.utils.escape_html(String(v ?? ""));
+							} else if (t.doctype && c === "name") {
+								label = `<a href="/app/${t.doctype}/${encodeURIComponent(v)}">${frappe.utils.escape_html(String(v))}</a>`;
+							} else {
+								label = frappe.utils.escape_html(String(v ?? ""));
+							}
 							return `<td>${label}</td>`;
 						})
 						.join("")}</tr>`

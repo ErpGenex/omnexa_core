@@ -25,7 +25,7 @@
    "fieldname": "widget_type",
    "fieldtype": "Select",
    "label": "Widget Type",
-   "options": "\nNumber Card\nBar Chart\nLine Chart\nPie Chart\nTable\nShortcut List",
+   "options": "\nNumber Card\nBar Chart\nLine Chart\nPie Chart\nTable\nSchedule\nShortcut List",
    "reqd": 1,
    "in_list_view": 1
   },
