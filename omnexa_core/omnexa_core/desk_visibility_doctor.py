@@ -142,6 +142,19 @@ def _app_display_name(app: str) -> str:
 	return app.replace("_", " ").replace("-", " ").title()
 
 
+_APP_ICONS = {
+	"omnexa_n8n_bridge": "integration",
+	"omnexa_theme_manager": "customization",
+	"erpgenex_theme_0426": "customization",
+	"omnexa_intelligence_core": "es-line-zap",
+	"omnexa_setup_intelligence": "setting-gear",
+	"omnexa_reporting_compliance": "es-line-reports",
+	"omnexa_backup": "es-line-cloud",
+	"omnexa_eng_workflow_engine": "workflow",
+	"omnexa_eng_platform_integrations": "link-url",
+	"omnexa_user_academy": "es-line-book",
+}
+
 _BRAND_PREFIXES = ("omnexa_eng_", "erpgenex_", "omnexa_", "eng_")
 _ACRONYMS = {"n8n": "N8N", "saas": "SaaS", "ai": "AI", "hr": "HR", "it": "IT"}
 
@@ -262,7 +275,7 @@ def _create_app_workspace(app: str, mod_app: dict[str, str]) -> dict | None:
 			"module": module,
 			"public": 1,
 			"is_hidden": 0,
-			"icon": "es-line-all-apps",
+			"icon": _APP_ICONS.get(app, "es-line-all-apps"),
 			"parent_page": "",
 			"sequence_id": 55.0,
 			"content": json.dumps(blocks),
