@@ -142,6 +142,24 @@ def _app_display_name(app: str) -> str:
 	return app.replace("_", " ").replace("-", " ").title()
 
 
+_BRAND_PREFIXES = ("omnexa_eng_", "erpgenex_", "omnexa_", "eng_")
+_ACRONYMS = {"n8n": "N8N", "saas": "SaaS", "ai": "AI", "hr": "HR", "it": "IT"}
+
+
+def _clean_app_base(app: str) -> str:
+	"""Sidebar-friendly name — strips omnexa_/erpgenex_/eng_ brand prefixes."""
+	slug = app.strip().lower()
+	changed = True
+	while changed:
+		changed = False
+		for prefix in _BRAND_PREFIXES:
+			if slug.startswith(prefix):
+				slug = slug[len(prefix):]
+				changed = True
+	words = [_ACRONYMS.get(w, w) for w in slug.replace("-", "_").split("_") if w]
+	return " ".join(w.capitalize() if w.islower() else w for w in words) or app
+
+
 def _ensure_desk_content(doc, module: str) -> int:
 	"""Backfill shortcut blocks + child rows when the workspace content is a shell."""
 	try:
@@ -205,7 +223,7 @@ def _create_app_workspace(app: str, mod_app: dict[str, str]) -> dict | None:
 	if not picks:
 		return None
 
-	base = re.sub(r"[^A-Za-z0-9]+", " ", _app_display_name(app)).strip().title() or app
+	base = _clean_app_base(app)
 	name = base
 	counter = 2
 	while frappe.db.exists("Workspace", name) or not _route_name_free(name):
