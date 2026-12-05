@@ -665,6 +665,13 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 						: ""
 			  }`
 			: `<span class="badge bg-warning-subtle text-warning">${installState}</span>`;
+		const srcBadge = item.local_available
+			? `<div class="mt-1"><span class="badge bg-primary-subtle text-primary" title="${__(
+					"Code already on this bench server — install/update can read the local copy"
+			  )}">${__("On server")}</span></div>`
+			: `<div class="mt-1"><span class="badge bg-dark-subtle text-dark" title="${__(
+					"Not present on this server — install/update reads from GitHub"
+			  )}">${__("GitHub only")}</span></div>`;
 		const gate = is_license_gate_passed(item.license_status);
 		const actions = [];
 		// Public repos: anyone with server access can install once license gate passes (free apps always pass when licensed_free).
@@ -722,7 +729,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 				<td>${versionHtml}</td>
 				<td>${updated}</td>
 				<td>${type}</td>
-				<td>${installBadge}</td>
+				<td>${installBadge}${srcBadge}</td>
 				<td>${status}${expires !== "N/A" ? `<div class="small text-muted">${__("Expires")}: ${expires}${expiresSrc ? ` (${expiresSrc})` : ""}</div>` : ""}</td>
 				<td>${expires}</td>
 				<td>${actions.join("")}</td>
@@ -1231,7 +1238,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 					"+ platform apps (Accounting, e-Invoice, …). Use Activity scope above to align all companies, uninstall other verticals, and refresh workspaces."
 				)}</div>` +
 				`<div class="mb-2">${__(
-					"Install and update use one GitHub organization base for every app (no GitHub login on this server)."
+					"Install and update let you choose the read source: the local bench copy on this server (developer mode) or the approved GitHub repo "
 				)} <code class="small">${gh}/&lt;app&gt;.git</code></div>` +
 				`<div>${__("Marketplace")}: <a href="${frappe.utils.escape_html(payload.platform_url || "https://erpgenex.com")}" target="_blank">` +
 				`${frappe.utils.escape_html(payload.platform_url || "https://erpgenex.com")}</a> — ${__("Support")}: ` +
@@ -1265,8 +1272,8 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		const enabledSources = installSources.filter((s) => s && s.enabled);
 		const installRefs = Array.isArray(plan.install_refs) ? plan.install_refs : [];
 		const localAvailable = !!plan.local_available;
-		let installSource = localAvailable ? "local" : "github";
-		if (!localAvailable && enabledSources.length > 1) {
+		let installSource = "";
+		if (enabledSources.length > 1) {
 			installSource = await new Promise((resolve) => {
 				frappe.prompt(
 					[
@@ -1276,8 +1283,10 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 							fieldtype: "Select",
 							reqd: 1,
 							options: enabledSources.map((s) => `${s.value}|${__(s.label)}`).join("\n"),
-							default: "github",
-							description: __("Choose source before installation."),
+							default: localAvailable ? "local" : "github",
+							description: __(
+								"Local server copy reads apps/ on this bench (developer server). GitHub fetches the approved repo."
+							),
 						},
 					],
 					(values) => resolve((values && values.install_source) || "github"),
@@ -1286,8 +1295,10 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 				);
 			});
 			if (!installSource) return;
-		} else if (!localAvailable && enabledSources.length === 1) {
+		} else if (enabledSources.length === 1) {
 			installSource = enabledSources[0].value || "github";
+		} else {
+			installSource = localAvailable ? "local" : "github";
 		}
 		let installRef = "";
 		if (installSource === "github") {
@@ -2060,11 +2071,13 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 							fieldtype: "Select",
 							reqd: 1,
 							options: enabledSources.map((s) => `${s.value}|${__(s.label)}`).join("\n"),
-							default: "github",
-							description: __("Choose source before update."),
+							default: "local",
+							description: __(
+								"Local server copy migrates/builds the code already on this bench. GitHub fetches and pulls the approved repo first."
+							),
 						},
 					],
-					(values) => resolve((values && values.update_source) || "github"),
+					(values) => resolve((values && values.update_source) || "local"),
 					__("Update Source"),
 					__("Continue")
 				);

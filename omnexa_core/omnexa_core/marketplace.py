@@ -1215,6 +1215,7 @@ def get_marketplace_catalog(with_git_meta: int = 0):
 				"license_expiry_source": expires_source,
 				"has_stored_license_key": bool(get_stored_license_key(app)),
 				"approved_repo": _approved_repo_for_app(app),
+				"local_available": _can_install_on_this_site(app),
 				"current_version": get_app_version(app) if app in installed_set else "",
 				"updated_at": _app_updated_at(app),
 				"whats_new": _app_highlights(app),
