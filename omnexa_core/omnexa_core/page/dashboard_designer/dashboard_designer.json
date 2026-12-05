@@ -1,0 +1,17 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Core",
+ "name": "dashboard-designer",
+ "page_name": "dashboard-designer",
+ "standard": "Yes",
+ "title": "Dashboard Designer",
+ "icon": "dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Access Manager"
+  }
+ ]
+}

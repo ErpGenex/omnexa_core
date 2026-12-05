@@ -1,0 +1,17 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Core",
+ "name": "access-manager",
+ "page_name": "access-manager",
+ "standard": "Yes",
+ "title": "Access Manager",
+ "icon": "lock",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Access Manager"
+  }
+ ]
+}

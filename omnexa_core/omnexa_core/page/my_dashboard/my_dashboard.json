@@ -1,0 +1,14 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Core",
+ "name": "my-dashboard",
+ "page_name": "my-dashboard",
+ "standard": "Yes",
+ "title": "My Dashboard",
+ "icon": "dashboard",
+ "roles": [
+  {
+   "role": "All"
+  }
+ ]
+}
