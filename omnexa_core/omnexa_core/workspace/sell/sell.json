@@ -530,17 +530,6 @@
    "hidden": 0,
    "icon": "es-line-chart",
    "is_query_report": 1,
-   "label": "Finance Borrower Complete File",
-   "link_count": 0,
-   "link_to": "Finance Borrower Complete File",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "icon": "es-line-chart",
-   "is_query_report": 1,
    "label": "Finance Control Exceptions",
    "link_count": 0,
    "link_to": "Finance Control Exceptions",
@@ -690,9 +679,51 @@
    "onboard": 0,
    "report_ref_doctype": "User Branch Access",
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Reports (auto)",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cap Table Validation",
+   "link_count": 0,
+   "link_to": "Cap Table Validation",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Company Partner",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Finance Borrower Complete File",
+   "link_count": 0,
+   "link_to": "Finance Borrower Complete File",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Microfinance Case",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Partner Register",
+   "link_count": 0,
+   "link_to": "Partner Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Company Partner",
+   "type": "Link"
   }
  ],
- "modified": "2026-12-04 23:21:16.410544",
+ "modified": "2026-12-05 20:33:46.535018",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Sell",

@@ -41,7 +41,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-settings",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Stock Settings",
    "link_count": 0,
@@ -52,7 +52,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Item Master",
    "link_count": 0,
@@ -63,7 +63,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Warehouses",
    "link_count": 0,
@@ -74,7 +74,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Material / stock requests",
    "link_count": 0,
@@ -85,7 +85,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Stock Movements",
    "link_count": 0,
@@ -96,7 +96,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Stock Adjustments",
    "link_count": 0,
@@ -107,7 +107,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Batch / serial (via Item)",
    "link_count": 0,
@@ -128,7 +128,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Stock Summary Report",
    "link_count": 0,
@@ -140,7 +140,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Stock Ledger Report",
    "link_count": 0,
@@ -152,7 +152,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Inventory Valuation Report",
    "link_count": 0,
@@ -164,7 +164,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Stock Movement Report",
    "link_count": 0,
@@ -176,7 +176,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Low Stock Report",
    "link_count": 0,
@@ -188,7 +188,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-chart",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Expiry Report",
    "link_count": 0,
@@ -210,7 +210,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "UOM",
    "link_count": 0,
@@ -231,7 +231,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Inventory Valuation (GL)",
    "link_count": 0,
@@ -243,7 +243,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Stock Voucher Register",
    "link_count": 0,
@@ -255,7 +255,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Item Stock Balance",
    "link_count": 0,
@@ -277,7 +277,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-chart",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "ABC analysis",
    "link_count": 0,
@@ -289,7 +289,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Dead stock",
    "link_count": 0,
@@ -301,7 +301,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Stock aging",
    "link_count": 0,
@@ -313,7 +313,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Warehouse transfers",
    "link_count": 0,
@@ -324,7 +324,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-04 23:21:16.811909",
+ "modified": "2026-12-05 20:33:48.267645",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Stock",

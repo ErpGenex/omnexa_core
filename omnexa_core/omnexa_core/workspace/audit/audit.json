@@ -1,19 +1,23 @@
 {
  "charts": [
   {
-   "chart_name": "Audit · Status Bar",
-   "label": "Status Bar"
+   "chart_name": "Audit \u00b7 Audit Engagement Trend",
+   "label": "Audit \u00b7 Audit Engagement Trend"
   },
   {
-   "chart_name": "Audit · Audit Engagement Mix",
-   "label": "Audit Engagement Mix"
+   "chart_name": "Audit \u00b7 Audit Finding Trend",
+   "label": "Audit \u00b7 Audit Finding Trend"
   },
   {
-   "chart_name": "Audit · Audit Opinion Draft Mix",
-   "label": "Audit Opinion Draft Mix"
+   "chart_name": "Audit \u00b7 Audit Evidence Trend",
+   "label": "Audit \u00b7 Audit Evidence Trend"
+  },
+  {
+   "chart_name": "Audit \u00b7 Audit Engagement Vol",
+   "label": "Audit \u00b7 Audit Engagement Vol"
   }
  ],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX — Audit\", \"col\": 12}}, {\"id\": \"audit-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Audit</b></span>\", \"col\": 12}}, {\"id\": \"audit-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Audit Engagement\", \"col\": 4}}, {\"id\": \"audit-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Audit Opinion Draft\", \"col\": 4}}, {\"id\": \"audit-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Audit Balance Snapshot\", \"col\": 4}}, {\"id\": \"audit-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Audit Finding\", \"col\": 4}}, {\"id\": \"audit-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Audit Evidence\", \"col\": 4}}, {\"id\": \"audit-ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Status Bar\", \"col\": 4}}, {\"id\": \"audit-ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Audit Engagement Mix\", \"col\": 4}}, {\"id\": \"audit-ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Audit Opinion Draft Mix\", \"col\": 4}}, {\"id\": \"audit-ops\", \"type\": \"header\", \"data\": {\"text\": \"<b>Quick Actions</b>\", \"col\": 12}}, {\"id\": \"audit-sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Engagement\", \"col\": 3}}, {\"id\": \"audit-sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Opinion Draft\", \"col\": 3}}, {\"id\": \"audit-sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Balance Snapshot\", \"col\": 3}}, {\"id\": \"audit-sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Finding\", \"col\": 3}}, {\"id\": \"audit-sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit Evidence\", \"col\": 3}}, {\"id\": \"audit-sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"General Ledger\", \"col\": 3}}, {\"id\": \"audit-sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"General Journal\", \"col\": 3}}]",
+ "content": "[{\"id\":\"erpgenex-onboarding\",\"type\":\"onboarding\",\"data\":{\"onboarding_name\":\"ERPGENEX \\u2014 Audit\",\"col\":12}},{\"id\":\"sa-title\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Audit</b></span>\",\"col\":12}},{\"id\":\"sa-sec-0\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca Dashboards</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Executive Dashboard\",\"col\":4}},{\"id\":\"sa-lnk-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Audit Portal\",\"col\":4}},{\"id\":\"sa-sp-1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Engagements</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Engagement\",\"col\":4}},{\"id\":\"sa-lnk-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Opinion Draft\",\"col\":4}},{\"id\":\"sa-lnk-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Balance Snapshot\",\"col\":4}},{\"id\":\"sa-sp-2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udd0d Findings & evidence</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finding\",\"col\":4}},{\"id\":\"sa-lnk-6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Evidence\",\"col\":4}},{\"id\":\"sa-sp-3\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Financial tie-out</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Ledger\",\"col\":4}},{\"id\":\"sa-lnk-8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Journal\",\"col\":4}},{\"id\":\"sa-sp-4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 1</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Access Change Log\",\"col\":4}},{\"id\":\"sa-lnk-10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activity\",\"col\":4}},{\"id\":\"sa-lnk-11\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activity Manifest\",\"col\":4}},{\"id\":\"sa-lnk-12\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Branch\",\"col\":4}},{\"id\":\"sa-lnk-13\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Branch Activity\",\"col\":4}},{\"id\":\"sa-lnk-14\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Company\",\"col\":4}},{\"id\":\"sa-lnk-15\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Company Partner\",\"col\":4}},{\"id\":\"sa-lnk-16\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Demo Execution Log\",\"col\":4}},{\"id\":\"sa-sp-5\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-5\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 2</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-17\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dynamic Dashboard\",\"col\":4}},{\"id\":\"sa-lnk-18\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"E-Document Submission\",\"col\":4}},{\"id\":\"sa-lnk-19\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Event Audit Log\",\"col\":4}},{\"id\":\"sa-lnk-20\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Event Dead Letter\",\"col\":4}},{\"id\":\"sa-lnk-21\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Borrower Case Document\",\"col\":4}},{\"id\":\"sa-lnk-22\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Borrower Document Type\",\"col\":4}},{\"id\":\"sa-lnk-23\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Product Type\",\"col\":4}},{\"id\":\"sa-lnk-24\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project\",\"col\":4}},{\"id\":\"sa-sp-6\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-6\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 3</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-25\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Role Template\",\"col\":4}},{\"id\":\"sa-lnk-26\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"User Branch Access\",\"col\":4}},{\"id\":\"sa-lnk-27\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Webhook Event Log\",\"col\":4}},{\"id\":\"sa-sp-7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-7\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 1</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-28\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Branch Register\",\"col\":4}},{\"id\":\"sa-lnk-29\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cap Table Validation\",\"col\":4}},{\"id\":\"sa-lnk-30\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Company Register\",\"col\":4}},{\"id\":\"sa-lnk-31\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Compliance Exceptions Dashboard\",\"col\":4}},{\"id\":\"sa-lnk-32\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Demo Execution Log Register\",\"col\":4}},{\"id\":\"sa-lnk-33\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"E-Document Submission Register\",\"col\":4}},{\"id\":\"sa-sp-8\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-8\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 2</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Event Audit Log Register\",\"col\":4}},{\"id\":\"sa-lnk-35\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Event Dead Letter Register\",\"col\":4}},{\"id\":\"sa-lnk-36\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Event Pipeline Health\",\"col\":4}},{\"id\":\"sa-lnk-37\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Borrower Case Document Register\",\"col\":4}},{\"id\":\"sa-lnk-38\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Borrower Complete File\",\"col\":4}},{\"id\":\"sa-lnk-39\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Borrower Document Type Register\",\"col\":4}},{\"id\":\"sa-sp-9\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-9\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 3</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-40\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Control Exceptions\",\"col\":4}},{\"id\":\"sa-lnk-41\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Register\",\"col\":4}},{\"id\":\"sa-lnk-42\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Product Type Register\",\"col\":4}},{\"id\":\"sa-lnk-43\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sector Reports Coverage\",\"col\":4}},{\"id\":\"sa-lnk-44\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"User Branch Access Register\",\"col\":4}},{\"id\":\"sa-sp-10\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-10\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcb3 ERP masters \\u00b7 1</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-45\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer\",\"col\":4}},{\"id\":\"sa-lnk-46\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Supplier\",\"col\":4}},{\"id\":\"sa-lnk-47\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Item\",\"col\":4}},{\"id\":\"sa-lnk-48\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":4}},{\"id\":\"sa-lnk-49\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Invoice\",\"col\":4}},{\"id\":\"sa-lnk-50\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Entry\",\"col\":4}},{\"id\":\"sa-lnk-51\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Journal Entry\",\"col\":4}},{\"id\":\"sa-lnk-52\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"GL Account\",\"col\":4}},{\"id\":\"sa-sp-11\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-11\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcb3 ERP masters \\u00b7 2</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-53\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cost Center\",\"col\":4}},{\"id\":\"sa-sp-12\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-sec-12\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 ERP reports</b></span>\",\"col\":12}},{\"id\":\"sa-lnk-54\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Trial Balance\",\"col\":4}},{\"id\":\"sa-lnk-55\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Register\",\"col\":4}},{\"id\":\"sa-lnk-56\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Register\",\"col\":4}},{\"id\":\"sa-lnk-57\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Profit and Loss\",\"col\":4}},{\"id\":\"sa-lnk-58\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Balance Sheet\",\"col\":4}},{\"id\":\"sa-lnk-59\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Governance Overview\",\"col\":4}},{\"id\":\"sa-kpi-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-kpi-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca KPIs</b></span>\",\"col\":12}},{\"id\":\"sa-nc-0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Audit engagements\",\"col\":4}},{\"id\":\"sa-nc-1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Opinion drafts\",\"col\":4}},{\"id\":\"sa-nc-2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Balance snapshot lines\",\"col\":4}},{\"id\":\"sa-nc-3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Audit findings\",\"col\":4}},{\"id\":\"sa-nc-4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Audit evidence items\",\"col\":4}},{\"id\":\"sa-nc-5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Branch\",\"col\":4}},{\"id\":\"sa-nc-6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Company\",\"col\":4}},{\"id\":\"sa-nc-7\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Demo Execution Log\",\"col\":4}},{\"id\":\"sa-nc-8\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"E-Document Submission\",\"col\":4}},{\"id\":\"sa-nc-9\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Event Audit Log\",\"col\":4}},{\"id\":\"sa-nc-10\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Event Dead Letter\",\"col\":4}},{\"id\":\"sa-nc-11\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Finance Borrower Case Document\",\"col\":4}},{\"id\":\"sa-ch-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sa-ch-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Charts</b></span>\",\"col\":12}},{\"id\":\"sa-ch-0\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Audit \\u00b7 Audit Engagement Trend\",\"col\":4}},{\"id\":\"sa-ch-1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Audit \\u00b7 Audit Finding Trend\",\"col\":4}},{\"id\":\"sa-ch-2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Audit \\u00b7 Audit Evidence Trend\",\"col\":4}},{\"id\":\"sa-ch-3\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Audit \\u00b7 Audit Engagement Vol\",\"col\":4}}]",
  "creation": "2026-04-15 00:12:39.154212",
  "custom_blocks": [],
  "docstatus": 0,
@@ -28,15 +32,45 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Engagements",
+   "label": "\ud83d\udcca Dashboards",
    "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Audit Engagement",
+   "label": "Executive Dashboard",
+   "link_count": 0,
+   "link_to": "sa-executive-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Audit Portal",
+   "link_count": 0,
+   "link_to": "sa-servicing-portal",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Engagements",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Engagement",
    "link_count": 0,
    "link_to": "Audit Engagement",
    "link_type": "DocType",
@@ -46,7 +80,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Audit Opinion Draft",
+   "label": "Opinion Draft",
    "link_count": 0,
    "link_to": "Audit Opinion Draft",
    "link_type": "DocType",
@@ -56,7 +90,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Audit Balance Snapshot",
+   "label": "Balance Snapshot",
    "link_count": 0,
    "link_to": "Audit Balance Snapshot",
    "link_type": "DocType",
@@ -66,15 +100,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Evidence & findings",
+   "label": "\ud83d\udd0d Findings & evidence",
    "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Audit Finding",
+   "label": "Finding",
    "link_count": 0,
    "link_to": "Audit Finding",
    "link_type": "DocType",
@@ -84,7 +119,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Audit Evidence",
+   "label": "Evidence",
    "link_count": 0,
    "link_to": "Audit Evidence",
    "link_type": "DocType",
@@ -94,14 +129,15 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Reference reports",
+   "label": "\ud83d\udcc8 Financial tie-out",
    "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
+   "is_query_report": 1,
    "label": "General Ledger",
    "link_count": 0,
    "link_to": "General Ledger",
@@ -112,7 +148,7 @@
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
+   "is_query_report": 1,
    "label": "General Journal",
    "link_count": 0,
    "link_to": "General Journal",
@@ -120,79 +156,931 @@
    "onboard": 0,
    "report_ref_doctype": "Journal Entry",
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 1",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Access Change Log",
+   "link_count": 0,
+   "link_to": "Access Change Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activity",
+   "link_count": 0,
+   "link_to": "Activity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activity Manifest",
+   "link_count": 0,
+   "link_to": "Activity Manifest",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Branch",
+   "link_count": 0,
+   "link_to": "Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Branch Activity",
+   "link_count": 0,
+   "link_to": "Branch Activity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Company",
+   "link_count": 0,
+   "link_to": "Company",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Company Partner",
+   "link_count": 0,
+   "link_to": "Company Partner",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Demo Execution Log",
+   "link_count": 0,
+   "link_to": "Demo Execution Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 2",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dynamic Dashboard",
+   "link_count": 0,
+   "link_to": "Dynamic Dashboard",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "E-Document Submission",
+   "link_count": 0,
+   "link_to": "E-Document Submission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Event Audit Log",
+   "link_count": 0,
+   "link_to": "Event Audit Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Event Dead Letter",
+   "link_count": 0,
+   "link_to": "Event Dead Letter",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Finance Borrower Case Document",
+   "link_count": 0,
+   "link_to": "Finance Borrower Case Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Finance Borrower Document Type",
+   "link_count": 0,
+   "link_to": "Finance Borrower Document Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Product Type",
+   "link_count": 0,
+   "link_to": "Product Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Project",
+   "link_count": 0,
+   "link_to": "Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 3",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role Template",
+   "link_count": 0,
+   "link_to": "Role Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "User Branch Access",
+   "link_count": 0,
+   "link_to": "User Branch Access",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Webhook Event Log",
+   "link_count": 0,
+   "link_to": "Webhook Event Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 1",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Branch Register",
+   "link_count": 0,
+   "link_to": "Branch Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Branch",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cap Table Validation",
+   "link_count": 0,
+   "link_to": "Cap Table Validation",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Company Partner",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Company Register",
+   "link_count": 0,
+   "link_to": "Company Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Company",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Compliance Exceptions Dashboard",
+   "link_count": 0,
+   "link_to": "Compliance Exceptions Dashboard",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Error Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Demo Execution Log Register",
+   "link_count": 0,
+   "link_to": "Demo Execution Log Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Demo Execution Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "E-Document Submission Register",
+   "link_count": 0,
+   "link_to": "E-Document Submission Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "E-Document Submission",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 2",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Event Audit Log Register",
+   "link_count": 0,
+   "link_to": "Event Audit Log Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Event Audit Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Event Dead Letter Register",
+   "link_count": 0,
+   "link_to": "Event Dead Letter Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Event Dead Letter",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Event Pipeline Health",
+   "link_count": 0,
+   "link_to": "Event Pipeline Health",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Webhook Event Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Finance Borrower Case Document Register",
+   "link_count": 0,
+   "link_to": "Finance Borrower Case Document Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Finance Borrower Case Document",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Finance Borrower Complete File",
+   "link_count": 0,
+   "link_to": "Finance Borrower Complete File",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Microfinance Case",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Finance Borrower Document Type Register",
+   "link_count": 0,
+   "link_to": "Finance Borrower Document Type Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Finance Borrower Document Type",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 3",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Finance Control Exceptions",
+   "link_count": 0,
+   "link_to": "Finance Control Exceptions",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Error Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Partner Register",
+   "link_count": 0,
+   "link_to": "Partner Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Company Partner",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Product Type Register",
+   "link_count": 0,
+   "link_to": "Product Type Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Product Type",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sector Reports Coverage",
+   "link_count": 0,
+   "link_to": "Sector Reports Coverage",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Report",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "User Branch Access Register",
+   "link_count": 0,
+   "link_to": "User Branch Access Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "User Branch Access",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcb3 ERP masters \u00b7 1",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Invoice",
+   "link_count": 0,
+   "link_to": "Purchase Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment Entry",
+   "link_count": 0,
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Journal Entry",
+   "link_count": 0,
+   "link_to": "Journal Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GL Account",
+   "link_count": 0,
+   "link_to": "GL Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcb3 ERP masters \u00b7 2",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cost Center",
+   "link_count": 0,
+   "link_to": "Cost Center",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 ERP reports",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Trial Balance",
+   "link_count": 0,
+   "link_to": "Trial Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Register",
+   "link_count": 0,
+   "link_to": "Sales Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Purchase Register",
+   "link_count": 0,
+   "link_to": "Purchase Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Profit and Loss",
+   "link_count": 0,
+   "link_to": "Profit and Loss Statement",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Balance Sheet",
+   "link_count": 0,
+   "link_to": "Balance Sheet",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Governance Overview",
+   "link_count": 0,
+   "link_to": "Governance Overview",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Vehicle Finance Policy Version",
+   "type": "Link"
   }
  ],
- "modified": "2026-04-17 23:45:46.451843",
+ "modified": "2026-12-05 20:34:13.192424",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Audit",
  "number_cards": [
   {
-   "label": "Audit Engagement",
-   "number_card_name": "Audit Engagement"
+   "label": "Audit engagements",
+   "number_card_name": "Audit engagements"
   },
   {
-   "label": "Audit Opinion Draft",
-   "number_card_name": "Audit Opinion Draft"
+   "label": "Opinion drafts",
+   "number_card_name": "Opinion drafts"
   },
   {
-   "label": "Audit Balance Snapshot",
-   "number_card_name": "Audit Balance Snapshot"
+   "label": "Balance snapshot lines",
+   "number_card_name": "Balance snapshot lines"
   },
   {
-   "label": "Audit Finding",
-   "number_card_name": "Audit Finding"
+   "label": "Audit findings",
+   "number_card_name": "Audit findings"
   },
   {
-   "label": "Audit Evidence",
-   "number_card_name": "Audit Evidence"
+   "label": "Audit evidence items",
+   "number_card_name": "Audit evidence items"
+  },
+  {
+   "label": "Branch",
+   "number_card_name": "Branch"
+  },
+  {
+   "label": "Company",
+   "number_card_name": "Company"
+  },
+  {
+   "label": "Demo Execution Log",
+   "number_card_name": "Demo Execution Log"
+  },
+  {
+   "label": "E-Document Submission",
+   "number_card_name": "E-Document Submission"
+  },
+  {
+   "label": "Event Audit Log",
+   "number_card_name": "Event Audit Log"
+  },
+  {
+   "label": "Event Dead Letter",
+   "number_card_name": "Event Dead Letter"
+  },
+  {
+   "label": "Finance Borrower Case Document",
+   "number_card_name": "Finance Borrower Case Document"
   }
  ],
  "owner": "Administrator",
- "parent_page": "",
+ "parent_page": "Compliance & Audit",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 9.0,
+ "sequence_id": 12.02,
  "shortcuts": [
   {
-   "color": "Cyan",
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Executive Dashboard",
+   "link_to": "sa-executive-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Audit Portal",
+   "link_to": "sa-servicing-portal",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
    "doc_view": "List",
-   "label": "Audit Engagement",
+   "label": "Engagement",
    "link_to": "Audit Engagement",
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Red",
    "doc_view": "List",
-   "label": "Audit Opinion Draft",
+   "label": "Opinion Draft",
    "link_to": "Audit Opinion Draft",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Balance Snapshot",
+   "link_to": "Audit Balance Snapshot",
    "type": "DocType"
   },
   {
    "color": "Purple",
    "doc_view": "List",
-   "label": "Audit Balance Snapshot",
-   "link_to": "Audit Balance Snapshot",
+   "label": "Finding",
+   "link_to": "Audit Finding",
    "type": "DocType"
   },
   {
-   "color": "Orange",
+   "color": "Teal",
    "doc_view": "List",
-   "label": "Audit Finding",
-   "link_to": "Audit Finding",
+   "label": "Evidence",
+   "link_to": "Audit Evidence",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Access Change Log",
+   "link_to": "Access Change Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Activity",
+   "link_to": "Activity",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Activity Manifest",
+   "link_to": "Activity Manifest",
    "type": "DocType"
   },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "Audit Evidence",
-   "link_to": "Audit Evidence",
+   "label": "Branch",
+   "link_to": "Branch",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Branch Activity",
+   "link_to": "Branch Activity",
    "type": "DocType"
   },
   {
    "color": "Red",
+   "doc_view": "List",
+   "label": "Company",
+   "link_to": "Company",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Company Partner",
+   "link_to": "Company Partner",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Demo Execution Log",
+   "link_to": "Demo Execution Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Dynamic Dashboard",
+   "link_to": "Dynamic Dashboard",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "E-Document Submission",
+   "link_to": "E-Document Submission",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Event Audit Log",
+   "link_to": "Event Audit Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Event Dead Letter",
+   "link_to": "Event Dead Letter",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Finance Borrower Case Document",
+   "link_to": "Finance Borrower Case Document",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Finance Borrower Document Type",
+   "link_to": "Finance Borrower Document Type",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Product Type",
+   "link_to": "Product Type",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Project",
+   "link_to": "Project",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Role Template",
+   "link_to": "Role Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "User Branch Access",
+   "link_to": "User Branch Access",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Webhook Event Log",
+   "link_to": "Webhook Event Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Customer",
+   "link_to": "Customer",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Supplier",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Item",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Purchase Invoice",
+   "link_to": "Purchase Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Payment Entry",
+   "link_to": "Payment Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Journal Entry",
+   "link_to": "Journal Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "GL Account",
+   "link_to": "GL Account",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Cost Center",
+   "link_to": "Cost Center",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
    "doc_view": "",
    "label": "General Ledger",
    "link_to": "General Ledger",
@@ -200,11 +1088,195 @@
    "type": "Report"
   },
   {
-   "color": "Teal",
+   "color": "Blue",
    "doc_view": "",
    "label": "General Journal",
    "link_to": "General Journal",
    "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Branch Register",
+   "link_to": "Branch Register",
+   "report_ref_doctype": "Branch",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Cap Table Validation",
+   "link_to": "Cap Table Validation",
+   "report_ref_doctype": "Company Partner",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Company Register",
+   "link_to": "Company Register",
+   "report_ref_doctype": "Company",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Compliance Exceptions Dashboard",
+   "link_to": "Compliance Exceptions Dashboard",
+   "report_ref_doctype": "Error Log",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Demo Execution Log Register",
+   "link_to": "Demo Execution Log Register",
+   "report_ref_doctype": "Demo Execution Log",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "E-Document Submission Register",
+   "link_to": "E-Document Submission Register",
+   "report_ref_doctype": "E-Document Submission",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Event Audit Log Register",
+   "link_to": "Event Audit Log Register",
+   "report_ref_doctype": "Event Audit Log",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Event Dead Letter Register",
+   "link_to": "Event Dead Letter Register",
+   "report_ref_doctype": "Event Dead Letter",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Event Pipeline Health",
+   "link_to": "Event Pipeline Health",
+   "report_ref_doctype": "Webhook Event Log",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Finance Borrower Case Document Register",
+   "link_to": "Finance Borrower Case Document Register",
+   "report_ref_doctype": "Finance Borrower Case Document",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Finance Borrower Complete File",
+   "link_to": "Finance Borrower Complete File",
+   "report_ref_doctype": "Microfinance Case",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Finance Borrower Document Type Register",
+   "link_to": "Finance Borrower Document Type Register",
+   "report_ref_doctype": "Finance Borrower Document Type",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Finance Control Exceptions",
+   "link_to": "Finance Control Exceptions",
+   "report_ref_doctype": "Error Log",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Partner Register",
+   "link_to": "Partner Register",
+   "report_ref_doctype": "Company Partner",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Product Type Register",
+   "link_to": "Product Type Register",
+   "report_ref_doctype": "Product Type",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Sector Reports Coverage",
+   "link_to": "Sector Reports Coverage",
+   "report_ref_doctype": "Report",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "User Branch Access Register",
+   "link_to": "User Branch Access Register",
+   "report_ref_doctype": "User Branch Access",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Trial Balance",
+   "link_to": "Trial Balance",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Sales Register",
+   "link_to": "Sales Register",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Purchase Register",
+   "link_to": "Purchase Register",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Profit and Loss",
+   "link_to": "Profit and Loss Statement",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Balance Sheet",
+   "link_to": "Balance Sheet",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Governance Overview",
+   "link_to": "Governance Overview",
+   "report_ref_doctype": "Vehicle Finance Policy Version",
    "type": "Report"
   }
  ],

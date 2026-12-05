@@ -6,16 +6,16 @@
  "docstatus": 0,
  "doctype": "Workspace",
  "hide_custom": 0,
- "icon": "users",
+ "icon": "hr",
  "idx": 0,
  "indicator_color": "green",
  "is_hidden": 0,
- "label": "HR & Customer",
+ "label": "Human Resources",
  "links": [],
- "modified": "2026-12-05 21:12:33.991933",
+ "modified": "2026-12-05 21:26:27.604527",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
- "name": "HR & Customer",
+ "name": "Human Resources",
  "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
@@ -24,5 +24,5 @@
  "roles": [],
  "sequence_id": 10.0,
  "shortcuts": [],
- "title": "HR & Customer"
+ "title": "Human Resources"
 }

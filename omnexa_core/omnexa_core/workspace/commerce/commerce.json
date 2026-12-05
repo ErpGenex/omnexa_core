@@ -115,7 +115,7 @@
    "type": "Card Break"
   }
  ],
- "modified": "2026-12-04 23:21:12.073332",
+ "modified": "2026-12-05 20:39:15.509831",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Commerce",
@@ -147,7 +147,7 @@
  ],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 2.1,
+ "sequence_id": 2.08,
  "shortcuts": [
   {
    "color": "Cyan",

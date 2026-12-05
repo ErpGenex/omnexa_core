@@ -7,7 +7,7 @@
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
- "icon": "integration",
+ "icon": "retail",
  "idx": 0,
  "is_hidden": 0,
  "label": "Marketplace",
@@ -44,7 +44,7 @@
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 12.04,
+ "sequence_id": 13.04,
  "shortcuts": [
   {
    "color": "Blue",

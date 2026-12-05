@@ -12,7 +12,7 @@
  "is_hidden": 0,
  "label": "Platform & Administration",
  "links": [],
- "modified": "2026-12-04 23:21:15.999206",
+ "modified": "2026-12-05 20:33:44.200267",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Platform & Administration",
@@ -22,7 +22,7 @@
  "public": 1,
  "quick_lists": [],
  "roles": [],
- "sequence_id": 12.0,
+ "sequence_id": 13.0,
  "shortcuts": [],
  "title": "Platform & Administration"
 }

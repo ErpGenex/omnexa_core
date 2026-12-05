@@ -140,7 +140,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"label_ar": "الموارد البشرية",
 		"purpose": "HR, payroll, attendance, recruitment and employee lifecycle",
 		"icon": "users",
-		"parent_workspace": "HR & Customer",
+		"parent_workspace": "Human Resources",
 		"workspaces": [
 			"HR",
 		],

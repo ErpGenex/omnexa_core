@@ -41,7 +41,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-settings",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Purchase Settings",
    "link_count": 0,
@@ -52,7 +52,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-teams",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Supplier quotations (RFQ)",
    "link_count": 0,
@@ -63,7 +63,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Purchase Requests",
    "link_count": 0,
@@ -74,7 +74,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-teams",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Supplier Management",
    "link_count": 0,
@@ -85,7 +85,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Purchase Orders",
    "link_count": 0,
@@ -118,7 +118,7 @@
   },
   {
    "hidden": 0,
-   "icon": "icon-money-coins-1",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Supplier Payments",
    "link_count": 0,
@@ -139,7 +139,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Purchase Summary Report",
    "link_count": 0,
@@ -151,7 +151,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Supplier Performance Report",
    "link_count": 0,
@@ -163,7 +163,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Cost Analysis Report",
    "link_count": 0,
@@ -175,7 +175,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Pending Orders Report",
    "link_count": 0,
@@ -187,7 +187,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Delivery Delay Report",
    "link_count": 0,
@@ -199,7 +199,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Quotation comparison",
    "link_count": 0,
@@ -232,7 +232,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Currency Exchange Rate",
    "link_count": 0,
@@ -253,7 +253,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-tag",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Purchase Approval Rule",
    "link_count": 0,
@@ -264,7 +264,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Landed Cost Voucher",
    "link_count": 0,
@@ -275,7 +275,7 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Internal stock requests",
    "link_count": 0,
@@ -285,7 +285,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-04 23:21:11.952196",
+ "modified": "2026-12-05 20:33:29.061843",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Buy",
