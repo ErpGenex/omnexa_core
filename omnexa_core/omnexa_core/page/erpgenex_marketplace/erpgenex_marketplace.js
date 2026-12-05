@@ -140,6 +140,17 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 					<button class="btn btn-sm btn-light w-100" data-action="reset-filters">${__("Reset")}</button>
 				</div>
 			</div>
+			<div class="row g-2 mb-2">
+				<div class="col-md-3">
+					<select class="form-select form-select-sm" data-source-pref title="${__(
+						"Read source for install/update actions"
+					)}">
+						<option value="">${__("Source: ask each time")}</option>
+						<option value="local">${__("Source: local server")}</option>
+						<option value="github">${__("Source: GitHub")}</option>
+					</select>
+				</div>
+			</div>
 			<div class="mb-2 small" data-section="stats"></div>
 			<div class="d-none mb-2 p-2 d-flex flex-wrap align-items-center gap-2" data-section="bulk-bar">
 				<span class="small fw-bold" data-bulk-count></span>
@@ -214,6 +225,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 	let lastTrialDays = 7;
 	let sortColumn = "title";
 	let sortDir = "asc";
+	let preferredSource = "";
 	let catalogAutoRefreshTimer = null;
 	let lastScopePlan = null;
 	const selectedSlugs = new Set();
@@ -1273,7 +1285,10 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		const installRefs = Array.isArray(plan.install_refs) ? plan.install_refs : [];
 		const localAvailable = !!plan.local_available;
 		let installSource = "";
-		if (enabledSources.length > 1) {
+		const prefSource = enabledSources.find((s) => s && s.value === preferredSource && s.enabled);
+		if (prefSource) {
+			installSource = prefSource.value;
+		} else if (enabledSources.length > 1) {
 			installSource = await new Promise((resolve) => {
 				frappe.prompt(
 					[
@@ -1558,7 +1573,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 							`${__("Local server copy")}|local`,
 							`${__("GitHub approved repo")}|github`,
 						].join("\n"),
-						default: "auto",
+						default: preferredSource === "local" || preferredSource === "github" ? preferredSource : "auto",
 						description: __("Auto uses the local bench copy when present, otherwise GitHub."),
 					},
 					{
@@ -1581,7 +1596,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 					resolve(null);
 				},
 			});
-			d.set_value("bulk_install_source", "auto");
+			d.set_value("bulk_install_source", preferredSource === "local" || preferredSource === "github" ? preferredSource : "auto");
 			d.show();
 		});
 	}
@@ -1599,7 +1614,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 							`${__("GitHub (recommended)")}|github`,
 							`${__("Local server copy")}|local`,
 						].join("\n"),
-						default: "github",
+						default: preferredSource === "local" || preferredSource === "github" ? preferredSource : "local",
 						description: __("GitHub pulls a ref for each selected app, then migrates and rebuilds."),
 					},
 					{
@@ -1622,7 +1637,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 					resolve(null);
 				},
 			});
-			d.set_value("bulk_update_source", "github");
+			d.set_value("bulk_update_source", preferredSource === "local" || preferredSource === "github" ? preferredSource : "local");
 			d.show();
 		});
 	}
@@ -2060,8 +2075,11 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		const plan = (planResp && planResp.message) || {};
 		const updateSources = Array.isArray(plan.update_sources) ? plan.update_sources : [];
 		const enabledSources = updateSources.filter((s) => s && s.enabled);
-		let updateSource = "github";
-		if (enabledSources.length > 1) {
+		let updateSource = "";
+		const prefUpdateSource = enabledSources.find((s) => s && s.value === preferredSource && s.enabled);
+		if (prefUpdateSource) {
+			updateSource = prefUpdateSource.value;
+		} else if (enabledSources.length > 1) {
 			updateSource = await new Promise((resolve) => {
 				frappe.prompt(
 					[
@@ -2086,6 +2104,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		} else if (enabledSources.length === 1) {
 			updateSource = enabledSources[0].value || "github";
 		}
+		updateSource = updateSource || "local";
 		const targetRef = updateSource === "github" ? await pickUpdateTargetRef(plan, appSlug) : "";
 		if (targetRef === null) {
 			return;
@@ -2452,6 +2471,9 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 			e.preventDefault();
 			$(this).trigger("click");
 		}
+	});
+	$container.on("change", "[data-source-pref]", function () {
+		preferredSource = String($(this).val() || "");
 	});
 	$container.on("click", '[data-action="reset-filters"]', function () {
 		$container.find('[data-filter="search"]').val("");
