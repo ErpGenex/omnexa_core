@@ -1,0 +1,148 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:template_code",
+ "creation": "2026-12-05 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_code",
+  "title",
+  "title_ar",
+  "column_break_rt_1",
+  "color",
+  "icon",
+  "is_system",
+  "roles_section",
+  "roles",
+  "workspaces",
+  "activity_tags",
+  "permissions_section",
+  "permissions",
+  "notes_section",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_code",
+   "fieldtype": "Data",
+   "label": "Template Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Stable machine code, e.g. finance-officer."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "column_break_rt_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Color",
+   "default": "#2563eb",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Data",
+   "label": "Icon",
+   "description": "Icon class or emoji-free icon name."
+  },
+  {
+   "fieldname": "is_system",
+   "fieldtype": "Check",
+   "label": "System Template",
+   "default": "1",
+   "read_only": 1,
+   "description": "Seeded templates cannot be deleted."
+  },
+  {
+   "fieldname": "roles_section",
+   "fieldtype": "Section Break",
+   "label": "Roles"
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles",
+   "options": "Role Template Role",
+   "reqd": 1
+  },
+  {
+   "fieldname": "workspaces",
+   "fieldtype": "Table MultiSelect",
+   "label": "Workspaces",
+   "options": "Role Template Workspace"
+  },
+  {
+   "fieldname": "activity_tags",
+   "fieldtype": "Table MultiSelect",
+   "label": "Activity Tags",
+   "options": "Role Template Activity"
+  },
+  {
+   "fieldname": "permissions_section",
+   "fieldtype": "Section Break",
+   "label": "Default Permissions"
+  },
+  {
+   "fieldname": "permissions",
+   "fieldtype": "Table",
+   "label": "DocType Permissions",
+   "options": "Role Template Item"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "Role Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_virtual": 0
+}
