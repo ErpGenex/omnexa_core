@@ -1700,21 +1700,17 @@ def ensure_default_sidebar_workspace_order():
 		if not workspaces:
 			return
 
-		# Requested fixed order at top.
+		# Requested fixed order at top (exact name/title match preferred).
 		priority_buckets = [
 			{"dashboard"},
+			{"tax officer dashboard"},
 			{"accounting"},
-			{"fixed assets", "asset insurance"},
-			{"property management"},
-			{"re development"},
-			{"re marketing"},
-			{"maintenance core"},
-			{"sell", "sales"},
-			{"buy", "purchase", "purchasing"},
-			{"stock", "inventory", "warehouse"},
-			{"hr", "employee", "employees"},
-			{"settings", "core"},
-			{"marketplace", "market"},
+			{"sell"},
+			{"buy"},
+			{"stock"},
+			{"fixed assets"},
+			{"hr"},
+			{"commerce"},
 		]
 
 		def norm(text):
@@ -1736,14 +1732,23 @@ def ensure_default_sidebar_workspace_order():
 		used = set()
 		ordered = []
 		for bucket in priority_buckets:
+			pick = None
 			for ws in workspaces:
 				if ws["name"] in used:
 					continue
-				tokens = workspace_tokens(ws)
-				if tokens & bucket:
-					ordered.append(ws)
-					used.add(ws["name"])
+				if norm(ws.get("name")) in bucket or norm(ws.get("title")) in bucket:
+					pick = ws
 					break
+			if pick is None:
+				for ws in workspaces:
+					if ws["name"] in used:
+						continue
+					if workspace_tokens(ws) & bucket:
+						pick = ws
+						break
+			if pick is not None:
+				ordered.append(pick)
+				used.add(pick["name"])
 
 		remaining = [ws for ws in workspaces if ws["name"] not in used]
 
@@ -1763,6 +1768,20 @@ def ensure_default_sidebar_workspace_order():
 
 		remaining.sort(key=remaining_sort_key)
 		ordered.extend(remaining)
+
+		# Flat-sidebar groups always sit at the end: Settings, then Admin.
+		tail_buckets = [{"settings"}, {"admin", "administration"}]
+
+		def tail_rank(ws):
+			tokens = workspace_tokens(ws)
+			for idx, bucket in enumerate(tail_buckets):
+				if tokens & bucket:
+					return idx
+			return len(tail_buckets)
+
+		tail_items = [ws for ws in ordered if tail_rank(ws) < len(tail_buckets)]
+		ordered = [ws for ws in ordered if tail_rank(ws) == len(tail_buckets)]
+		ordered.extend(sorted(tail_items, key=tail_rank))
 
 		for idx, ws in enumerate(ordered, start=1):
 			frappe.db.set_value("Workspace", ws["name"], "sequence_id", idx, update_modified=False)

@@ -6,6 +6,7 @@ from __future__ import annotations
 import frappe
 
 from omnexa_core.omnexa_core.app_uninstall_groups import get_group_apps
+from omnexa_core.omnexa_core.sector_registry import flat_sidebar_enabled
 
 WORKSPACE_NAME = "Finance Group"
 
@@ -94,13 +95,18 @@ def sync_finance_group_sidebar(*, save: bool = True) -> dict:
 		frappe.db.set_value("Workspace", ws_name, "icon", icon, update_modified=False)
 		stats["icons_fixed"].append(ws_name)
 
+	flat = flat_sidebar_enabled()
 	for ws_name in _finance_vertical_workspaces():
 		if not frappe.db.exists("Workspace", ws_name):
 			continue
-		current = frappe.db.get_value("Workspace", ws_name, "parent_page") or ""
-		if current != parent:
-			frappe.db.set_value("Workspace", ws_name, "parent_page", parent, update_modified=False)
-			stats["reparented"].append(ws_name)
+		if flat:
+			if (frappe.db.get_value("Workspace", ws_name, "parent_page") or "").strip():
+				frappe.db.set_value("Workspace", ws_name, "parent_page", "", update_modified=False)
+		else:
+			current = frappe.db.get_value("Workspace", ws_name, "parent_page") or ""
+			if current != parent:
+				frappe.db.set_value("Workspace", ws_name, "parent_page", parent, update_modified=False)
+				stats["reparented"].append(ws_name)
 		icon = FINANCE_WORKSPACE_ICONS.get(ws_name, "loan")
 		frappe.db.set_value("Workspace", ws_name, "icon", icon, update_modified=False)
 		stats["icons_fixed"].append(ws_name)

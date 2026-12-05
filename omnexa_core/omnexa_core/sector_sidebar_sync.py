@@ -9,11 +9,13 @@ import frappe
 
 from omnexa_core.omnexa_core.sector_registry import (
 	ALWAYS_ROOT_WORKSPACES,
+	FLAT_SIDEBAR_GROUPS,
 	PRESERVE_EXISTING_PARENT,
 	SECTOR_DEFINITIONS,
 	SIDEBAR_HIDDEN_WORKSPACES,
 	build_workspace_sector_map,
 	build_workspace_sector_order_map,
+	flat_sidebar_enabled,
 	get_sector_legacy_titles,
 	get_sector_parent_titles,
 	get_sector_sidebar_title,
@@ -159,6 +161,66 @@ def _count_sector_children(parent_title: str, workspace_map: dict[str, str]) -> 
 	return count
 
 
+def _flatten_sidebar(stats: dict, *, save: bool = True) -> dict:
+	"""Flat mode: every workspace at sidebar root, sector parents hidden.
+
+	Also clears ``parent_page`` restored from workspace JSON exports on migrate,
+	so grouping can never reappear while flat mode is enabled.
+	"""
+	stats["flat_mode"] = True
+	flattened = 0
+	for ws in frappe.get_all("Workspace", filters={"public": 1}, fields=["name", "parent_page"]):
+		if (ws.get("parent_page") or "").strip():
+			frappe.db.set_value("Workspace", ws["name"], "parent_page", "", update_modified=False)
+			flattened += 1
+	stats["flattened"] = flattened
+
+	hidden_parents = []
+	parents_with_shortcuts = {
+		row.parent
+		for row in frappe.get_all(
+			"Workspace Shortcut", fields=["parent"], limit_page_length=0
+		)
+	}
+	for parent in get_sector_parent_titles():
+		if parent in parents_with_shortcuts:
+			# Real dashboard hub (e.g. Finance Group) — keep visible at root.
+			if frappe.db.exists("Workspace", parent):
+				frappe.db.set_value("Workspace", parent, "parent_page", "", update_modified=False)
+				frappe.db.set_value("Workspace", parent, "is_hidden", 0, update_modified=False)
+			continue
+		if frappe.db.exists("Workspace", parent):
+			frappe.db.set_value("Workspace", parent, "is_hidden", 1, update_modified=False)
+			frappe.db.set_value("Workspace", parent, "parent_page", "", update_modified=False)
+			hidden_parents.append(parent)
+	stats["hidden_parents"] = hidden_parents
+
+	# Re-apply the only allowed nesting: Settings / Admin flat-sidebar groups.
+	grouped = []
+	for parent, children in FLAT_SIDEBAR_GROUPS.items():
+		if not frappe.db.exists("Workspace", parent):
+			continue
+		frappe.db.set_value("Workspace", parent, "parent_page", "", update_modified=False)
+		for child in children:
+			if frappe.db.exists("Workspace", child):
+				frappe.db.set_value(
+					"Workspace", child, "parent_page", parent, update_modified=False
+				)
+				grouped.append(child)
+	stats["grouped"] = grouped
+
+	for ws_name in SIDEBAR_HIDDEN_WORKSPACES:
+		if frappe.db.exists("Workspace", ws_name):
+			frappe.db.set_value("Workspace", ws_name, "is_hidden", 1, update_modified=False)
+			frappe.db.set_value("Workspace", ws_name, "parent_page", "", update_modified=False)
+	stats.setdefault("hidden_workspaces", []).extend(SIDEBAR_HIDDEN_WORKSPACES)
+
+	if save:
+		frappe.db.commit()
+	frappe.clear_cache(doctype="Workspace")
+	return stats
+
+
 def sync_sector_sidebar(*, save: bool = True) -> dict:
 	"""Assign ``parent_page`` for registered workspaces; never hide or delete app workspaces."""
 	stats = {
@@ -171,6 +233,9 @@ def sync_sector_sidebar(*, save: bool = True) -> dict:
 		"skipped_unmapped": [],
 		"parents_visibility": [],
 	}
+
+	if flat_sidebar_enabled():
+		return _flatten_sidebar(stats, save=save)
 
 	finance_managed = _finance_managed_workspaces()
 	workspace_map = build_workspace_sector_map()

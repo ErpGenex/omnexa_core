@@ -196,6 +196,29 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 	},
 }
 
+# Flat-sidebar groups: in flat mode every workspace sits at sidebar root except
+# these, which nest under the named parent (``parent_page`` = parent title).
+FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
+	"Settings": [
+		"Theme Manager",
+		"Website",
+		"Build",
+		"Integrations",
+		"Integrations Hub",
+		"Tax Countries",
+	],
+	"Admin": [
+		"Tools",
+		"Users",
+		"Audit",
+		"Legal",
+		"Electronic Archive",
+		"Demo Studio",
+		"ERPGenex SaaS",
+		"Marketplace",
+	],
+}
+
 # Never reparent — preserve intentional sub-nesting (e.g. Fixed Assets → Asset Insurance).
 PRESERVE_EXISTING_PARENT: frozenset[str] = frozenset(
 	{
@@ -248,6 +271,19 @@ def resolve_workspace_name(name: str) -> str | None:
 		if frappe.db.exists("Workspace", candidate):
 			return candidate
 	return None
+
+
+def flat_sidebar_enabled() -> bool:
+	"""Flat desk sidebar mode — all workspaces at root, no sector groups.
+
+	Default on: the sidebar lists every workspace directly in
+	``sequence_id`` order. Set ``omnexa_flat_sidebar = false`` in
+	site_config.json to restore sector grouping.
+	"""
+	try:
+		return bool(frappe.conf.get("omnexa_flat_sidebar", True))
+	except Exception:
+		return True
 
 
 def get_sector_sidebar_title(spec: dict) -> str:
