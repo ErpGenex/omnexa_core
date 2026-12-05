@@ -116,6 +116,9 @@ def filter_workspace_sidebar(result: dict) -> dict:
 		for p in pages
 		if (p.get("name") or "") not in demo_keys and (p.get("title") or "") not in demo_keys
 	]
+	# Hidden workspaces 404 on their route anyway — never list them, not even
+	# for admins (has_access bypasses is_hidden upstream).
+	filtered = [p for p in filtered if not p.get("is_hidden")]
 	if len(filtered) != len(pages):
 		result = {**result, "pages": filtered}
 
