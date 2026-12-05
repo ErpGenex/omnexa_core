@@ -281,6 +281,7 @@ scheduler_events = {
 	],
 	"daily": [
 		"omnexa_core.erpgenex_scheduler.run_erpgenex_daily_jobs",
+		"omnexa_core.omnexa_core.partner_compliance.check_partner_legal_doc_expiry",
 	]}
 
 # Testing

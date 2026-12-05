@@ -19,6 +19,7 @@
 		"ownership_section",
 		"share_percent",
 		"status",
+		"legal_doc_alert",
 		"legal_docs",
 		"notes"
 	],
@@ -103,6 +104,15 @@
 			"options": "Active\nInactive\nSuspended",
 			"default": "Active",
 			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "legal_doc_alert",
+			"fieldtype": "Check",
+			"label": "Legal Doc Alert",
+			"default": "0",
+			"read_only": 1,
+			"description": "Set when any linked legal document is expired or expires within 30 days.",
 			"in_list_view": 1
 		},
 		{

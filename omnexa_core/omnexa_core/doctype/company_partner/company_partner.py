@@ -4,13 +4,27 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import add_days, nowdate
 
 
 class CompanyPartner(Document):
 	def validate(self):
+		self.refresh_legal_doc_alert()
 		self._validate_dates()
 		self._validate_duplicate()
 		self._validate_share()
+
+	def refresh_legal_doc_alert(self):
+		"""Flag partners with expired or soon-expiring legal documents (<=30d)."""
+		alert = False
+		horizon = add_days(nowdate(), 30)
+		for row in self.legal_docs or []:
+			if not row.expiry_date:
+				continue
+			if row.expiry_date <= horizon:
+				alert = True
+				break
+		self.legal_doc_alert = 1 if alert else 0
 
 	def _validate_dates(self):
 		if self.id_issue_date and self.id_expiry and self.id_expiry < self.id_issue_date:
