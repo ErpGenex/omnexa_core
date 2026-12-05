@@ -1,0 +1,135 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"autoname": "format:{company}-{branch}-{activity}",
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"engine": "InnoDB",
+	"field_order": [
+		"company",
+		"branch",
+		"activity",
+		"financial_section",
+		"financial_mode",
+		"own_legal_entity",
+		"financial_mode_note",
+		"lifecycle_section",
+		"status",
+		"effective_from",
+		"effective_to",
+		"notes"
+	],
+	"fields": [
+		{
+			"fieldname": "company",
+			"fieldtype": "Link",
+			"label": "Company",
+			"options": "Company",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "branch",
+			"fieldtype": "Link",
+			"label": "Branch",
+			"options": "Branch",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "financial_section",
+			"fieldtype": "Section Break",
+			"label": "Financial Model"
+		},
+		{
+			"fieldname": "financial_mode",
+			"fieldtype": "Select",
+			"label": "Financial Mode",
+			"options": "branch_dependent\nindependent",
+			"default": "branch_dependent",
+			"reqd": 1,
+			"description": "branch_dependent: postings carry the branch dimension only. independent: activity gets its own CoA subtree and standalone financial statements (same GL engine, no parallel ledger).",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "own_legal_entity",
+			"fieldtype": "Check",
+			"label": "Own Legal Entity",
+			"default": "0",
+			"description": "The activity operates under a separate legal entity (e.g. S.A.E / partnership)."
+		},
+		{
+			"fieldname": "financial_mode_note",
+			"fieldtype": "HTML",
+			"label": "",
+			"options": "<div class=\"text-muted small\">Independent mode requires the unified-CoA activity subtree convention (Q1/Q8 decision) and enables per-activity financial statements via the <code>activity</code> report filter. See <code>ACTIVITY_FINANCIAL_AND_PARTNERS_SPEC.md</code>.</div>"
+		},
+		{
+			"fieldname": "lifecycle_section",
+			"fieldtype": "Section Break",
+			"label": "Lifecycle"
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Active\nSuspended\nClosed",
+			"default": "Active",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "effective_from",
+			"fieldtype": "Date",
+			"label": "Effective From"
+		},
+		{
+			"fieldname": "effective_to",
+			"fieldtype": "Date",
+			"label": "Effective To"
+		},
+		{
+			"fieldname": "notes",
+			"fieldtype": "Small Text",
+			"label": "Notes"
+		}
+	],
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Core",
+	"name": "Branch Activity",
+	"owner": "Administrator",
+	"permissions": [
+		{
+			"create": 1,
+			"delete": 1,
+			"email": 1,
+			"export": 1,
+			"print": 1,
+			"read": 1,
+			"report": 1,
+			"role": "System Manager",
+			"share": 1,
+			"write": 1
+		},
+		{
+			"read": 1,
+			"role": "All"
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 1
+}

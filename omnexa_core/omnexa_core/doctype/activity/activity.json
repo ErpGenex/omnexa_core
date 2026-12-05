@@ -1,0 +1,159 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"autoname": "field:activity_code",
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"engine": "InnoDB",
+	"field_order": [
+		"activity_code",
+		"activity_name_en",
+		"activity_name_ar",
+		"app_slug",
+		"module",
+		"sector",
+		"status_section",
+		"status",
+		"is_system",
+		"presentation_section",
+		"icon",
+		"color",
+		"sort_order",
+		"details_section",
+		"description",
+		"financial_model_note"
+	],
+	"fields": [
+		{
+			"fieldname": "activity_code",
+			"fieldtype": "Data",
+			"label": "Activity Code",
+			"reqd": 1,
+			"unique": 1,
+			"in_list_view": 1,
+			"description": "Stable machine code, e.g. education, healthcare, trading."
+		},
+		{
+			"fieldname": "activity_name_en",
+			"fieldtype": "Data",
+			"label": "Name (English)",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "activity_name_ar",
+			"fieldtype": "Data",
+			"label": "Name (Arabic)",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "app_slug",
+			"fieldtype": "Data",
+			"label": "App Slug",
+			"description": "Frappe app that owns this activity (e.g. omnexa_education).",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "module",
+			"fieldtype": "Link",
+			"label": "Module",
+			"options": "Module Def"
+		},
+		{
+			"fieldname": "sector",
+			"fieldtype": "Data",
+			"label": "Sector",
+			"description": "Sector grouping for sidebar/workspace organization."
+		},
+		{
+			"fieldname": "status_section",
+			"fieldtype": "Section Break",
+			"label": "Status"
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Planned\nActive\nSuspended\nRetired",
+			"default": "Planned",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "is_system",
+			"fieldtype": "Check",
+			"label": "Is System Activity",
+			"default": "0",
+			"description": "System activities (e.g. General) cannot be deleted."
+		},
+		{
+			"fieldname": "presentation_section",
+			"fieldtype": "Section Break",
+			"label": "Presentation"
+		},
+		{
+			"fieldname": "icon",
+			"fieldtype": "Data",
+			"label": "Icon",
+			"description": "Desk icon class, e.g. es-line-education."
+		},
+		{
+			"fieldname": "color",
+			"fieldtype": "Data",
+			"label": "Color",
+			"description": "Hex color for dashboards/role templates, e.g. #2563eb."
+		},
+		{
+			"fieldname": "sort_order",
+			"fieldtype": "Int",
+			"label": "Sort Order",
+			"default": "0"
+		},
+		{
+			"fieldname": "details_section",
+			"fieldtype": "Section Break",
+			"label": "Details"
+		},
+		{
+			"fieldname": "description",
+			"fieldtype": "Small Text",
+			"label": "Description"
+		},
+		{
+			"fieldname": "financial_model_note",
+			"fieldtype": "HTML",
+			"label": "Financial Model",
+			"options": "<div class=\"text-muted small\">Per-company financial independence is configured on <b>Branch Activity</b> via <code>financial_mode</code>: <b>branch_dependent</b> (post under branch dimension) or <b>independent</b> (own CoA subtree + standalone financial statements). See ACTIVITY_FINANCIAL_AND_PARTNERS_SPEC.</div>"
+		}
+	],
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Core",
+	"name": "Activity",
+	"owner": "Administrator",
+	"permissions": [
+		{
+			"create": 1,
+			"delete": 1,
+			"email": 1,
+			"export": 1,
+			"print": 1,
+			"read": 1,
+			"report": 1,
+			"role": "System Manager",
+			"share": 1,
+			"write": 1
+		},
+		{
+			"read": 1,
+			"role": "All"
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 1
+}
