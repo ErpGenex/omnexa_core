@@ -270,3 +270,64 @@ table.data {
 .oxd-shell {
 	background: var(--omx-app-bg);
 }
+
+/* ============ 6. Converge Journey kit (--oj-*) onto Omnexa palette ============
+ * Declared on `body` (light theme only) so they win over each app's own
+ * :root definitions regardless of app_include_css load order.
+ */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
+	--oj-bg: var(--omx-app-bg);
+	--oj-card: var(--omx-surface);
+	--oj-text: var(--omx-text);
+	--oj-muted: var(--omx-text-secondary);
+	--oj-primary: var(--omx-primary);
+	--oj-primary-dark: var(--omx-primary-hover);
+	--oj-primary-light: var(--omx-primary-light);
+	--oj-accent: var(--omx-primary-light);
+	--oj-success: var(--omx-success);
+	--oj-warning: var(--omx-warning);
+	--oj-danger: var(--omx-danger);
+	--oj-radius: var(--omx-radius-lg);
+	--oj-radius-sm: var(--omx-radius);
+	--oj-shadow: var(--omx-shadow);
+	--oj-shadow-sm: var(--omx-shadow-sm);
+	--oj-font: var(--omx-font);
+}
+
+/* ============ 7. Converge EGX design system (--egx-*) ============ */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
+	--egx-primary: var(--omx-primary);
+	--egx-primary-hover: var(--omx-primary-hover);
+	--egx-primary-soft: var(--omx-primary-light);
+	--egx-primary-ring: rgba(23, 105, 210, 0.22);
+	--egx-success: var(--omx-success);
+	--egx-success-soft: #e5f6ee;
+	--egx-warning: var(--omx-warning);
+	--egx-warning-soft: #fdf3e3;
+	--egx-danger: var(--omx-danger);
+	--egx-danger-soft: #fdeaea;
+	--egx-neutral: var(--omx-text-secondary);
+	--egx-neutral-soft: var(--omx-surface-secondary);
+	--egx-text: var(--omx-text);
+	--egx-text-secondary: var(--omx-text-secondary);
+	--egx-muted: var(--omx-muted);
+	--egx-border: var(--omx-border);
+	--egx-border-light: var(--omx-surface-secondary);
+	--egx-surface: var(--omx-surface);
+	--egx-canvas: var(--omx-app-bg);
+	--egx-font: var(--omx-font);
+	--egx-shadow-sm: var(--omx-shadow-sm);
+	--egx-shadow: var(--omx-shadow);
+	--egx-shadow-md: var(--omx-shadow);
+	--egx-shadow-lg: var(--omx-shadow-lg);
+}
+
+/* ============ 8. Converge finance/portal accents (--app-*) ============
+ * Portal pages pick a per-vertical accent via --app-primary/--app-accent.
+ * Unify them on the enterprise primary so all portals share one identity.
+ */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
+	--app-primary: var(--omx-primary);
+	--app-secondary: var(--omx-primary-hover);
+	--app-accent: var(--omx-info);
+}
