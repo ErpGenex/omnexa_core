@@ -3364,3 +3364,43 @@ ZATCA Submission Log Register,سجل سجل ZATCA تقديم
 🩹 Nursing Station,🩹 Nursing Station
 🩺 Clinical,🩺 سريري
 🩺 Practitioners & OPD,🩺 الأطباء والعيادات الخارجية
+Access Manager,إدارة الوصول
+Access Matrix,مصفوفة الصلاحيات
+Dashboard Designer,مصمم لوحات التحكم
+My Dashboard,لوحتي
+Role Templates,قوالب الأدوار
+Drag a template onto a user card to apply it.,اسحب قالباً إلى بطاقة مستخدم لتطبيقه.
+Search users…,ابحث عن المستخدمين…
+Simulate Selected,محاكاة المحدد
+Username to simulate:,اسم المستخدم للمحاكاة:
+Click to revoke,انقر للإلغاء
+Revoke role {0} from {1}?,إلغاء الدور {0} من {1}؟
+Template applied,تم تطبيق القالب
+Applying template…,جارٍ تطبيق القالب…
+Access Simulation — {0},محاكاة الوصول — {0}
+Roles:,الأدوار:
+Readable DocTypes:,أنواع المستندات المقروءة:
+Visible Workspaces:,مساحات العمل المرئية:
+Filter by role (comma-separated)…,تصفية حسب الدور (مفصولة بفواصل)…
+Filter by DocType…,تصفية حسب نوع المستند…
+Load,تحميل
+{0} rows (showing {1}),{0} صف (عرض {1})
+refine filters, — حسّن عوامل التصفية
+Building matrix…,جارٍ بناء المصفوفة…
+Dynamic Dashboard,لوحة تحكم ديناميكية
+Preview as User,معاينة كمستخدم
+Open in Desk,فتح في المكتب
+Pick a preview user.,اختر مستخدماً للمعاينة.
+Running widgets…,جارٍ تشغيل الأدوات…
+Preview,معاينة
+No widgets yet — open the dashboard in Desk to add rows.,لا توجد أدوات بعد — افتح اللوحة في المكتب لإضافة صفوف.
+Title,العنوان
+Group By,تجميع حسب
+Aggregate,تجميع
+Color,اللون
+Nothing to preview — check role/company scope or widget permissions.,لا شيء للمعاينة — تحقق من نطاق الدور/الشركة أو صلاحيات الأداة.
+Loading…,جارٍ التحميل…
+Loading dashboard…,جارٍ تحميل اللوحة…
+No dashboard configured for your roles yet.,لا توجد لوحة مهيأة لأدوارك بعد.
+Shortcuts,اختصارات
+Not permitted — Access Manager rights required.,غير مسموح — صلاحيات مدير الوصول مطلوبة.
