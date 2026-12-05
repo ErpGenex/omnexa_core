@@ -40,6 +40,10 @@ OMNEXA_GLOBAL_COMPLIANCE_DOCTYPES = [
 	"BOM",
 	"Material Request",
 	"Purchase Requisition",
+	# Activity schedules (T2.15 — org_scope enforcement on schedule doctypes)
+	"Customer Schedule",
+	"Student Schedule",
+	"Patient Schedule",
 ]
 
 
