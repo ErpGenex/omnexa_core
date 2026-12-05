@@ -209,6 +209,8 @@ FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
 	],
 	"Admin": [
 		"Tools",
+		"E-Invoice",
+		"ZATCA",
 		"Users",
 		"Audit",
 		"Legal",
