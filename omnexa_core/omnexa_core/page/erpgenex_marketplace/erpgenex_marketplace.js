@@ -47,6 +47,11 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 				font-size: 11px;
 				line-height: 1.2;
 			}
+			.erpgenex-marketplace tr[data-category-header] td {
+				background-color: var(--light-bg, #f8f9fa);
+				border-bottom: 2px solid var(--border-color, #dee2e6);
+				font-weight: 600;
+			}
 		`;
 		document.head.appendChild(style);
 	}
@@ -56,6 +61,18 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		title: __("ErpGenEx Marketplace"),
 		single_column: true,
 	});
+
+	// Desk page template has no title-icon slot — inject the marketplace icon
+	// next to the page title so the page is visually identifiable.
+	page.$title_area
+		.find(".title-area")
+		.first()
+		.prepend(
+			`<span class="d-inline-flex align-items-center me-1 text-muted" aria-hidden="true">${frappe.utils.icon(
+				"es-line-all-apps",
+				"md"
+			)}</span>`
+		);
 
 	const $container = $(`
 		<div class="erpgenex-marketplace">
@@ -84,8 +101,13 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 			</div>
 			<div class="mb-3 text-muted" data-section="meta"></div>
 			<div class="row g-2 mb-2" data-section="filters">
-				<div class="col-md-5">
+				<div class="col-md-3">
 					<input type="text" class="form-control form-control-sm" data-filter="search" placeholder="${__("Search by title, description, slug, or version")}">
+				</div>
+				<div class="col-md-2">
+					<select class="form-select form-select-sm" data-filter="category" title="${__("Filter by category group")}">
+						<option value="">${__("All Categories")}</option>
+					</select>
 				</div>
 				<div class="col-md-2">
 					<select class="form-select form-select-sm" data-filter="activity">
@@ -93,12 +115,20 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 					</select>
 				</div>
 				<div class="col-md-2">
+					<select class="form-select form-select-sm" data-filter="install_status" title="${__("Filter by install status")}">
+						<option value="">${__("All install states")}</option>
+						<option value="installed">${__("Installed only")}</option>
+						<option value="not_installed">${__("Not installed only")}</option>
+					</select>
+				</div>
+				<div class="col-md-2">
 					<input type="text" class="form-control form-control-sm" data-filter="version" placeholder="${__("Version")}">
 				</div>
-				<div class="col-md-3">
+				<div class="col-md-1">
 					<button class="btn btn-sm btn-light w-100" data-action="reset-filters">${__("Reset")}</button>
 				</div>
 			</div>
+			<div class="mb-2 small" data-section="stats"></div>
 			<div class="d-none mb-2 p-2 d-flex flex-wrap align-items-center gap-2" data-section="bulk-bar">
 				<span class="small fw-bold" data-bulk-count></span>
 				<select class="form-select form-select-sm" data-action="group-select" style="width:auto;min-width:11rem;max-width:14rem" title="${__("App group")}">
@@ -110,6 +140,8 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 				<button type="button" class="btn btn-sm btn-outline-secondary" data-action="bulk-select-visible">${__("Select visible")}</button>
 				<button type="button" class="btn btn-sm btn-outline-secondary" data-action="bulk-select-installable">${__("Select installable")}</button>
 				<button type="button" class="btn btn-sm btn-outline-secondary" data-action="bulk-select-updateable">${__("Select updateable")}</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-action="bulk-select-installed">${__("Select installed")}</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-action="bulk-select-not-installed">${__("Select not installed")}</button>
 				<button type="button" class="btn btn-sm btn-light" data-action="bulk-clear">${__("Clear selection")}</button>
 				<button type="button" class="btn btn-sm btn-outline-primary" data-action="bulk-install-preview">${__("Preview install")}</button>
 				<button type="button" class="btn btn-sm btn-primary" data-action="bulk-install">${__("Install selected")}</button>
@@ -172,6 +204,87 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 	let lastScopePlan = null;
 	const selectedSlugs = new Set();
 	let uninstallGroups = [];
+
+	// App grouping configuration — maps activities to category groups with Arabic labels
+	const APP_CATEGORY_GROUPS = {
+		"Core & Infrastructure": {
+			key: "core_infra",
+			activities: ["Core", "ErpGenEx", "Backup", "Theme", "Setup"],
+			label_ar: "الأساسية والبنية التحتية",
+			icon: "es-line-settings"
+		},
+		"Accounting & Finance": {
+			key: "accounting_finance",
+			activities: ["Accounting", "Finance", "Consumer Finance", "Credit", "Factoring", "Leasing Finance", "Mortgage Finance", "Sme", "Sme Retail Finance", "Vehicle Finance"],
+			label_ar: "المحاسبة والمالية",
+			icon: "es-line-currency-dollar"
+		},
+		"Operations & Industry": {
+			key: "operations_industry",
+			activities: ["Manufacturing", "Construction", "Trading", "Services", "Mobility"],
+			label_ar: "العمليات والصناعة",
+			icon: "es-line-industry"
+		},
+		"Engineering & Projects": {
+			key: "engineering_projects",
+			activities: ["Engineering", "Projects", "Alm"],
+			label_ar: "الهندسة والمشاريع",
+			icon: "es-line-building"
+		},
+		"Real Estate": {
+			key: "real_estate",
+			activities: ["Real", "ErpGenEx"],
+			label_ar: "العقارات",
+			icon: "es-line-building-2"
+		},
+		"Education & Healthcare": {
+			key: "education_healthcare",
+			activities: ["Education", "Healthcare", "Nursery"],
+			label_ar: "التعليم والصحة",
+			icon: "es-line-heart-medical"
+		},
+		"Specialized Services": {
+			key: "specialized_services",
+			activities: ["Tourism", "Restaurant", "Agriculture"],
+			label_ar: "الخدمات المتخصصة",
+			icon: "es-line-star"
+		},
+		"IT & Intelligence": {
+			key: "it_intelligence",
+			activities: ["Intelligence", "Ai", "Edms", "Bridge"],
+			label_ar: "تقنية المعلومات والذكاء الاصطناعي",
+			icon: "es-line-cpu"
+		},
+		"HR & Customer": {
+			key: "hr_customer",
+			activities: ["Hr", "Customer", "User", "Experience"],
+			label_ar: "الموارد البشرية والعملاء",
+			icon: "es-line-users"
+		},
+		"Compliance & Audit": {
+			key: "compliance_audit",
+			activities: ["Audit", "Reporting", "Risk", "Einvoice"],
+			label_ar: "الامتثال والتدقيق",
+			icon: "es-line-shield-check"
+		},
+		"Legal & Licensing": {
+			key: "legal_licensing",
+			activities: ["Legal", "SaaS"],
+			label_ar: "القانونية والترخيص",
+			icon: "es-line-document"
+		}
+	};
+
+	function getCategoryForActivity(activity) {
+		if (!activity) return null;
+		const actLower = activity.toLowerCase();
+		for (const [groupName, group] of Object.entries(APP_CATEGORY_GROUPS)) {
+			if (group.activities.some(a => a.toLowerCase() === actLower)) {
+				return { key: group.key, label_ar: group.label_ar, icon: group.icon, group_name: groupName };
+			}
+		}
+		return { key: "other", label_ar: "أخرى", icon: "es-line-grid", group_name: "Other" };
+	}
 
 	function ensureMarketplaceSession() {
 		if (!frappe.session || frappe.session.user === "Guest") {
@@ -621,6 +734,17 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		if (selected && activities.includes(selected)) $activity.val(selected);
 	}
 
+	function updateCategoryFilterOptions() {
+		const $category = $container.find('[data-filter="category"]');
+		const selected = $category.val() || "";
+		$category.empty();
+		$category.append(`<option value="">${__("All Categories")}</option>`);
+		Object.entries(APP_CATEGORY_GROUPS).forEach(([groupName, group]) => {
+			$category.append(`<option value="${frappe.utils.escape_html(group.key)}">${frappe.utils.escape_html(group.label_ar)}</option>`);
+		});
+		if (selected) $category.val(selected);
+	}
+
 	function parseUpdatedTs(item) {
 		const v = item.updated_at;
 		if (!v) return 0;
@@ -712,24 +836,57 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		});
 	}
 
+	function readFilterValues() {
+		return {
+			q: String($container.find('[data-filter="search"]').val() || "").trim().toLowerCase(),
+			category: String($container.find('[data-filter="category"]').val() || "").trim(),
+			activity: String($container.find('[data-filter="activity"]').val() || "").trim(),
+			installStatus: String($container.find('[data-filter="install_status"]').val() || "").trim(),
+			version: String($container.find('[data-filter="version"]').val() || "").trim().toLowerCase(),
+			from: String($container.find('[data-filter="updated_from"]').val() || "").trim(),
+			to: String($container.find('[data-filter="updated_to"]').val() || "").trim(),
+		};
+	}
+
+	function itemMatchesFilters(item, f) {
+		const haystack = `${item.title || ""} ${item.app_slug || ""} ${item.short_description || ""} ${item.current_version || ""}`.toLowerCase();
+		if (f.q && !haystack.includes(f.q)) return false;
+		if (f.category) {
+			const category = getCategoryForActivity(item.activity);
+			if (category.key !== f.category) return false;
+		}
+		if (f.activity && String(item.activity || "General").trim() !== f.activity) return false;
+		if (f.installStatus === "installed" && !item.is_installed) return false;
+		if (f.installStatus === "not_installed" && item.is_installed) return false;
+		if (f.version && !String(item.current_version || "").toLowerCase().includes(f.version)) return false;
+		const day = item.updated_at ? String(item.updated_at).slice(0, 10) : "";
+		if (f.from && (!day || day < f.from)) return false;
+		if (f.to && (!day || day > f.to)) return false;
+		return true;
+	}
+
+	function getFilteredItems() {
+		const f = readFilterValues();
+		return (allItems || []).filter((item) => itemMatchesFilters(item, f));
+	}
+
+	function updateStatsSection(totalCount, visibleCount) {
+		const $stats = $container.find('[data-section="stats"]');
+		if (!$stats.length) return;
+		const items = allItems || [];
+		const installed = items.filter((i) => i.is_installed).length;
+		const updates = items.filter((i) => i.is_installed && i.update_available).length;
+		$stats.html(
+			`<span class="text-muted">${__("Showing {0} of {1} apps", [String(visibleCount), String(totalCount)])}</span>` +
+			` · <span class="text-success">${__("{0} installed", [String(installed)])}</span>` +
+			` · <span class="text-warning">${__("{0} not installed", [String(totalCount - installed)])}</span>` +
+			(updates ? ` · <span class="text-info">${__("{0} update available", [String(updates)])}</span>` : "")
+		);
+	}
+
 	function applyFiltersAndRender() {
-		const q = String($container.find('[data-filter="search"]').val() || "").trim().toLowerCase();
-		const activity = String($container.find('[data-filter="activity"]').val() || "").trim();
-		const version = String($container.find('[data-filter="version"]').val() || "").trim().toLowerCase();
-		const from = String($container.find('[data-filter="updated_from"]').val() || "").trim();
-		const to = String($container.find('[data-filter="updated_to"]').val() || "").trim();
-
-		const filtered = (allItems || []).filter((item) => {
-			const haystack = `${item.title || ""} ${item.app_slug || ""} ${item.short_description || ""} ${item.current_version || ""}`.toLowerCase();
-			if (q && !haystack.includes(q)) return false;
-			if (activity && String(item.activity || "General").trim() !== activity) return false;
-			if (version && !String(item.current_version || "").toLowerCase().includes(version)) return false;
-			const day = item.updated_at ? String(item.updated_at).slice(0, 10) : "";
-			if (from && (!day || day < from)) return false;
-			if (to && (!day || day > to)) return false;
-			return true;
-		});
-
+		const filtered = getFilteredItems();
+		updateStatsSection((allItems || []).length, filtered.length);
 		const rows = sortFilteredRows(filtered);
 
 		if (!rows.length) {
@@ -739,7 +896,45 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 			updateBulkBar();
 			return;
 		}
-		$container.find('[data-section="rows"]').html(rows.map(renderRow).join(""));
+
+		// Group by category if no specific category filter is active
+		const f = readFilterValues();
+		const useGrouping = !f.category;
+
+		if (useGrouping) {
+			// Group items by category
+			const grouped = {};
+			rows.forEach(item => {
+				const category = getCategoryForActivity(item.activity);
+				const key = category.key;
+				if (!grouped[key]) {
+					grouped[key] = {
+						label_ar: category.label_ar,
+						icon: category.icon,
+						items: []
+					};
+				}
+				grouped[key].items.push(item);
+			});
+
+			// Render with category headers
+			let html = "";
+			Object.entries(grouped).forEach(([key, group]) => {
+				html += `<tr class="table-light" data-category-header="${key}">
+					<td colspan="12" class="py-2">
+						<span class="me-2">${frappe.utils.icon(group.icon, "sm")}</span>
+						<strong>${frappe.utils.escape_html(group.label_ar)}</strong>
+						<span class="text-muted small ms-2">(${group.items.length})</span>
+					</td>
+				</tr>`;
+				html += group.items.map(renderRow).join("");
+			});
+			$container.find('[data-section="rows"]').html(html);
+		} else {
+			// Flat view when category filter is active
+			$container.find('[data-section="rows"]').html(rows.map(renderRow).join(""));
+		}
+
 		updateSortColumnIndicators();
 		syncBulkSelectAllCheckbox(rows);
 		updateBulkBar();
@@ -1009,6 +1204,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		await initActivityScopePanel(payload);
 		await loadUninstallGroups();
 		updateActivityFilterOptions(items);
+		updateCategoryFilterOptions();
 		const gh = frappe.utils.escape_html(payload.github_base || "https://github.com/ErpGenex");
 		const helpHtml = payload.license_help_html || "";
 		const companyActivity = frappe.utils.escape_html(payload.company_activity || __("General"));
@@ -1607,21 +1803,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 	}
 
 	function getFilteredRows() {
-		const q = String($container.find('[data-filter="search"]').val() || "").trim().toLowerCase();
-		const activity = String($container.find('[data-filter="activity"]').val() || "").trim();
-		const version = String($container.find('[data-filter="version"]').val() || "").trim().toLowerCase();
-		const from = String($container.find('[data-filter="updated_from"]').val() || "").trim();
-		const to = String($container.find('[data-filter="updated_to"]').val() || "").trim();
-		return (allItems || []).filter((item) => {
-			const haystack = `${item.title || ""} ${item.app_slug || ""} ${item.short_description || ""} ${item.current_version || ""}`.toLowerCase();
-			if (q && !haystack.includes(q)) return false;
-			if (activity && String(item.activity || "General").trim() !== activity) return false;
-			if (version && !String(item.current_version || "").toLowerCase().includes(version)) return false;
-			const day = item.updated_at ? String(item.updated_at).slice(0, 10) : "";
-			if (from && (!day || day < from)) return false;
-			if (to && (!day || day > to)) return false;
-			return true;
-		});
+		return getFilteredItems();
 	}
 
 	function getSelectedSlugsList() {
@@ -2092,6 +2274,18 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 			.forEach((item) => selectedSlugs.add(String(item.app_slug || "")));
 		applyFiltersAndRender();
 	});
+	$container.on("click", '[data-action="bulk-select-installed"]', function () {
+		getFilteredRows()
+			.filter((item) => item.is_installed)
+			.forEach((item) => selectedSlugs.add(String(item.app_slug || "")));
+		applyFiltersAndRender();
+	});
+	$container.on("click", '[data-action="bulk-select-not-installed"]', function () {
+		getFilteredRows()
+			.filter((item) => !item.is_installed)
+			.forEach((item) => selectedSlugs.add(String(item.app_slug || "")));
+		applyFiltersAndRender();
+	});
 	$container.on("click", '[data-action="bulk-clear"]', function () {
 		selectedSlugs.clear();
 		applyFiltersAndRender();
@@ -2161,6 +2355,7 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		$container.find('[data-filter="version"]').val("");
 		$container.find('[data-filter="updated_from"]').val("");
 		$container.find('[data-filter="updated_to"]').val("");
+		$container.find('[data-filter="install_status"]').val("");
 		sortColumn = "title";
 		sortDir = "asc";
 		applyFiltersAndRender();

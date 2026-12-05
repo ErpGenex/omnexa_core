@@ -1,0 +1,21 @@
+{
+ "action": "Go to Page",
+ "action_label": "Open workspace",
+ "creation": "2026-12-04 20:22:57.640094",
+ "description": "Return here for shortcuts, charts, and lists for **Compliance & Audit**.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-04 23:21:07.111469",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-compliance_&_audit-home",
+ "owner": "Administrator",
+ "path": "Workspaces/Compliance & Audit",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Explore this workspace",
+ "validate_action": 1
+}

@@ -184,7 +184,7 @@ after_app_install = "omnexa_core.install.after_any_app_install"
 # Name of the app being uninstalled is passed as an argument
 
 # before_app_uninstall = "omnexa_core.utils.before_app_uninstall"
-# after_app_uninstall = "omnexa_core.utils.after_app_uninstall"
+after_app_uninstall = "omnexa_core.orphan_reference_cleanup.after_any_app_uninstall"
 
 # Desk Notifications
 # ------------------

@@ -1,0 +1,21 @@
+{
+ "action": "Go to Page",
+ "action_label": "Open workspace",
+ "creation": "2026-12-04 20:22:59.659050",
+ "description": "Return here for shortcuts, charts, and lists for **Operations & Industry**.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-04 23:21:08.335299",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-operations_&_industry-home",
+ "owner": "Administrator",
+ "path": "Workspaces/Operations & Industry",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Explore this workspace",
+ "validate_action": 1
+}

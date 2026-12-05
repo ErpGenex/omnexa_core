@@ -237,32 +237,52 @@ def _app_display_meta(app_slug: str) -> tuple[str, str]:
 	return title, description
 
 
+def _is_svg_sprite(path: str) -> bool:
+	"""True for SVG sprite sheets (<symbol> defs) which render blank inside <img>."""
+	try:
+		with open(path, "r", encoding="utf-8", errors="ignore") as f:
+			return "<symbol" in f.read(4096)
+	except Exception:
+		return False
+
+
 def _guess_icon_path(app_slug: str) -> str:
 	"""Resolve icon from app public assets; fallback to generic icon."""
+	fallback = "/assets/frappe/images/frappe-framework-logo.svg"
 	try:
 		app_path = frappe.get_app_path(app_slug)
 	except Exception:
-		return "/assets/frappe/images/frappe-framework-logo.svg"
+		return fallback
 
 	public_path = os.path.join(app_path, "public")
 	if not os.path.isdir(public_path):
-		return "/assets/frappe/images/frappe-framework-logo.svg"
+		return fallback
+
+	# Canonical logo at public root first (see app_logo_registry: /assets/{app}/logo.png)
+	for name in ("logo.png", "logo.svg", "logo.jpg", "logo.jpeg", "icon.png", "icon.svg"):
+		candidate = os.path.join(public_path, name)
+		if os.path.isfile(candidate) and not (name.endswith(".svg") and _is_svg_sprite(candidate)):
+			return f"/assets/{app_slug}/{name}"
 
 	patterns = [
-		os.path.join(public_path, "**", "*icon*.svg"),
 		os.path.join(public_path, "**", "*logo*.svg"),
-		os.path.join(public_path, "**", "*.svg"),
-		os.path.join(public_path, "**", "*icon*.png"),
 		os.path.join(public_path, "**", "*logo*.png"),
+		os.path.join(public_path, "**", "*icon*.svg"),
+		os.path.join(public_path, "**", "*icon*.png"),
+		os.path.join(public_path, "**", "*.svg"),
 		os.path.join(public_path, "**", "*.png"),
 	]
 	for pat in patterns:
-		matches = glob.glob(pat, recursive=True)
+		matches = sorted(
+			m
+			for m in glob.glob(pat, recursive=True)
+			if not (m.endswith(".svg") and _is_svg_sprite(m))
+		)
 		if matches:
 			rel = os.path.relpath(matches[0], public_path).replace(os.sep, "/")
 			return f"/assets/{app_slug}/{rel}"
 
-	return "/assets/frappe/images/frappe-framework-logo.svg"
+	return fallback
 
 
 def _catalog_seed() -> list[dict]:

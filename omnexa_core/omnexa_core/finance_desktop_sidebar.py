@@ -8,6 +8,59 @@ import frappe
 from .finance_demo.finance_role_demo import ROLE_DEMO_WORKSPACE_NAMES
 
 
+def _drop_uninstalled_app_workspaces(pages: list) -> list:
+	"""Drop workspaces owned by apps that are not installed on this site at all.
+
+	Catches desks whose owning app is known via aliases / vertical registry even
+	when their ``module`` points at Omnexa Core or another installed module.
+	"""
+	try:
+		from omnexa_core.omnexa_core.app_visibility import _workspace_app_slug
+	except Exception:
+		return pages
+
+	installed = set(frappe.get_installed_apps() or [])
+	kept = []
+	for page in pages:
+		try:
+			app = _workspace_app_slug(page)
+		except Exception:
+			app = None
+		if app and app not in installed:
+			continue
+		kept.append(page)
+	return kept
+
+
+def _drop_empty_sector_groups(pages: list) -> list:
+	"""Sector group headers only stay while at least one child workspace is visible."""
+	try:
+		from omnexa_core.omnexa_core.sector_registry import get_sector_parent_titles
+
+		sector_titles = set(get_sector_parent_titles())
+	except Exception:
+		return pages
+	if not sector_titles:
+		return pages
+
+	child_counts: dict[str, int] = {}
+	for page in pages:
+		parent = (page.get("parent_page") or "").strip()
+		if parent:
+			child_counts[parent] = child_counts.get(parent, 0) + 1
+
+	kept = []
+	for page in pages:
+		title = (page.get("title") or page.get("name") or "").strip()
+		name = (page.get("name") or "").strip()
+		if (title in sector_titles or name in sector_titles) and not (
+			child_counts.get(title, 0) or child_counts.get(name, 0)
+		):
+			continue
+		kept.append(page)
+	return kept
+
+
 def filter_workspace_sidebar(result: dict) -> dict:
 	"""Remove role-demo stub workspaces and out-of-activity desks from sidebar."""
 	pages = result.get("pages") or []
@@ -48,6 +101,13 @@ def filter_workspace_sidebar(result: dict) -> dict:
 				result = {**result, "pages": filtered}
 	except Exception:
 		frappe.log_error(title="Omnexa: activity sidebar filter failed")
+
+	# Never list workspaces of apps that are not installed, and never show an
+	# empty sector group — a group stays only while it has at least one visible child.
+	pages = result.get("pages") or []
+	filtered = _drop_empty_sector_groups(_drop_uninstalled_app_workspaces(pages))
+	if len(filtered) != len(pages):
+		result = {**result, "pages": filtered}
 
 	return result
 

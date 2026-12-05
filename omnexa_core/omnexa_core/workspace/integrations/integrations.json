@@ -1,0 +1,103 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Integrations Hub\", \"col\": 12}}, {\"id\": \"egx-int-h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Integrations</b></span>\", \"col\": 12}}, {\"id\": \"egx-int-c1\", \"type\": \"card\", \"data\": {\"card_name\": \"E-Invoicing\", \"col\": 4}}, {\"id\": \"egx-int-c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Payment & channels\", \"col\": 4}}]",
+ "creation": "2026-07-20 03:54:13.883158",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "integration",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Integrations",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 E-Invoicing",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-attachment",
+   "is_query_report": 0,
+   "label": "E-Document Submission",
+   "link_count": 0,
+   "link_to": "E-Document Submission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Tax Authority Profile",
+   "link_count": 0,
+   "link_to": "Tax Authority Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Signing Profile",
+   "link_count": 0,
+   "link_to": "Signing Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcb0 Payment & channels",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "icon-money-coins-1",
+   "is_query_report": 0,
+   "label": "Payment Intent",
+   "link_count": 0,
+   "link_to": "Payment Intent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Web Order",
+   "link_count": 0,
+   "link_to": "Web Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-04 23:21:15.575553",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "Integrations",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "IT & Intelligence",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 9.02,
+ "shortcuts": [],
+ "title": "Integrations"
+}

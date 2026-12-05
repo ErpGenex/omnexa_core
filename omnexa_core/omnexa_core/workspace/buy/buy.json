@@ -1,6 +1,24 @@
 {
- "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX — Buy\", \"col\": 12}}, {\"id\": \"buy-settings-h\", \"type\": \"header\", \"data\": {\"text\": \"<b>⚙ Settings</b>\", \"col\": 12}}, {\"id\": \"buy-settings-s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Omnexa Purchase Settings\", \"col\": 3}}, {\"id\": \"omx-buy-h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Buy</b></span><br><span class=\\\"text-muted\\\">Request-to-pay — إعدادات المشتريات (شركة/فرع/ضريبة/عملات)، الموردين، الدورة، التقارير المحلية</span>\", \"col\": 12}}, {\"id\": \"omx-buy-csettings\", \"type\": \"card\", \"data\": {\"card_name\": \"Purchase Settings\", \"col\": 4}}, {\"id\": \"omx-buy-c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Procurement setup (tax & FX)\", \"col\": 4}}, {\"id\": \"omx-buy-c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Suppliers\", \"col\": 4}}, {\"id\": \"omx-buy-c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Procurement cycle\", \"col\": 4}}, {\"id\": \"omx-buy-c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance & approvals\", \"col\": 4}}, {\"id\": \"omx-buy-c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Local procurement reports\", \"col\": 4}}]",
+ "charts": [
+  {
+   "chart_name": "Buy \u00b7 Purchase Order Trend",
+   "label": "Buy \u00b7 Purchase Order Trend"
+  },
+  {
+   "chart_name": "Buy \u00b7 Purchase Receipt Trend",
+   "label": "Buy \u00b7 Purchase Receipt Trend"
+  },
+  {
+   "chart_name": "Buy \u00b7 Purchase Invoice Trend",
+   "label": "Buy \u00b7 Purchase Invoice Trend"
+  },
+  {
+   "chart_name": "Buy \u00b7 Purchase Order Vol",
+   "label": "Buy \u00b7 Purchase Order Vol"
+  }
+ ],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Buy\", \"col\": 12}}, {\"id\": \"buy-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Buy</b></span>\", \"col\": 12}}, {\"id\": \"buy-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"buy-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Settings\", \"col\": 4}}, {\"id\": \"buy-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier quotations (RFQ)\", \"col\": 4}}, {\"id\": \"buy-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Requests\", \"col\": 4}}, {\"id\": \"buy-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Management\", \"col\": 4}}, {\"id\": \"buy-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Orders\", \"col\": 4}}, {\"id\": \"buy-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Goods Receipt\", \"col\": 4}}, {\"id\": \"buy-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Invoices\", \"col\": 4}}, {\"id\": \"buy-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Payments\", \"col\": 4}}, {\"id\": \"buy-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"buy-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency Exchange Rate\", \"col\": 4}}, {\"id\": \"buy-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Approval Rule\", \"col\": 4}}, {\"id\": \"buy-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Landed Cost Voucher\", \"col\": 4}}, {\"id\": \"buy-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal stock requests\", \"col\": 4}}, {\"id\": \"buy-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Buy Settings\", \"col\": 4}}, {\"id\": \"buy-op14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"buy-op15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency Exchange Rate\", \"col\": 4}}, {\"id\": \"buy-op16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier\", \"col\": 4}}, {\"id\": \"buy-op17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Request\", \"col\": 4}}, {\"id\": \"buy-op18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Order\", \"col\": 4}}, {\"id\": \"buy-op19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Receipt\", \"col\": 4}}, {\"id\": \"buy-op20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Invoice\", \"col\": 4}}, {\"id\": \"buy-op21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Entry\", \"col\": 4}}, {\"id\": \"buy-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"buy-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Summary Report\", \"col\": 4}}, {\"id\": \"buy-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Performance Report\", \"col\": 4}}, {\"id\": \"buy-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cost Analysis Report\", \"col\": 4}}, {\"id\": \"buy-rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Orders Report\", \"col\": 4}}, {\"id\": \"buy-rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Delay Report\", \"col\": 4}}, {\"id\": \"buy-rp5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotation comparison\", \"col\": 4}}, {\"id\": \"buy-rp6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Register\", \"col\": 4}}, {\"id\": \"buy-rp7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Purchase Order Lines\", \"col\": 4}}, {\"id\": \"buy-rp8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Delivery Performance\", \"col\": 4}}, {\"id\": \"buy-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"buy-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Suppliers\", \"col\": 4}}, {\"id\": \"buy-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase requests\", \"col\": 4}}, {\"id\": \"buy-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase orders\", \"col\": 4}}, {\"id\": \"buy-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase receipts\", \"col\": 4}}, {\"id\": \"buy-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase invoices\", \"col\": 4}}, {\"id\": \"buy-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Landed cost vouchers\", \"col\": 4}}, {\"id\": \"buy-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase approval rules\", \"col\": 4}}, {\"id\": \"buy-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Branch\", \"col\": 4}}, {\"id\": \"buy-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Company\", \"col\": 4}}, {\"id\": \"buy-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}, {\"id\": \"buy-ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Order Trend\", \"col\": 4}}, {\"id\": \"buy-ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Receipt Trend\", \"col\": 4}}, {\"id\": \"buy-ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Invoice Trend\", \"col\": 4}}, {\"id\": \"buy-ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Order Vol\", \"col\": 4}}]",
+ "creation": "2026-07-20 03:54:13.619135",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -13,16 +31,19 @@
  "links": [
   {
    "hidden": 0,
+   "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "Purchase Settings",
+   "label": "\u2699\ufe0f Operations",
    "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
+   "icon": "es-line-settings",
    "is_query_report": 0,
-   "label": "Omnexa Purchase Settings",
+   "label": "Purchase Settings",
    "link_count": 0,
    "link_to": "Omnexa Purchase Settings",
    "link_type": "DocType",
@@ -31,14 +52,176 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-teams",
    "is_query_report": 0,
-   "label": "Procurement setup (tax & FX)",
+   "label": "Supplier quotations (RFQ)",
    "link_count": 0,
+   "link_to": "Purchase Quotation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 0,
+   "label": "Purchase Requests",
+   "link_count": 0,
+   "link_to": "Purchase Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-teams",
+   "is_query_report": 0,
+   "label": "Supplier Management",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 0,
+   "label": "Purchase Orders",
+   "link_count": 0,
+   "link_to": "Purchase Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Goods Receipt",
+   "link_count": 0,
+   "link_to": "Purchase Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Purchase Invoices",
+   "link_count": 0,
+   "link_to": "Purchase Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "icon-money-coins-1",
+   "is_query_report": 0,
+   "label": "Supplier Payments",
+   "link_count": 0,
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Local Procurement Reports",
+   "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 1,
+   "label": "Purchase Summary Report",
+   "link_count": 0,
+   "link_to": "Purchase Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 1,
+   "label": "Supplier Performance Report",
+   "link_count": 0,
+   "link_to": "Supplier Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 1,
+   "label": "Cost Analysis Report",
+   "link_count": 0,
+   "link_to": "Purchase Cost Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 1,
+   "label": "Pending Orders Report",
+   "link_count": 0,
+   "link_to": "Open Purchase Order Lines",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Order",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 1,
+   "label": "Delivery Delay Report",
+   "link_count": 0,
+   "link_to": "Purchase Delivery Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Order",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 1,
+   "label": "Quotation comparison",
+   "link_count": 0,
+   "link_to": "Purchase Quotation Comparison",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Quotation",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83e\uddfe Domain setup (tax \u00b7 FX)",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "Tax Rule",
    "link_count": 0,
@@ -49,6 +232,7 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-table-view",
    "is_query_report": 0,
    "label": "Currency Exchange Rate",
    "link_count": 0,
@@ -59,130 +243,17 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "Suppliers",
+   "label": "\ud83d\udd27 Supporting (approvals \u00b7 landed cost)",
    "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
-   "label": "Supplier",
-   "link_count": 0,
-   "link_to": "Supplier",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Supplier Category",
-   "link_count": 0,
-   "link_to": "Supplier Category",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Supplier Contract (pricing)",
-   "link_count": 0,
-   "link_to": "Supplier Contract",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Procurement cycle (Request → PO → Receipt → Invoice → Payment)",
-   "link_count": 0,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Request",
-   "link_count": 0,
-   "link_to": "Purchase Request",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Quotation",
-   "link_count": 0,
-   "link_to": "Purchase Quotation",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Order",
-   "link_count": 0,
-   "link_to": "Purchase Order",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Receipt",
-   "link_count": 0,
-   "link_to": "Purchase Receipt",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Invoice",
-   "link_count": 0,
-   "link_to": "Purchase Invoice",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Payment Entry (supplier payments)",
-   "link_count": 0,
-   "link_to": "Payment Entry",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Landed Cost Voucher",
-   "link_count": 0,
-   "link_to": "Landed Cost Voucher",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Governance & approvals",
-   "link_count": 0,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
+   "icon": "es-line-tag",
    "is_query_report": 0,
    "label": "Purchase Approval Rule",
    "link_count": 0,
@@ -193,90 +264,354 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-table-view",
    "is_query_report": 0,
-   "label": "Purchase Budget",
+   "label": "Landed Cost Voucher",
    "link_count": 0,
-   "link_to": "Purchase Budget",
+   "link_to": "Landed Cost Voucher",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   },
   {
    "hidden": 0,
+   "icon": "es-line-table-view",
    "is_query_report": 0,
-   "label": "Local procurement reports (workspace only)",
+   "label": "Internal stock requests",
    "link_count": 0,
+   "link_to": "Stock Transfer Request",
+   "link_type": "DocType",
    "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Register",
-   "link_count": 0,
-   "link_to": "Purchase Register",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Supplier Ledger",
-   "link_count": 0,
-   "link_to": "Supplier Ledger",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Journal Entry",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Open Purchase Order Lines",
-   "link_count": 0,
-   "link_to": "Open Purchase Order Lines",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Order",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Delivery Performance",
-   "link_count": 0,
-   "link_to": "Purchase Delivery Performance",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Order",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Purchase Quotation Comparison",
-   "link_count": 0,
-   "link_to": "Purchase Quotation Comparison",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Quotation",
    "type": "Link"
   }
  ],
- "modified": "2026-04-17 22:00:00",
+ "modified": "2026-12-04 23:21:11.952196",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Buy",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Suppliers",
+   "number_card_name": "Suppliers"
+  },
+  {
+   "label": "Purchase requests",
+   "number_card_name": "Purchase requests"
+  },
+  {
+   "label": "Purchase orders",
+   "number_card_name": "Purchase orders"
+  },
+  {
+   "label": "Purchase receipts",
+   "number_card_name": "Purchase receipts"
+  },
+  {
+   "label": "Purchase invoices",
+   "number_card_name": "Purchase invoices"
+  },
+  {
+   "label": "Landed cost vouchers",
+   "number_card_name": "Landed cost vouchers"
+  },
+  {
+   "label": "Purchase approval rules",
+   "number_card_name": "Purchase approval rules"
+  },
+  {
+   "label": "Branch",
+   "number_card_name": "Branch"
+  },
+  {
+   "label": "Company",
+   "number_card_name": "Company"
+  },
+  {
+   "label": "Demo Execution Log",
+   "number_card_name": "Demo Execution Log"
+  },
+  {
+   "label": "E-Document Submission",
+   "number_card_name": "E-Document Submission"
+  },
+  {
+   "label": "Event Audit Log",
+   "number_card_name": "Event Audit Log"
+  }
+ ],
  "owner": "Administrator",
- "parent_page": "",
+ "parent_page": "Core & Infrastructure",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 3.0,
- "shortcuts": [],
+ "sequence_id": 2.03,
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Settings",
+   "link_to": "Omnexa Purchase Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Supplier quotations (RFQ)",
+   "link_to": "Purchase Quotation",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Requests",
+   "link_to": "Purchase Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Supplier Management",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Orders",
+   "link_to": "Purchase Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Goods Receipt",
+   "link_to": "Purchase Receipt",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Invoices",
+   "link_to": "Purchase Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Supplier Payments",
+   "link_to": "Payment Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Tax Rule",
+   "link_to": "Tax Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Currency Exchange Rate",
+   "link_to": "Currency Exchange Rate",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Approval Rule",
+   "link_to": "Purchase Approval Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Landed Cost Voucher",
+   "link_to": "Landed Cost Voucher",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Internal stock requests",
+   "link_to": "Stock Transfer Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Buy Settings",
+   "link_to": "Omnexa Purchase Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Tax Rule",
+   "link_to": "Tax Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Currency Exchange Rate",
+   "link_to": "Currency Exchange Rate",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Supplier",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Request",
+   "link_to": "Purchase Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Order",
+   "link_to": "Purchase Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Receipt",
+   "link_to": "Purchase Receipt",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase Invoice",
+   "link_to": "Purchase Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Payment Entry",
+   "link_to": "Payment Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "es-line-link",
+   "label": "Accounting \u2014 global financials",
+   "type": "URL",
+   "url": "/app/accounting"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Purchase Summary Report",
+   "link_to": "Purchase Register",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Supplier Performance Report",
+   "link_to": "Supplier Ledger",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Cost Analysis Report",
+   "link_to": "Purchase Cost Analysis",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Pending Orders Report",
+   "link_to": "Open Purchase Order Lines",
+   "report_ref_doctype": "Purchase Order",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Delivery Delay Report",
+   "link_to": "Purchase Delivery Performance",
+   "report_ref_doctype": "Purchase Order",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Quotation comparison",
+   "link_to": "Purchase Quotation Comparison",
+   "report_ref_doctype": "Purchase Quotation",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Purchase Register",
+   "link_to": "Purchase Register",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Open Purchase Order Lines",
+   "link_to": "Open Purchase Order Lines",
+   "report_ref_doctype": "Purchase Order",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Purchase Delivery Performance",
+   "link_to": "Purchase Delivery Performance",
+   "report_ref_doctype": "Purchase Order",
+   "type": "Report"
+  }
+ ],
  "title": "Buy"
 }

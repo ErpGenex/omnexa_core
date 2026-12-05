@@ -1,0 +1,39 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Industry Solutions\", \"col\": 12}}, {\"id\": \"is-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Industry Solutions</b></span><br><span class=\\\"text-muted\\\">Use the sidebar to open each industry portal. Each vertical has its own workcenter and role-based access.</span>\", \"col\": 12}}]",
+ "creation": "2026-07-21 19:32:06.975368",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "industry",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 1,
+ "label": "Industry Solutions",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "star",
+   "is_query_report": 0,
+   "label": "\ud83c\udfe2 Industry Portals",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  }
+ ],
+ "modified": "2026-12-04 23:21:15.470127",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "Industry Solutions",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 9.0,
+ "shortcuts": [],
+ "title": "Industry Solutions"
+}
