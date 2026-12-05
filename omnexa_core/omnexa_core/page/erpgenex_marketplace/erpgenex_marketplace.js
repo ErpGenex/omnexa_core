@@ -100,6 +100,18 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 				</div>
 			</div>
 			<div class="mb-3 text-muted" data-section="meta"></div>
+			<div class="d-none mb-2 p-2 border rounded" data-section="desk-doctor">
+				<div class="d-flex flex-wrap align-items-center gap-2">
+					<span class="small fw-bold">${__("Desk visibility")}</span>
+					<button type="button" class="btn btn-sm btn-outline-primary" data-action="desk-scan">${__(
+						"Scan"
+					)}</button>
+					<button type="button" class="btn btn-sm btn-primary" data-action="desk-fix">${__(
+						"Scan & fix installed apps"
+					)}</button>
+					<span class="small text-muted" data-doctor-result></span>
+				</div>
+			</div>
 			<div class="row g-2 mb-2" data-section="filters">
 				<div class="col-md-3">
 					<input type="text" class="form-control form-control-sm" data-filter="search" placeholder="${__("Search by title, description, slug, or version")}">
@@ -195,6 +207,8 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		$container.find('[data-action="group-show-desk"]').hide();
 		$container.find('[data-action="bulk-preview"]').hide();
 		$container.find('[data-action="bulk-uninstall"]').hide();
+	} else {
+		$container.find('[data-section="desk-doctor"]').removeClass("d-none");
 	}
 	let allItems = [];
 	let lastTrialDays = 7;
@@ -2322,6 +2336,75 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 	});
 	$container.on("click", '[data-action="show-desk"]', async function () {
 		await onToggleDeskVisibility($(this).data("app"), false);
+	});
+	function esc(s) {
+		return frappe.utils.escape_html(String(s == null ? "" : s));
+	}
+
+	function renderDoctorResult(r) {
+		const $res = $container.find("[data-doctor-result]");
+		if (!r) {
+			$res.text(__("No result."));
+			return;
+		}
+		const parts = [];
+		if (r.visible_count != null) {
+			parts.push(__("{0} apps visible", [r.visible_count]));
+		}
+		if (Array.isArray(r.fixed) && r.fixed.length) {
+			parts.push(
+				__("unhid: {0}", [
+					r.fixed.map((f) => `${f.app} → ${f.workspace}${f.shortcuts_added ? ` (+${f.shortcuts_added})` : ""}`).join("، "),
+				])
+			);
+		}
+		if (Array.isArray(r.created) && r.created.length) {
+			parts.push(__("created: {0}", [r.created.map((c) => c.workspace).join("، ")]));
+		}
+		if (Array.isArray(r.no_desk) && r.no_desk.length) {
+			parts.push(__("no desk content: {0}", [r.no_desk.join("، ")]));
+		}
+		if (Array.isArray(r.manual_hidden) && r.manual_hidden.length) {
+			parts.push(__("manually hidden: {0}", [r.manual_hidden.join("، ")]));
+		}
+		if (r.hidden_candidates && r.hidden_candidates.length) {
+			parts.push(
+				__("candidates: {0}", [r.hidden_candidates.map((c) => `${c.app} → ${c.pick}`).join("، ")])
+			);
+		}
+		if (r._pending) {
+			const n = Object.keys(r._pending).length;
+			if (n) parts.push(__("{0} app(s) still without a desk", [n]));
+		}
+		$res.html(parts.length ? parts.map(esc).join("<br>") : __("Nothing to fix."));
+	}
+
+	async function onDeskDoctor(fix) {
+		const $res = $container.find("[data-doctor-result]");
+		$res.text(__("Scanning…"));
+		try {
+			const r = await frappe.call({
+				method: fix
+					? "omnexa_core.omnexa_core.desk_visibility_doctor.fix_desk_visibility"
+					: "omnexa_core.omnexa_core.desk_visibility_doctor.scan_desk_visibility",
+				freeze: true,
+				freeze_message: __("Scanning desk visibility…"),
+			});
+			renderDoctorResult(r && r.message);
+		} catch (err) {
+			$res.text(__("Scan failed."));
+			frappe.show_alert({ message: __("Desk visibility scan failed"), indicator: "red" });
+		}
+	}
+
+	$container.on("click", '[data-action="desk-scan"]', function () {
+		onDeskDoctor(false);
+	});
+	$container.on("click", '[data-action="desk-fix"]', function () {
+		frappe.confirm(
+			__("Unhide hidden desks and create missing workspaces for installed apps?"),
+			() => onDeskDoctor(true)
+		);
 	});
 	$container.on("click", '[data-action="activate"]', function () {
 		onActivate($(this).data("app"));
