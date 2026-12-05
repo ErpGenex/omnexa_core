@@ -353,10 +353,31 @@ def scan_desk_visibility() -> dict:
 			elif module_ok:
 				entry["visible"].append(page["name"])
 
-	result = {"visible": [], "manual_hidden": [], "hidden_candidates": [], "_pending": {}}
+	# Effective visibility — same filters the desk sidebar applies
+	# (manual desk_hidden_apps + company activity scope) for this user.
+	eff_visible_names: set[str] = set()
+	try:
+		from omnexa_core.omnexa_core.app_visibility import (
+			_filter_workspace_pages,
+			get_desk_hidden_for_user,
+		)
+
+		eff_hidden = get_desk_hidden_for_user()
+		eff_pages = _filter_workspace_pages(workspaces, eff_hidden)
+		eff_visible_names = {p.get("name") for p in eff_pages}
+	except Exception:
+		eff_visible_names = {w["name"] for w in workspaces if not w.get("is_hidden")}
+
+	result = {"visible": [], "scope_hidden": [], "manual_hidden": [], "hidden_candidates": [], "_pending": {}}
 	for app, state in sorted(app_state.items()):
 		if state["visible"]:
-			result["visible"].append(app)
+			if any(n in eff_visible_names for n in state["visible"]):
+				result["visible"].append(app)
+			else:
+				reason = "manual" if state["manual_hidden"] else "activity"
+				result["scope_hidden"].append({"app": app, "reason": reason})
+				if state["manual_hidden"]:
+					result["manual_hidden"].append(app)
 			continue
 		if state["manual_hidden"]:
 			result["manual_hidden"].append(app)

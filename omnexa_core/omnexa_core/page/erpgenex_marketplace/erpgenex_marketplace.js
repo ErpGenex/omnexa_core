@@ -2349,7 +2349,15 @@ frappe.pages["erpgenex-marketplace"].on_page_load = function (wrapper) {
 		}
 		const parts = [];
 		if (r.visible_count != null) {
-			parts.push(__("{0} apps visible", [r.visible_count]));
+			parts.push(__("{0} apps visible in your sidebar", [r.visible_count]));
+		}
+		if (Array.isArray(r.scope_hidden) && r.scope_hidden.length) {
+			const byReason = { activity: [], manual: [] };
+			r.scope_hidden.forEach((s) => (byReason[s.reason] || byReason.activity).push(s.app));
+			const bits = [];
+			if (byReason.activity.length) bits.push(__("activity scope: {0}", [byReason.activity.join("، ")]));
+			if (byReason.manual.length) bits.push(__("manually hidden: {0}", [byReason.manual.join("، ")]));
+			parts.push(__("{0} app(s) have desks but are scope-hidden", [r.scope_hidden.length]) + " — " + bits.join(" · "));
 		}
 		if (Array.isArray(r.fixed) && r.fixed.length) {
 			parts.push(
