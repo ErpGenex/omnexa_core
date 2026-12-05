@@ -325,6 +325,7 @@ before_request = [
 	"omnexa_core.omnexa_core.license_gate.before_request",
 	"omnexa_core.omnexa_core.omnexa_mfa_gate.before_request",
 	"omnexa_core.omnexa_core.report_defaults.auto_apply_company_branch_report_filters",
+	"omnexa_core.omnexa_core.api_permission_gate.check_api_permission",
 ]
 # after_request = ["omnexa_core.utils.after_request"]
 
