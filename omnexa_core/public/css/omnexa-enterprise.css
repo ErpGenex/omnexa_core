@@ -1,0 +1,272 @@
+/*
+ * Omnexa Enterprise — global design system
+ * Premium Windows-style Enterprise Desktop: light blue / white / gray-blue.
+ * Loaded globally via app_include_css so it themes EVERY desk screen:
+ * workspaces, lists, forms, reports, dashboards, portals and custom pages.
+ *
+ * Light-first. Frappe's own [data-theme="dark"] variables stay untouched.
+ */
+
+/* ============ 1. Design tokens ============ */
+:root {
+	--omx-app-bg: #f3f6fc;
+	--omx-surface: #ffffff;
+	--omx-surface-secondary: #f7f9fd;
+	--omx-sidebar-bg: #eaf1fa;
+	--omx-sidebar-hover: #dfe9f7;
+	--omx-primary: #1769d2;
+	--omx-primary-hover: #125bb9;
+	--omx-primary-light: #e6f0ff;
+	--omx-text: #172f50;
+	--omx-text-secondary: #64748b;
+	--omx-muted: #94a3b8;
+	--omx-border: #dee6f0;
+	--omx-success: #16a36a;
+	--omx-warning: #e79a25;
+	--omx-danger: #d94343;
+	--omx-info: #2589db;
+
+	--omx-font-en: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+	--omx-font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+	--omx-font: var(--omx-font-en);
+
+	--omx-radius-sm: 6px;
+	--omx-radius: 10px;
+	--omx-radius-lg: 14px;
+	--omx-shadow-sm: 0 1px 2px rgba(23, 47, 80, 0.05);
+	--omx-shadow: 0 1px 2px rgba(23, 47, 80, 0.05), 0 4px 14px rgba(23, 47, 80, 0.06);
+	--omx-shadow-lg: 0 8px 28px rgba(23, 47, 80, 0.12);
+}
+
+[dir="rtl"] {
+	--omx-font: var(--omx-font-ar);
+}
+
+html[lang="ar"], body.lang-ar {
+	--omx-font: var(--omx-font-ar);
+}
+
+/* ============ 2. Frappe variable mapping (light theme only) ============ */
+:root,
+[data-theme="light"] {
+	/* brand */
+	--primary: var(--omx-primary);
+	--primary-color: #ffffff;
+	--btn-primary: var(--omx-primary);
+	--brand-color: var(--omx-primary);
+	--highlight-color: var(--omx-primary-light);
+	--subtle-accent: var(--omx-primary-light);
+	--sidebar-select-color: var(--omx-primary-light);
+	--checkbox-color: var(--omx-primary);
+
+	/* surfaces */
+	--bg-color: var(--omx-app-bg);
+	--bg-light-gray: var(--omx-surface-secondary);
+	--bg-grey: var(--omx-surface-secondary);
+	--bg-gray: var(--omx-surface-secondary);
+	--card-bg: var(--omx-surface);
+	--control-bg: var(--omx-surface);
+	--control-bg-on-gray: var(--omx-surface-secondary);
+	--popover-bg: var(--omx-surface);
+	--modal-bg: var(--omx-surface);
+	--toast-bg: var(--omx-surface);
+	--navbar-bg: var(--omx-surface);
+	--input-disabled-bg: var(--omx-surface-secondary);
+
+	/* text */
+	--text-color: var(--omx-text);
+	--fg-color: var(--omx-text);
+	--disabled-text-color: var(--omx-muted);
+	--placeholder-color: var(--omx-muted);
+
+	/* borders & depth */
+	--border-color: var(--omx-border);
+	--border-primary: var(--omx-primary);
+	--dark-border-color: var(--omx-border);
+	--table-border-color: var(--omx-border);
+	--btn-group-border-color: var(--omx-border);
+	--shadow-xs: var(--omx-shadow-sm);
+	--shadow-sm: var(--omx-shadow-sm);
+	--shadow-md: var(--omx-shadow);
+	--shadow-lg: var(--omx-shadow-lg);
+	--card-shadow: var(--omx-shadow);
+	--modal-shadow: var(--omx-shadow-lg);
+
+	/* geometry */
+	--border-radius: var(--omx-radius);
+	--border-radius-sm: var(--omx-radius-sm);
+	--border-radius-md: var(--omx-radius);
+	--border-radius-lg: var(--omx-radius-lg);
+	--card-border-radius: var(--omx-radius-lg);
+
+	/* semantic accents (keep Frappe defaults for bg variants) */
+	--text-on-blue: #ffffff;
+}
+
+/* ============ 3. Global polish — shared Frappe chrome ============ */
+body {
+	font-family: var(--omx-font);
+	background-color: var(--omx-app-bg);
+	color: var(--omx-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Navbar / header */
+.navbar {
+	background: var(--omx-surface);
+	border-bottom: 1px solid var(--omx-border);
+	box-shadow: var(--omx-shadow-sm);
+}
+
+/* Page headers */
+.page-head,
+.page-head .page-title,
+.standard-page .page-head {
+	border-bottom-color: var(--omx-border);
+}
+
+/* Workspace & cards */
+.widget,
+.desk-card,
+.card,
+.form-dashboard-section .widget,
+.desk-group .widget {
+	border-radius: var(--omx-radius-lg);
+	border-color: var(--omx-border);
+	box-shadow: var(--omx-shadow-sm);
+}
+
+/* Buttons: consistent radius/height already via vars; tighten primary */
+.btn-primary,
+.btn.btn-primary {
+	background: var(--omx-primary);
+	border-color: var(--omx-primary);
+}
+.btn-primary:hover,
+.btn.btn-primary:hover {
+	background: var(--omx-primary-hover);
+	border-color: var(--omx-primary-hover);
+}
+
+/* Links */
+a {
+	color: var(--omx-primary);
+}
+
+/* Tables & lists */
+.list-row-head,
+.grid-head,
+.form-grid .grid-static-col,
+table.data {
+	border-color: var(--omx-border);
+}
+.list-row-head {
+	background: var(--omx-surface-secondary);
+}
+
+/* Badges / indicators: keep frappe colors, rounder */
+.badge,
+.indicator-pill,
+.tag-pill {
+	border-radius: var(--omx-radius-sm);
+}
+
+/* Inputs */
+.input-area,
+.input-with-feedback,
+.form-control,
+.select-control,
+.awesomplete input {
+	border-radius: var(--omx-radius-sm);
+	border-color: var(--omx-border);
+}
+.input-area:focus,
+.form-control:focus {
+	border-color: var(--omx-primary);
+	box-shadow: 0 0 0 3px var(--omx-primary-light);
+}
+
+/* Sidebar (workspace sidebar) */
+.layout-side-section,
+.sidebar-section,
+.layout-side-section .sidebar-group .standard-sidebar-section,
+.body-sidebar {
+	background: var(--omx-sidebar-bg);
+}
+
+/* Modals & dialogs */
+.modal-dialog,
+.modal-content {
+	border-radius: var(--omx-radius-lg);
+	border: 1px solid var(--omx-border);
+}
+
+/* Empty states */
+.empty-state,
+.no-result,
+.empty-list {
+	color: var(--omx-text-secondary);
+}
+
+/* Scrollbars — subtle */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--omx-border);
+	border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--omx-muted);
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* ============ 4. RTL helpers ============ */
+[dir="rtl"] body,
+[dir="rtl"] .page-head,
+[dir="rtl"] .widget {
+	text-align: right;
+}
+
+/* ============ 5. Converge Omnexa Desk Engine (.oxd-*) onto Omnexa palette ============
+ * The desk engine keeps its structure; colors now follow the shared
+ * enterprise tokens so custom portals match native desk screens.
+ */
+:root {
+	--oxd-canvas: var(--omx-app-bg);
+	--oxd-surface: var(--omx-surface);
+	--oxd-surface-2: var(--omx-surface-secondary);
+	--oxd-ink: var(--omx-text);
+	--oxd-ink-soft: #33507a;
+	--oxd-muted: var(--omx-text-secondary);
+	--oxd-border: var(--omx-border);
+	--oxd-border-soft: var(--omx-border);
+
+	--oxd-primary: var(--omx-primary);
+	--oxd-primary-hover: var(--omx-primary-hover);
+	--oxd-primary-soft: var(--omx-primary-light);
+	--oxd-accent: var(--omx-warning);
+	--oxd-accent-soft: #fdf3e3;
+	--oxd-success: var(--omx-success);
+	--oxd-success-soft: #e5f6ee;
+	--oxd-warning: var(--omx-warning);
+	--oxd-warning-soft: #fdf3e3;
+	--oxd-danger: var(--omx-danger);
+	--oxd-danger-soft: #fdeaea;
+	--oxd-info: var(--omx-info);
+	--oxd-info-soft: #e8f3fd;
+
+	--oxd-radius: var(--omx-radius-lg);
+	--oxd-radius-sm: var(--omx-radius);
+	--oxd-shadow: var(--omx-shadow-sm);
+	--oxd-shadow-md: var(--omx-shadow);
+	--oxd-font: var(--omx-font);
+}
+
+/* Omnexa shell background should match app canvas */
+.oxd-shell {
+	background: var(--omx-app-bg);
+}

@@ -50,6 +50,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/sidebar_categories.css",
 	"/assets/omnexa_core/css/omnexa_navbar_scope.css",
 	"/assets/omnexa_core/css/omnexa-desk.css",
+	"/assets/omnexa_core/css/omnexa-enterprise.css",
 ]
 app_include_js = [
 	"/assets/omnexa_core/js/frappe_ready_shim.js",
