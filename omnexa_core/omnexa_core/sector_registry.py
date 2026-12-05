@@ -52,7 +52,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "Operations",
 		"label_ar": "العمليات والصناعة",
 		"purpose": "Manufacturing, Construction, Trading, Services, Mobility",
-		"icon": "retail",
+		"icon": "quantity-1",
 		"parent_workspace": "Operations & Industry",
 		"workspaces": [
 			"Construction",
@@ -68,7 +68,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "Engineering",
 		"label_ar": "الهندسة والمشاريع",
 		"purpose": "Engineering, projects, document control and workflow",
-		"icon": "tool",
+		"icon": "projects",
 		"parent_workspace": "Engineering & Projects",
 		"workspaces": [
 			"projects",
@@ -97,7 +97,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "Education",
 		"label_ar": "التعليم والصحة",
 		"purpose": "Healthcare, education and nursery",
-		"icon": "heart-pulse",
+		"icon": "healthcare",
 		"parent_workspace": "Education & Healthcare",
 		"workspaces": [
 			"Healthcare",
@@ -111,7 +111,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "Services",
 		"label_ar": "الخدمات المتخصصة",
 		"purpose": "Tourism, restaurant and hospitality",
-		"icon": "star",
+		"icon": "support",
 		"parent_workspace": "Specialized Services",
 		"workspaces": [
 			"Tourism",
@@ -139,7 +139,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "HR",
 		"label_ar": "الموارد البشرية",
 		"purpose": "HR, payroll, attendance, recruitment and employee lifecycle",
-		"icon": "users",
+		"icon": "hr",
 		"parent_workspace": "Human Resources",
 		"workspaces": [
 			"HR",
@@ -151,7 +151,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "Customers",
 		"label_ar": "العملاء",
 		"purpose": "CRM, customer portals and experience",
-		"icon": "group",
+		"icon": "customer",
 		"parent_workspace": "Customer Experience",
 		"workspaces": [
 			"CRM",
@@ -164,7 +164,7 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 		"sidebar_label": "Compliance",
 		"label_ar": "الامتثال والتدقيق",
 		"purpose": "Audit, reporting, compliance and e-invoice",
-		"icon": "quality",
+		"icon": "permission",
 		"parent_workspace": "Compliance & Audit",
 		"workspaces": [
 			"Statutory Audit",
