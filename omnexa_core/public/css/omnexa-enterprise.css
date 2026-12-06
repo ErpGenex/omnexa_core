@@ -81,7 +81,6 @@ html[data-theme="light"] {
 
 	/* text */
 	--text-color: var(--omx-text);
-	--fg-color: var(--omx-text);
 	--disabled-text-color: var(--omx-muted);
 	--placeholder-color: var(--omx-muted);
 
@@ -320,11 +319,31 @@ html[data-theme] {
 	background-color: #f5f8fc;
 	/* Frappe surface tokens — kept light even if data-theme flips to dark */
 	--bg-color: #f5f8fc;
+	--fg-color: #ffffff;
 	--card-bg: #ffffff;
 	--navbar-bg: #ffffff;
+	--modal-bg: #ffffff;
+	--popover-bg: #ffffff;
+	--toast-bg: #ffffff;
+	--subtle-accent: #f3f6fa;
+	--subtle-fg: #f8fafd;
+	--fg-hover-color: #e5eef9;
+	--control-bg: #f1f5fa;
+	--control-bg-on-gray: #e5eef9;
+	--disabled-control-bg: #f3f6fa;
+	--awesomebar-focus-bg: #ffffff;
+	--awesomplete-hover-bg: #e5eef9;
+	--btn-default-bg: #eef3f9;
+	--btn-default-hover-bg: #e5eef9;
 	--text-color: #34465c;
 	--text-muted: #718096;
+	--heading-color: #24364b;
 	--border-color: #e2eaf2;
+	--dark-border-color: #e2eaf2;
+	--table-border-color: #e2eaf2;
+	--highlight-color: #f8fafd;
+	--yellow-highlight-color: #fff5e4;
+	--sidebar-select-color: #e5eef9;
 }
 
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
