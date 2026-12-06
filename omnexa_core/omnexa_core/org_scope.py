@@ -54,12 +54,46 @@ def _meta_has_field(doctype: str, fieldname: str) -> bool:
 		return False
 
 
-def allowed_activities(user: str | None = None) -> list[str] | None:
-	"""Activities a user may touch, derived from Branch Activity links.
+def user_scope_values(user: str | None, dimension: str) -> list[str] | None:
+	"""Explicit per-user dimension values from User Scope Assignment.
 
-	Returns None (unrestricted) when the user can access all branches or when
-	the site has no Branch Activity assignments at all (nothing configured yet).
+	Returns a list of allowed values, an empty list when the user has
+	assignments that exclude this dimension entirely is NOT possible
+	(assignments are per-value), or None when no assignments exist for
+	the user+dimension (unrestricted / fall back to derived scope).
 	"""
+	user = user or frappe.session.user
+	if user in ("Administrator", "Guest"):
+		return None
+	if not frappe.db.exists("DocType", "User Scope Assignment"):
+		return None
+	today_str = frappe.utils.today()
+	rows = frappe.get_all(
+		"User Scope Assignment",
+		filters={"user": user, "dimension": dimension, "status": "Active"},
+		fields=["value", "effective_from", "effective_to"],
+	)
+	if not rows:
+		return None
+	active = [
+		r
+		for r in rows
+		if (not r.effective_from or r.effective_from <= today_str)
+		and (not r.effective_to or r.effective_to >= today_str)
+	]
+	# Assignments exist but none currently effective -> deny dimension.
+	return sorted({r.value for r in active if r.value})
+
+
+def allowed_activities(user: str | None = None) -> list[str] | None:
+	"""Activities a user may touch.
+
+	Explicit ``User Scope Assignment`` rows win; otherwise derived from
+	Branch Activity links (None = unrestricted).
+	"""
+	explicit = user_scope_values(user, "activity")
+	if explicit is not None:
+		return explicit
 	user = user or frappe.session.user
 	if user in ("Administrator", "Guest") or user_can_access_all_branches(user):
 		return None
@@ -90,9 +124,9 @@ def get_dimension_scope(user: str | None = None) -> dict:
 		"company": None,  # handled by session_context/branch_access view defaults
 		"branch": None,   # handled by branch_access (allowed-branch lists)
 		"activity": allowed_activities(user),
-		"project": None,      # reserved: future User Scope Assignment doctype
-		"warehouse": None,    # reserved
-		"cost_center": None,  # reserved
+		"project": user_scope_values(user, "project"),
+		"warehouse": user_scope_values(user, "warehouse"),
+		"cost_center": user_scope_values(user, "cost_center"),
 	}
 
 
