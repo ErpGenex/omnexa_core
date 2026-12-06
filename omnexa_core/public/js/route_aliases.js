@@ -19,4 +19,41 @@
 			frappe.re_route[from] = ALIASES[from];
 		}
 	});
+
+	// Strict light theme: Frappe's theme_switcher can set data-theme-mode="automatic"
+	// which follows prefers-color-scheme and renders a dark desk. Force light on boot.
+	function enforceLightTheme() {
+		const root = document.documentElement;
+		if (root.getAttribute("data-theme-mode") !== "light") {
+			root.setAttribute("data-theme-mode", "light");
+		}
+		if (frappe.ui && frappe.ui.set_theme) {
+			frappe.ui.set_theme("light");
+		} else {
+			root.setAttribute("data-theme", "light");
+		}
+	}
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", enforceLightTheme);
+	} else {
+		enforceLightTheme();
+	}
+	if (frappe.ready) {
+		frappe.ready(enforceLightTheme);
+	}
+
+	// Strict enforcement this phase: revert any dark theme application.
+	const observer = new MutationObserver(function () {
+		const el = document.documentElement;
+		const mode = el.getAttribute("data-theme-mode");
+		const theme = el.getAttribute("data-theme");
+		const egx = el.getAttribute("data-egx-theme");
+		if (mode === "dark" || mode === "automatic" || theme === "dark" || egx === "dark") {
+			enforceLightTheme();
+		}
+	});
+	observer.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ["data-theme-mode", "data-theme", "data-egx-theme"],
+	});
 })();
