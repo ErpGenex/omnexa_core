@@ -134,6 +134,13 @@ body {
 	background: #ffffff;
 }
 
+/* Workspace pages: content section stays solid white (was var(--fg-color)
+ * which could resolve dark under theme overrides) */
+[data-page-route="Workspaces"] .layout-main-section,
+[data-page-route^="Workspaces"] .layout-main-section {
+	background-color: #ffffff;
+}
+
 /* Page headers */
 .page-head,
 .page-head .page-title,
