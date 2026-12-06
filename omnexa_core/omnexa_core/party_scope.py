@@ -73,6 +73,64 @@ def party_scope_allows_doctype(doctype: str | None, activity: str | None = None)
 	return activity in allowed
 
 
+def company_is_hospital(company: str | None) -> bool:
+	"""True when the company runs an Active Healthcare Facility of type Hospital."""
+	if not company or not frappe.db.exists("DocType", "Healthcare Facility Profile"):
+		return False
+	return bool(frappe.db.exists(
+		"Healthcare Facility Profile",
+		{"company": company, "facility_type": "Hospital", "status": "Active"},
+	))
+
+
+def _activity_for_company_or_user(company: str | None, user: str | None) -> tuple[str, str | None]:
+	"""Return (normalized activity, effective company)."""
+	if company and frappe.db.exists("Company", company):
+		return _normalize_company_activity(first_company_activity_value(company)), company
+	from omnexa_core.omnexa_core.app_visibility import get_effective_company
+
+	eff_company = get_effective_company(user)
+	if eff_company and frappe.db.exists("Company", eff_company):
+		return _normalize_company_activity(first_company_activity_value(eff_company)), eff_company
+	return _normalize_company_activity(get_user_company_activity(user)), eff_company
+
+
+def party_kind_for_context(doc=None, user: str | None = None) -> str:
+	"""Resolve the visible party kind: ``hospital`` / ``education`` / ``general``.
+
+	Patient is shown *only* for a company operating an actual Hospital —
+	clinics, pharmacies and other healthcare facilities resolve to Customer.
+	"""
+	company = None
+	if doc is not None:
+		company = getattr(doc, "company", None) or (
+			getattr(doc, "get", lambda *_: None)("company")
+		)
+	activity, eff_company = _activity_for_company_or_user(company, user)
+	if activity == "Healthcare":
+		return "hospital" if company_is_hospital(eff_company or company) else "general"
+	if activity == "Education":
+		return "education"
+	return "general"
+
+
+def party_kind_for_args(company: str | None = None, activity: str | None = None,
+						user: str | None = None) -> str:
+	if company and frappe.db.exists("Company", company):
+		act = _normalize_company_activity(first_company_activity_value(company))
+		eff_company = company
+	elif activity:
+		act = _normalize_company_activity(activity)
+		eff_company = company
+	else:
+		act, eff_company = _activity_for_company_or_user(None, user)
+	if act == "Healthcare":
+		return "hospital" if company_is_hospital(eff_company) else "general"
+	if act == "Education":
+		return "education"
+	return "general"
+
+
 def party_doctype_for_activity(activity: str | None = None) -> str:
 	"""Canonical party master for an activity — Customer for everything else."""
 	activity = _normalize_company_activity(activity) if activity else activity_for_context()
@@ -135,6 +193,7 @@ def resolve_party_doctype(company: str | None = None, activity: str | None = Non
 	return {
 		"activity": act,
 		"party_doctype": ACTIVITY_PARTY_DOCTYPE.get(act, DEFAULT_PARTY_DOCTYPE),
+		"party_kind": party_kind_for_args(company=company, activity=activity),
 		"scoped_doctypes": {
 			dt: sorted(acts) for dt, acts in PARTY_SCOPED_DOCTYPES.items()
 		},
