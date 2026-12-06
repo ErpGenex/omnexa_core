@@ -93,6 +93,9 @@ def _apply_si_header(doc, payload: dict[str, Any]) -> None:
 		doc.reference = payload["reference"]
 	if payload.get("external_reference") and doc.meta.has_field("external_reference"):
 		doc.external_reference = payload["external_reference"]
+	for dim in ("activity", "project", "cost_center"):
+		if payload.get(dim) and doc.meta.has_field(dim):
+			setattr(doc, dim, payload[dim])
 
 
 def _append_si_item(doc, row: dict[str, Any]) -> None:
