@@ -6,8 +6,8 @@ from __future__ import annotations
 import frappe
 
 from omnexa_core.omnexa_core.activity_registry import FINANCIAL_CORE_APPS, PLATFORM_STACK_APPS
-from omnexa_core.omnexa_core.branch_access import user_can_access_all_branches
 from omnexa_core.omnexa_core.isolation_middleware import get_isolation_context
+from omnexa_core.omnexa_core.session_context import user_can_set_activity_menu_scope
 
 _DOCTYPE_APP_CACHE: dict[str, str | None] = {}
 _VERTICAL_APP_CACHE: set[str] | None = None
@@ -65,13 +65,10 @@ def site_has_multiple_vertical_apps() -> bool:
 def activity_blocks_doctype(doctype: str, user: str | None = None) -> bool:
 	"""True when activity scope should hide all rows for this DocType."""
 	user = user or frappe.session.user
-	if user in ("Administrator",):
-		return False
-	if user_can_access_all_branches(user) and frappe.session.user == "Administrator":
-		return False
 
 	ctx = get_isolation_context(user)
-	if ctx.activity_id == "General":
+	# Explicit "all activities" menu scope is the sanctioned escape hatch.
+	if ctx.menu_scope == "all" and user_can_set_activity_menu_scope(user):
 		return False
 	if not ctx.strict_activity_filtering:
 		return False

@@ -206,6 +206,20 @@ ACTIVITIES: dict[str, ActivitySpec] = {
 		coa_extension_key="Real Estate",
 		allowed_app_labels=COMPANY_ACTIVITY_ALLOWED["General"] | frozenset({"ErpGenEx"}),
 	),
+	"Hotel Assets": ActivitySpec(
+		id="Hotel Assets",
+		label_en="Hotel Assets",
+		label_ar="إدارة أصول الفنادق",
+		vertical_apps=(
+			"erpgenex_property_mgmt",
+			"erpgenex_realestate_dev",
+			"erpgenex_realestate_sales",
+			"erpgenex_maintenance_core",
+			"omnexa_tourism",
+		),
+		coa_extension_key="Hotel Assets",
+		allowed_app_labels=COMPANY_ACTIVITY_ALLOWED["Hotel Assets"],
+	),
 	"Statutory Audit": ActivitySpec(
 		id="Statutory Audit",
 		label_en="Statutory Audit",
