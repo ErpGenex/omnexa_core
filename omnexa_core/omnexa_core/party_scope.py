@@ -87,7 +87,7 @@ def _activity_for_company_or_user(company: str | None, user: str | None) -> tupl
 	"""Return (normalized activity, effective company)."""
 	if company and frappe.db.exists("Company", company):
 		return _normalize_company_activity(first_company_activity_value(company)), company
-	from omnexa_core.omnexa_core.app_visibility import get_effective_company
+	from omnexa_core.omnexa_core.session_context import get_effective_company
 
 	eff_company = get_effective_company(user)
 	if eff_company and frappe.db.exists("Company", eff_company):
