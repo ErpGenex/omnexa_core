@@ -2605,9 +2605,30 @@ def remove_legacy_finance_group_stub_workspaces():
 	frappe.db.commit()
 
 
+FINANCE_BASELINE_ROLES = (
+	"Finance",
+	"Finance Group Executive",
+	"Finance Accounting Controller",
+	"Finance Asset Controller",
+	"Finance Manager",
+	"Finance Manager (Insurance)",
+	"Finance Auto Officer",
+	"Finance Consumer Officer",
+	"Finance Credit Officer",
+	"Finance Factoring Officer",
+	"Finance GRC Officer",
+	"Finance Leasing Officer",
+	"Finance Microfinance Officer",
+	"Finance Mortgage Officer",
+	"Finance Risk Analyst",
+	"Finance SME Officer",
+	"Finance Treasury Officer",
+)
+
+
 def ensure_omnexa_roles():
 	"""Create baseline roles referenced by Omnexa Core DocTypes (see Docs/specs)."""
-	for role_name in ("Company Admin", "Tax Integration"):
+	for role_name in ("Company Admin", "Tax Integration", *FINANCE_BASELINE_ROLES):
 		if frappe.db.exists("Role", role_name):
 			continue
 		doc = frappe.new_doc("Role")
