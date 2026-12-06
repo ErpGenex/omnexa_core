@@ -82,7 +82,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_finance_engine": {
 		"workspace": "Finance Engine",
 		"module": "Omnexa Finance Engine",
-		"icon": "bank",
+		"icon": "es-line-payments",
 		"headline": "Finance Engine",
 		"tagline": "360° control tower — products, contracts, schedules, liquidity events, governance.",
 		"trend_doctypes": ["Finance Contract Account", "Finance Calc Run"],
@@ -128,7 +128,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_credit_engine": {
 		"workspace": "Credit Engine",
 		"module": "Omnexa Credit Engine",
-		"icon": "shield",
+		"icon": "es-line-zap",
 		"headline": "Credit Engine",
 		"tagline": "Origination, scorecards, strategies, bureau/KYC connectors, explainable approvals.",
 		"trend_doctypes": ["Credit Decision Case", "Credit Connector Request"],
@@ -173,7 +173,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_credit_risk": {
 		"workspace": "Credit Risk",
 		"module": "Omnexa Credit Risk",
-		"icon": "trending-up",
+		"icon": "es-line-alert-triangle",
 		"headline": "Credit Risk",
 		"tagline": "PD/LGD/EAD, IFRS9 stages, stress, calibration, ECL bridges, regulatory packs.",
 		"trend_doctypes": ["Credit Risk Account Snapshot", "Credit Risk Portfolio Stress Run"],
@@ -214,7 +214,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_operational_risk": {
 		"workspace": "Operational Risk",
 		"module": "Omnexa Operational Risk",
-		"icon": "alert-octagon",
+		"icon": "es-line-alert-circle",
 		"headline": "Operational Risk",
 		"tagline": "Incidents, controls, loss events, compliance mapping, SLA analytics.",
 		"trend_doctypes": ["Operational Risk Incident", "Operational Loss Event"],
@@ -369,7 +369,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_consumer_finance": {
 		"workspace": "Consumer Finance",
 		"module": "Omnexa Consumer Finance",
-		"icon": "shopping-cart",
+		"icon": "card",
 		"headline": "Consumer Finance",
 		"tagline": "Lifecycle, schedules, collections PAR/NPL, restructuring, omnichannel servicing.",
 		"trend_doctypes": ["Consumer Finance Case", "Consumer Repayment Schedule"],
@@ -406,7 +406,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_vehicle_finance": {
 		"workspace": "Vehicle Finance",
 		"module": "Omnexa Vehicle Finance",
-		"icon": "truck",
+		"icon": "assets",
 		"headline": "Vehicle Finance",
 		"tagline": "Collateral, insurance, LTV, recovery pipeline, legal workflows.",
 		"trend_doctypes": ["Vehicle Finance Case", "Vehicle Finance Asset Registry"],
@@ -442,7 +442,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	"omnexa_mortgage_finance": {
 		"workspace": "Mortgage Finance",
 		"module": "Omnexa Mortgage Finance",
-		"icon": "home",
+		"icon": "es-line-home",
 		"headline": "Mortgage Finance",
 		"tagline": "Property valuations, covenants, escrow, conduct & disclosure readiness.",
 		"trend_doctypes": ["Mortgage Finance Case", "Mortgage Finance Valuation"],
@@ -1486,7 +1486,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 		"_requires_app": "omnexa_fixed_assets",
 		"workspace": "Asset Insurance",
 		"module": "Omnexa Fixed Assets",
-		"icon": "shield",
+		"icon": "es-line-security",
 		"headline": "Asset Insurance",
 		# Shipped ``workspace/asset_insurance/asset_insurance.json`` (EditorJS + KPIs + charts).
 		"packaged_workspace_content": (
@@ -3282,8 +3282,8 @@ def _ensure_asset_insurance_workspace() -> None:
 		if not ws.public:
 			ws.public = 1
 			changed = True
-		if (ws.icon or "").strip() in ("", "shield"):
-			ws.icon = "es-line-shield"
+		if (ws.icon or "").strip() in ("", "shield", "es-line-shield"):
+			ws.icon = "es-line-security"
 			changed = True
 		if changed:
 			ws.save(ignore_permissions=True)
@@ -3298,7 +3298,7 @@ def _ensure_asset_insurance_workspace() -> None:
 	ws.module = "Omnexa Fixed Assets"
 	ws.label = "Asset Insurance"
 	ws.title = "Asset Insurance"
-	ws.icon = "es-line-shield"
+	ws.icon = "es-line-security"
 	ws.public = 1
 	ws.is_hidden = 0
 	if parent:
