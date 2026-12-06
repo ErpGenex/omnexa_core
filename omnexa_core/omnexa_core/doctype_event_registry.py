@@ -58,6 +58,9 @@ def build_global_doc_event_handlers() -> dict:
 			"omnexa_core.omnexa_core.branch_access.enforce_branch_company_coherence",
 			"omnexa_core.omnexa_core.branch_access.enforce_branch_access",
 			"omnexa_core.omnexa_core.org_scope.validate_document_scope",
+		],
+		"on_update": [
+			"omnexa_core.omnexa_core.dimension_audit.audit_dimension_changes",
 		]}
 	out = {}
 	for dt in OMNEXA_GLOBAL_COMPLIANCE_DOCTYPES:
