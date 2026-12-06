@@ -73,12 +73,19 @@
    "fieldname": "company",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Company"
+   "label": "Company",
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "branch",
    "fieldtype": "Data",
-   "label": "Branch"
+   "label": "Branch",
+   "in_list_view": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "currency",
@@ -88,7 +95,8 @@
   {
    "fieldname": "amount",
    "fieldtype": "Float",
-   "label": "Amount"
+   "label": "Amount",
+   "in_list_view": 1
   },
   {
    "fieldname": "event_hash",

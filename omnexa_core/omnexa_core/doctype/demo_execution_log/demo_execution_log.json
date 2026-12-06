@@ -78,7 +78,8 @@
    "fieldtype": "Select",
    "label": "Status",
    "options": "Pending\nRunning\nCompleted\nFailed\nCancelled",
-   "read_only": 1
+   "read_only": 1,
+   "in_list_view": 1
   },
   {
    "fieldname": "start_time",
@@ -132,14 +133,20 @@
    "fieldtype": "Link",
    "label": "Company",
    "options": "Company",
-   "read_only": 1
+   "read_only": 1,
+   "in_list_view": 1,
+   "hidden": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "branch",
    "fieldtype": "Link",
    "label": "Branch",
    "options": "Branch",
-   "read_only": 1
+   "read_only": 1,
+   "in_list_view": 1,
+   "hidden": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "ip_address",
