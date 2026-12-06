@@ -300,7 +300,33 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
 	--oj-font: var(--omx-font);
 }
 
-/* ============ 7. Converge EGX design system (--egx-*) ============ */
+/* ============ 7. Converge EGX design system (--egx-*) ============
+ * Strict light enforcement: erpgenex_theme_0426 injects --egx-* tokens on
+ * `:root, html` (inline <style>) and ships an html[data-egx-theme="dark"]
+ * block. Surface/background tokens are forced light HERE on `html` with an
+ * attribute selector so they beat `:root` (0,1,0) and the dark block
+ * (0,1,1) regardless of the runtime theme attribute or stored overrides.
+ */
+html[data-egx-theme],
+html:not([data-egx-theme]),
+html[data-theme] {
+	--egx-bg: #f5f8fc;
+	--egx-surface: #ffffff;
+	--egx-surface-alt: #f8fafd;
+	--egx-fg: #34465c;
+	--egx-muted: #718096;
+	--egx-border: #e2eaf2;
+	--background-color: #f5f8fc;
+	background-color: #f5f8fc;
+	/* Frappe surface tokens — kept light even if data-theme flips to dark */
+	--bg-color: #f5f8fc;
+	--card-bg: #ffffff;
+	--navbar-bg: #ffffff;
+	--text-color: #34465c;
+	--text-muted: #718096;
+	--border-color: #e2eaf2;
+}
+
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
 	--egx-primary: var(--omx-primary);
 	--egx-primary-hover: var(--omx-primary-hover);

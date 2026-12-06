@@ -12,6 +12,12 @@ from omnexa_core.vertical_workcenter.portal_icon_resolver import resolve_portal_
 from omnexa_core.vertical_workcenter.portal_role_policy import is_portal_admin
 from omnexa_core.vertical_workcenter.registry import VERTICAL_WORKCENTER_REGISTRY, get_registry_entry
 
+# Canonical desk routes: workcenter "back/home" links resolve to the app workspace.
+WORKCENTER_ROUTE_OVERRIDES = {
+	"omnexa_education": "/app/education",
+	"omnexa_hr": "/app/hr",
+}
+
 
 def _app_installed(app: str) -> bool:
 	return app in (frappe.get_installed_apps() or [])
@@ -167,7 +173,7 @@ def get_workcenter_context(app: str | None = None) -> dict:
 		"app": app,
 		"slug": slug,
 		"workcenter_page": wc_page,
-		"workcenter_route": f"/app/{wc_page}",
+		"workcenter_route": WORKCENTER_ROUTE_OVERRIDES.get(app, f"/app/{wc_page}"),
 		"title_en": entry["title_en"],
 		"title_ar": entry["title_ar"],
 		"brand_name_en": brand_en,

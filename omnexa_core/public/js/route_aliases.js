@@ -27,6 +27,9 @@
 		if (root.getAttribute("data-theme-mode") !== "light") {
 			root.setAttribute("data-theme-mode", "light");
 		}
+		if (root.getAttribute("data-egx-theme") !== "light") {
+			root.setAttribute("data-egx-theme", "light");
+		}
 		if (frappe.ui && frappe.ui.set_theme) {
 			frappe.ui.set_theme("light");
 		} else {

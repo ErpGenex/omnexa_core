@@ -86,8 +86,8 @@
  "indicator_color": "green",
  "shortcuts": [
   {
-   "type": "Page",
-   "link_to": "education-workcenter",
+   "type": "URL",
+   "link_to": "/app/education",
    "label": "Education",
    "color": "Blue"
   },
