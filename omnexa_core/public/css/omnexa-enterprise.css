@@ -123,6 +123,17 @@ body {
 	box-shadow: var(--omx-shadow-sm);
 }
 
+/* Top-bar fields (search, selectors) — white surface */
+.navbar .form-control,
+.navbar input,
+.navbar .awesomplete input,
+.navbar .search-bar input,
+.navbar select,
+.navbar .like-disabled-input {
+	background-color: #ffffff;
+	background: #ffffff;
+}
+
 /* Page headers */
 .page-head,
 .page-head .page-title,
