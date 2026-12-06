@@ -185,8 +185,8 @@ def _handler_create_journal_entry(payload: dict[str, Any]) -> dict[str, Any]:
 	for row in payload.get("accounts") or []:
 		line = {
 			"account": row.get("account"),
-			"debit_in_account_currency": row.get("debit") or 0,
-			"credit_in_account_currency": row.get("credit") or 0,
+			"debit": row.get("debit") or row.get("debit_in_account_currency") or 0,
+			"credit": row.get("credit") or row.get("credit_in_account_currency") or 0,
 			"party_type": row.get("party_type"),
 			"party": row.get("party"),
 		}
