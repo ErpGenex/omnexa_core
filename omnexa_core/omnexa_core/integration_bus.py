@@ -183,16 +183,17 @@ def _handler_create_journal_entry(payload: dict[str, Any]) -> dict[str, Any]:
 	if payload.get("remarks") and doc.meta.has_field("remarks"):
 		doc.remarks = payload["remarks"]
 	for row in payload.get("accounts") or []:
-		doc.append(
-			"accounts",
-			{
-				"account": row.get("account"),
-				"debit_in_account_currency": row.get("debit") or 0,
-				"credit_in_account_currency": row.get("credit") or 0,
-				"party_type": row.get("party_type"),
-				"party": row.get("party"),
-			},
-		)
+		line = {
+			"account": row.get("account"),
+			"debit_in_account_currency": row.get("debit") or 0,
+			"credit_in_account_currency": row.get("credit") or 0,
+			"party_type": row.get("party_type"),
+			"party": row.get("party"),
+		}
+		for dim in ("activity", "project", "cost_center"):
+			if row.get(dim):
+				line[dim] = row[dim]
+		doc.append("accounts", line)
 	return _finalize_doc(doc, payload)
 
 
