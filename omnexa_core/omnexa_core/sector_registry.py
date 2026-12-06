@@ -247,6 +247,8 @@ SIDEBAR_HIDDEN_WORKSPACES: frozenset[str] = frozenset(
 	{
 		# title=Settings duplicates the canonical Settings workspace.
 		"Core",
+		# Sector hub superseded by Core & Infrastructure grouping.
+		"Core ERP",
 	}
 )
 
@@ -283,14 +285,14 @@ def resolve_workspace_name(name: str) -> str | None:
 def flat_sidebar_enabled() -> bool:
 	"""Flat desk sidebar mode — all workspaces at root, no sector groups.
 
-	Default on: the sidebar lists every workspace directly in
-	``sequence_id`` order. Set ``omnexa_flat_sidebar = false`` in
-	site_config.json to restore sector grouping.
+	Default off: the sidebar groups workspaces under sector parents.
+	Set ``omnexa_flat_sidebar = true`` in site_config.json to opt into
+	flat mode.
 	"""
 	try:
-		return bool(frappe.conf.get("omnexa_flat_sidebar", True))
+		return bool(frappe.conf.get("omnexa_flat_sidebar", False))
 	except Exception:
-		return True
+		return False
 
 
 def get_sector_sidebar_title(spec: dict) -> str:
