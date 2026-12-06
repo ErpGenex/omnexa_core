@@ -282,6 +282,10 @@ for _party_dt in ("Healthcare Patient", "Education Student", "Nursery Student"):
 	doc_events.setdefault(_party_dt, {})
 	doc_events[_party_dt]["validate"] = "omnexa_core.omnexa_core.party_scope.validate_party_scope"
 
+# Custom DocPerm replaces the whole matrix — warn when it drops standard roles.
+doc_events.setdefault("Custom DocPerm", {})
+doc_events["Custom DocPerm"]["validate"] = "omnexa_core.omnexa_core.custom_docperm_guard.warn_incomplete_custom_docperm"
+
 # Default event subscribers (overlay-safe; can be extended by other apps).
 omnexa_core_event_handlers = [
 	"omnexa_core.omnexa_core.default_event_handlers.accounting_audit_handler",
