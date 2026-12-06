@@ -13,6 +13,24 @@ class Project(Document):
 			self.project_code = self.project_code.strip()
 		if self.start_date and self.end_date and getdate(self.start_date) > getdate(self.end_date):
 			frappe.throw(_("End Date cannot be before Start Date."), title=_("Validation"))
+		self._validate_activity()
+
+	def _validate_activity(self):
+		if not self.activity:
+			if not frappe.flags.get("allow_project_without_activity"):
+				frappe.throw(
+					_("Activity is required for every project."),
+					title=_("Validation"),
+				)
+			return
+		if not frappe.db.exists("Activity", self.activity):
+			frappe.throw(_("Activity {0} does not exist.").format(self.activity), title=_("Validation"))
+		status = frappe.db.get_value("Activity", self.activity, "status")
+		if status and status != "Active":
+			frappe.throw(
+				_("Activity {0} is not Active.").format(self.activity),
+				title=_("Validation"),
+			)
 
 	def on_trash(self):
 		try:
