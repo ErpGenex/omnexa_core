@@ -14,13 +14,80 @@
  "links": [
   {
    "hidden": 0,
-   "icon": "star",
+   "icon": "graduation-cap",
    "is_query_report": 0,
-   "label": "\ud83c\udfe2 Industry Portals",
+   "label": "التعليم",
    "link_count": 0,
-   "link_type": "DocType",
+   "link_to": "education-workcenter",
+   "link_type": "Page",
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "child",
+   "is_query_report": 0,
+   "label": "الحضانة",
+   "link_count": 0,
+   "link_to": "nursery-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "plant",
+   "is_query_report": 0,
+   "label": "الزراعة",
+   "link_count": 0,
+   "link_to": "agriculture-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "plane",
+   "is_query_report": 0,
+   "label": "السياحة",
+   "link_count": 0,
+   "link_to": "tourism-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "hospital",
+   "is_query_report": 0,
+   "label": "الصحة",
+   "link_count": 0,
+   "link_to": "healthcare-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "utensils",
+   "is_query_report": 0,
+   "label": "المطاعم",
+   "link_count": 0,
+   "link_to": "restaurant-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "car",
+   "is_query_report": 0,
+   "label": "تأجير السيارات",
+   "link_count": 0,
+   "link_to": "car-rental-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
  "modified": "2026-12-04 23:21:15.470127",
