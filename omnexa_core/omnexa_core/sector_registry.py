@@ -197,7 +197,8 @@ SECTOR_DEFINITIONS: dict[str, dict] = {
 }
 
 # Flat-sidebar groups: in flat mode every workspace sits at sidebar root except
-# these, which nest under the named parent (``parent_page`` = parent title).
+# these two comprehensive groups — Settings (everything settings-related) and
+# Admin (everything administrator-related).
 FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
 	"Settings": [
 		"Theme Manager",
@@ -207,24 +208,43 @@ FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
 		"Integrations",
 		"Integrations Hub",
 		"Tax Countries",
-		"Intelligence Core",
 		"Setup Intelligence",
+		"Intelligence Core",
 		"Reporting Compliance",
 		"N8N Bridge",
 	],
 	"Admin": [
 		"Tools",
-		"E-Invoice",
-		"ZATCA",
 		"Users",
 		"Audit",
 		"Legal",
 		"Electronic Archive",
 		"Demo Studio",
 		"ERPGenex SaaS",
+		"SaaS Manager",
 		"Marketplace",
+		"Backup",
+		"Platform Integrations",
+		"Workflow Engine",
+		"engineering-consulting",
+		"E-Invoice",
+		"ZATCA",
+		"Tax Officer Dashboard",
 	],
 }
+
+# Core ERP main menus — pinned to the top of the flat sidebar, in this order.
+FLAT_SIDEBAR_CORE_ORDER: list[str] = [
+	"Dashboard",
+	"Accounting",
+	"Sell",
+	"Buy",
+	"Stock",
+	"Fixed assets",
+	"HR",
+	"CRM",
+	"Experience",
+]
 
 # Never reparent — preserve intentional sub-nesting (e.g. Fixed Assets → Asset Insurance).
 PRESERVE_EXISTING_PARENT: frozenset[str] = frozenset(
@@ -249,6 +269,8 @@ SIDEBAR_HIDDEN_WORKSPACES: frozenset[str] = frozenset(
 		"Core",
 		# Sector hub superseded by Core & Infrastructure grouping.
 		"Core ERP",
+		# Legacy group container — superseded by flat Admin/Settings groups.
+		"Governance",
 	}
 )
 
@@ -285,14 +307,15 @@ def resolve_workspace_name(name: str) -> str | None:
 def flat_sidebar_enabled() -> bool:
 	"""Flat desk sidebar mode — all workspaces at root, no sector groups.
 
-	Default off: the sidebar groups workspaces under sector parents.
-	Set ``omnexa_flat_sidebar = true`` in site_config.json to opt into
-	flat mode.
+	Default on: the sidebar lists every workspace directly in
+	``sequence_id`` order with only the Settings and Admin groups.
+	Set ``omnexa_flat_sidebar = false`` in site_config.json to restore
+	sector grouping.
 	"""
 	try:
-		return bool(frappe.conf.get("omnexa_flat_sidebar", False))
+		return bool(frappe.conf.get("omnexa_flat_sidebar", True))
 	except Exception:
-		return False
+		return True
 
 
 def get_sector_sidebar_title(spec: dict) -> str:

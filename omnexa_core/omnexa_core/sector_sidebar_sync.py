@@ -9,6 +9,7 @@ import frappe
 
 from omnexa_core.omnexa_core.sector_registry import (
 	ALWAYS_ROOT_WORKSPACES,
+	FLAT_SIDEBAR_CORE_ORDER,
 	FLAT_SIDEBAR_GROUPS,
 	PRESERVE_EXISTING_PARENT,
 	SECTOR_DEFINITIONS,
@@ -175,20 +176,10 @@ def _flatten_sidebar(stats: dict, *, save: bool = True) -> dict:
 			flattened += 1
 	stats["flattened"] = flattened
 
+	# Sector parents are pure grouping containers — always hide them in flat
+	# mode so they never resurface as stray group-looking items.
 	hidden_parents = []
-	parents_with_shortcuts = {
-		row.parent
-		for row in frappe.get_all(
-			"Workspace Shortcut", fields=["parent"], limit_page_length=0
-		)
-	}
 	for parent in get_sector_parent_titles():
-		if parent in parents_with_shortcuts:
-			# Real dashboard hub (e.g. Finance Group) — keep visible at root.
-			if frappe.db.exists("Workspace", parent):
-				frappe.db.set_value("Workspace", parent, "parent_page", "", update_modified=False)
-				frappe.db.set_value("Workspace", parent, "is_hidden", 0, update_modified=False)
-			continue
 		if frappe.db.exists("Workspace", parent):
 			frappe.db.set_value("Workspace", parent, "is_hidden", 1, update_modified=False)
 			frappe.db.set_value("Workspace", parent, "parent_page", "", update_modified=False)
@@ -209,6 +200,8 @@ def _flatten_sidebar(stats: dict, *, save: bool = True) -> dict:
 				grouped.append(child)
 	stats["grouped"] = grouped
 
+	stats["ordered"] = _order_flat_sidebar()
+
 	for ws_name in SIDEBAR_HIDDEN_WORKSPACES:
 		if frappe.db.exists("Workspace", ws_name):
 			frappe.db.set_value("Workspace", ws_name, "is_hidden", 1, update_modified=False)
@@ -219,6 +212,59 @@ def _flatten_sidebar(stats: dict, *, save: bool = True) -> dict:
 		frappe.db.commit()
 	frappe.clear_cache(doctype="Workspace")
 	return stats
+
+
+def _order_flat_sidebar() -> int:
+	"""Assign ``sequence_id`` for the flat sidebar.
+
+	Order: core ERP menus first (``FLAT_SIDEBAR_CORE_ORDER``), then all
+	remaining visible workspaces sorted by (module, name), then the
+	Settings group and finally the Admin group with their children.
+	"""
+	visible = frappe.get_all(
+		"Workspace",
+		filters={"public": 1, "is_hidden": 0},
+		fields=["name", "module", "parent_page"],
+	)
+	by_name = {w.name: w for w in visible}
+	grouped_children = {
+		child for children in FLAT_SIDEBAR_GROUPS.values() for child in children
+	}
+	sector_titles = set(get_sector_parent_titles())
+
+	ordered: list[str] = []
+	seen: set[str] = set()
+	for name in FLAT_SIDEBAR_CORE_ORDER:
+		if name in by_name and name not in grouped_children 				and name not in sector_titles and name not in seen:
+			ordered.append(name)
+			seen.add(name)
+
+	rest = [
+		w for w in visible
+		if w.name not in seen
+		and w.name not in grouped_children
+		and w.name not in sector_titles
+		and (w.parent_page or "").strip() in ("", *FLAT_SIDEBAR_GROUPS.keys())
+	]
+	rest.sort(key=lambda w: ((w.module or ""), w.name))
+	for w in rest:
+		ordered.append(w.name)
+		seen.add(w.name)
+
+	for parent, children in FLAT_SIDEBAR_GROUPS.items():
+		if parent in by_name:
+			ordered.append(parent)
+			seen.add(parent)
+		for child in children:
+			if child in by_name and child not in seen:
+				ordered.append(child)
+				seen.add(child)
+
+	for i, name in enumerate(ordered, start=1):
+		frappe.db.set_value(
+			"Workspace", name, "sequence_id", float(i), update_modified=False
+		)
+	return len(ordered)
 
 
 def sync_sector_sidebar(*, save: bool = True) -> dict:
