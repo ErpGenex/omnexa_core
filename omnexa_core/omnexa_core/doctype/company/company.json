@@ -1,505 +1,578 @@
 {
-  "actions": [],
-  "allow_rename": 1,
-  "autoname": "field:abbr",
-  "creation": "2026-04-12 22:30:00",
-  "doctype": "DocType",
-  "engine": "InnoDB",
-  "field_order": [
-    "tab_break_overview",
-    "company_section",
-    "company_name",
-    "abbr",
-    "status",
-    "column_break_1",
-    "default_currency",
-    "country",
-    "business_activity",
-    "industry_sector",
-    "enable_branches",
-    "activity_isolation_section",
-    "strict_activity_menu_filtering",
-    "activity_isolation_note",
-    "tab_break_1",
-    "tax_section",
-    "tax_id",
-    "rin",
-    "column_break_omnexa_1",
-    "eta_branch_setup_note",
-    "tab_break_2",
-    "group_section",
-    "parent_company",
-    "tab_break_3",
-    "global_erp_section",
-    "global_erp_strict_workflow",
-    "global_erp_require_sales_order_on_sales_invoice",
-    "global_erp_require_delivery_note_on_stock_invoice",
-    "tab_break_4",
-    "ifrs_reporting_section",
-    "reporting_framework",
-    "fiscal_year_start_month",
-    "tab_break_5",
-    "ifrs_gl_defaults_section",
-    "default_petty_cash_gl",
-    "default_bank_operating_gl",
-    "default_receivable_gl",
-    "column_ifrs_gl_1",
-    "default_inventory_gl",
-    "default_advance_to_supplier_gl",
-    "default_input_vat_gl",
-    "default_other_receivable_gl",
-    "column_ifrs_gl_2",
-    "default_trade_payable_gl",
-    "default_output_vat_gl",
-    "default_customer_advances_gl",
-    "column_ifrs_gl_3",
-    "default_share_capital_gl",
-    "default_retained_earnings_gl",
-    "column_ifrs_gl_4",
-    "default_sales_revenue_gl",
-    "default_service_revenue_gl",
-    "default_cogs_gl",
-    "default_opex_gl",
-    "default_finance_cost_gl",
-    "tab_break_6",
-    "external_reference"
-  ],
-  "fields": [
-    {
-      "fieldname": "tab_break_overview",
-      "fieldtype": "Tab Break",
-      "label": "Overview"
-    },
-    {
-      "fieldname": "tab_break_1",
-      "fieldtype": "Tab Break",
-      "label": "Details"
-    },
-    {
-      "fieldname": "tab_break_2",
-      "fieldtype": "Tab Break",
-      "label": "Further"
-    },
-    {
-      "fieldname": "tab_break_3",
-      "fieldtype": "Tab Break",
-      "label": "Posting"
-    },
-    {
-      "fieldname": "tab_break_4",
-      "fieldtype": "Tab Break",
-      "label": "More"
-    },
-    {
-      "fieldname": "tab_break_5",
-      "fieldtype": "Tab Break",
-      "label": "References"
-    },
-    {
-      "fieldname": "tab_break_6",
-      "fieldtype": "Tab Break",
-      "label": "Additional"
-    },
-    {
-      "fieldname": "company_section",
-      "fieldtype": "Section Break",
-      "label": "Company"
-    },
-    {
-      "fieldname": "company_name",
-      "fieldtype": "Data",
-      "in_list_view": 1,
-      "label": "Legal Name",
-      "reqd": 1
-    },
-    {
-      "fieldname": "abbr",
-      "fieldtype": "Data",
-      "in_list_view": 1,
-      "label": "Abbreviation",
-      "reqd": 1,
-      "unique": 1
-    },
-    {
-      "default": "Draft",
-      "fieldname": "status",
-      "fieldtype": "Select",
-      "in_list_view": 1,
-      "label": "Status",
-      "options": "Draft\nActive\nInactive",
-      "reqd": 1
-    },
-    {
-      "fieldname": "column_break_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "default_currency",
-      "fieldtype": "Link",
-      "in_list_view": 1,
-      "label": "Default Currency",
-      "options": "Currency",
-      "reqd": 1
-    },
-    {
-      "fieldname": "country",
-      "fieldtype": "Link",
-      "label": "Country",
-      "options": "Country",
-      "reqd": 1
-    },
-    {
-      "fieldname": "business_activity",
-      "fieldtype": "Select",
-      "label": "Business Activity",
-      "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
-    },
-    {
-      "fieldname": "industry_sector",
-      "fieldtype": "Select",
-      "label": "Industry Sector",
-      "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
-    },
-    {
-      "default": "1",
-      "fieldname": "enable_branches",
-      "fieldtype": "Check",
-      "label": "Enable Branches"
-    },
-    {
-      "fieldname": "activity_isolation_section",
-      "fieldtype": "Section Break",
-      "label": "Activity Menu Isolation"
-    },
-    {
-      "default": "1",
-      "description": "When enabled, Desk menus, workspaces, and pages are filtered to match this company's business activity. Regular users always see their company activity only. Administrators can switch between company activity or all activities from the navbar.",
-      "fieldname": "strict_activity_menu_filtering",
-      "fieldtype": "Check",
-      "label": "Strict activity menu filtering"
-    },
-    {
-      "fieldname": "activity_isolation_note",
-      "fieldtype": "HTML",
-      "label": "Activity isolation",
-      "options": "<div class=\"text-muted small\">Set <b>Business Activity</b> above, then enable strict filtering to hide menus from other verticals (Healthcare, Hotel Assets, Trading, etc.). Platform apps (Accounting, HR, Fixed Assets core) remain available.</div>"
-    },
-    {
-      "collapsible": 1,
-      "fieldname": "tax_section",
-      "fieldtype": "Section Break",
-      "label": "Tax & e-Invoice"
-    },
-    {
-      "fieldname": "tax_id",
-      "fieldtype": "Data",
-      "label": "Tax ID"
-    },
-    {
-      "description": "Egypt taxpayer registration (ETA) when e-invoicing is enabled",
-      "fieldname": "rin",
-      "fieldtype": "Data",
-      "label": "RIN"
-    },
-    {
-      "fieldname": "eta_branch_setup_note",
-      "fieldtype": "HTML",
-      "label": "ETA setup",
-      "options": "<div class=\"text-muted small\">Configure e-Receipt and e-Invoice on each <b>Branch</b> → tab <b>Egypt ETA</b>. Company-level ETA profiles are no longer used.</div>"
-    },
-    {
-      "fieldname": "group_section",
-      "fieldtype": "Section Break",
-      "label": "Group"
-    },
-    {
-      "fieldname": "parent_company",
-      "fieldtype": "Link",
-      "label": "Parent Company",
-      "options": "Company"
-    },
-    {
-      "collapsible": 1,
-      "fieldname": "global_erp_section",
-      "fieldtype": "Section Break",
-      "label": "Global ERP"
-    },
-    {
-      "default": "0",
-      "description": "Master switch for optional sales/purchase chain checks below. Turn off to allow Sales Invoice without Delivery Note or Sales Order.",
-      "fieldname": "global_erp_strict_workflow",
-      "fieldtype": "Check",
-      "label": "Strict Global ERP chain validations"
-    },
-    {
-      "default": "0",
-      "depends_on": "eval:doc.global_erp_strict_workflow",
-      "description": "When Strict mode is on: block saving Sales Invoice if Sales Order is empty.",
-      "fieldname": "global_erp_require_sales_order_on_sales_invoice",
-      "fieldtype": "Check",
-      "label": "Require Sales Order on Sales Invoice"
-    },
-    {
-      "default": "1",
-      "depends_on": "eval:doc.global_erp_strict_workflow",
-      "description": "When Strict mode is on: block saving Sales Invoice with stock items if Delivery Note is empty. Uncheck to invoice stock without a delivery note.",
-      "fieldname": "global_erp_require_delivery_note_on_stock_invoice",
-      "fieldtype": "Check",
-      "label": "Require Delivery Note for stock items (Sales Invoice)"
-    },
-    {
-      "collapsible": 1,
-      "fieldname": "ifrs_reporting_section",
-      "fieldtype": "Section Break",
-      "label": "Reporting framework (international)"
-    },
-    {
-      "default": "IFRS",
-      "description": "Primary reporting basis for disclosure packs, KPI taxonomy, and default account mapping guidance (IFRS / local GAAP may both be configured in parallel at document level).",
-      "fieldname": "reporting_framework",
-      "fieldtype": "Select",
-      "label": "Reporting framework",
-      "options": "IFRS\nLocal GAAP\nIFRS + Local GAAP (dual)"
-    },
-    {
-      "default": "1",
-      "description": "First calendar month of the fiscal year (1 = January). Used for period-close and statutory calendars.",
-      "fieldname": "fiscal_year_start_month",
-      "fieldtype": "Int",
-      "label": "Fiscal year start month"
-    },
-    {
-      "collapsible": 1,
-      "depends_on": "eval:!doc.__islocal",
-      "description": "Maps to the professional bilingual chart (account numbers 1101–5109). Use “Fill from CoA” on save or the Production demo button after generating the chart. Site-level Global Defaults (company/currency) stay in sync from this company when it is the primary entity.",
-      "fieldname": "ifrs_gl_defaults_section",
-      "fieldtype": "Section Break",
-      "label": "Default GL accounts (IFRS-oriented)"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1101 — operating cash on hand",
-      "fieldname": "default_petty_cash_gl",
-      "fieldtype": "Link",
-      "label": "Default petty cash GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1102",
-      "fieldname": "default_bank_operating_gl",
-      "fieldtype": "Link",
-      "label": "Default bank (operating) GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1103 — trade receivables",
-      "fieldname": "default_receivable_gl",
-      "fieldtype": "Link",
-      "label": "Default trade receivable GL",
-      "options": "GL Account"
-    },
-    {
-      "fieldname": "column_ifrs_gl_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1104 (IAS 2)",
-      "fieldname": "default_inventory_gl",
-      "fieldtype": "Link",
-      "label": "Default inventory GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1105",
-      "fieldname": "default_advance_to_supplier_gl",
-      "fieldtype": "Link",
-      "label": "Default advances to suppliers GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1106",
-      "fieldname": "default_input_vat_gl",
-      "fieldtype": "Link",
-      "label": "Default input VAT / recoverable GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 1107",
-      "fieldname": "default_other_receivable_gl",
-      "fieldtype": "Link",
-      "label": "Default other receivables GL",
-      "options": "GL Account"
-    },
-    {
-      "fieldname": "column_ifrs_gl_2",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 2101",
-      "fieldname": "default_trade_payable_gl",
-      "fieldtype": "Link",
-      "label": "Default trade payables GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 2103",
-      "fieldname": "default_output_vat_gl",
-      "fieldtype": "Link",
-      "label": "Default output VAT / payable GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 2105 — deferred revenue / customer advances",
-      "fieldname": "default_customer_advances_gl",
-      "fieldtype": "Link",
-      "label": "Default customer advances GL",
-      "options": "GL Account"
-    },
-    {
-      "fieldname": "column_ifrs_gl_3",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 3101",
-      "fieldname": "default_share_capital_gl",
-      "fieldtype": "Link",
-      "label": "Default share capital GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 3102 (IAS 1 equity)",
-      "fieldname": "default_retained_earnings_gl",
-      "fieldtype": "Link",
-      "label": "Default retained earnings GL",
-      "options": "GL Account"
-    },
-    {
-      "fieldname": "column_ifrs_gl_4",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 4101",
-      "fieldname": "default_sales_revenue_gl",
-      "fieldtype": "Link",
-      "label": "Default sales revenue GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 4102",
-      "fieldname": "default_service_revenue_gl",
-      "fieldtype": "Link",
-      "label": "Default service revenue GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 5101",
-      "fieldname": "default_cogs_gl",
-      "fieldtype": "Link",
-      "label": "Default cost of goods sold GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 5102",
-      "fieldname": "default_opex_gl",
-      "fieldtype": "Link",
-      "label": "Default operating expense (G&A) GL",
-      "options": "GL Account"
-    },
-    {
-      "depends_on": "eval:!doc.__islocal",
-      "description": "CoA 5109 — interest and bank charges",
-      "fieldname": "default_finance_cost_gl",
-      "fieldtype": "Link",
-      "label": "Default finance cost GL",
-      "options": "GL Account"
-    },
-    {
-      "fieldname": "external_reference",
-      "fieldtype": "Data",
-      "label": "External Reference"
-    },
-    {
-      "fieldname": "column_break_omnexa_1",
-      "fieldtype": "Column Break"
-    }
-  ],
-  "grid_page_length": 50,
-  "index_web_pages_for_search": 1,
-  "links": [],
-  "modified": "2026-05-30 16:00:00",
-  "modified_by": "Administrator",
-  "module": "Omnexa Core",
-  "name": "Company",
-  "naming_rule": "By fieldname",
-  "owner": "Administrator",
-  "permissions": [
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "export": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "System Manager",
-      "share": 1,
-      "write": 1
-    },
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "export": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "Administrator",
-      "share": 1,
-      "write": 1
-    },
-    {
-      "create": 1,
-      "delete": 0,
-      "email": 1,
-      "export": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "Company Admin",
-      "share": 0,
-      "write": 1
-    },
-    {
-      "create": 0,
-      "delete": 0,
-      "email": 0,
-      "export": 0,
-      "print": 0,
-      "read": 1,
-      "report": 1,
-      "role": "Desk User",
-      "share": 0,
-      "write": 0
-    }
-  ],
-  "row_format": "Dynamic",
-  "sort_field": "modified",
-  "sort_order": "DESC",
-  "states": [],
-  "track_changes": 1
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:abbr",
+ "creation": "2026-04-12 22:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_overview",
+  "company_section",
+  "company_name",
+  "abbr",
+  "status",
+  "column_break_1",
+  "default_currency",
+  "country",
+  "business_activity",
+  "industry_sector",
+  "enable_branches",
+  "activity_isolation_section",
+  "strict_activity_menu_filtering",
+  "activity_isolation_note",
+  "tab_break_1",
+  "tax_section",
+  "tax_id",
+  "rin",
+  "column_break_omnexa_1",
+  "eta_branch_setup_note",
+  "tab_break_2",
+  "group_section",
+  "parent_company",
+  "tab_break_3",
+  "global_erp_section",
+  "global_erp_strict_workflow",
+  "global_erp_require_sales_order_on_sales_invoice",
+  "global_erp_require_delivery_note_on_stock_invoice",
+  "tab_break_4",
+  "ifrs_reporting_section",
+  "reporting_framework",
+  "fiscal_year_start_month",
+  "tab_break_5",
+  "ifrs_gl_defaults_section",
+  "default_petty_cash_gl",
+  "default_bank_operating_gl",
+  "default_receivable_gl",
+  "column_ifrs_gl_1",
+  "default_inventory_gl",
+  "default_advance_to_supplier_gl",
+  "default_input_vat_gl",
+  "default_other_receivable_gl",
+  "column_ifrs_gl_2",
+  "default_trade_payable_gl",
+  "default_output_vat_gl",
+  "default_customer_advances_gl",
+  "column_ifrs_gl_3",
+  "default_share_capital_gl",
+  "default_retained_earnings_gl",
+  "column_ifrs_gl_4",
+  "default_sales_revenue_gl",
+  "default_service_revenue_gl",
+  "default_cogs_gl",
+  "default_opex_gl",
+  "default_finance_cost_gl",
+  "tab_break_6",
+  "external_reference",
+  "attachments_section",
+  "supporting_attachment",
+  "company_logo",
+  "branding_section"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_overview",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "tab_break_2",
+   "fieldtype": "Tab Break",
+   "label": "Further"
+  },
+  {
+   "fieldname": "tab_break_3",
+   "fieldtype": "Tab Break",
+   "label": "Posting"
+  },
+  {
+   "fieldname": "tab_break_4",
+   "fieldtype": "Tab Break",
+   "label": "More"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "tab_break_6",
+   "fieldtype": "Tab Break",
+   "label": "Additional"
+  },
+  {
+   "fieldname": "company_section",
+   "fieldtype": "Section Break",
+   "label": "Company"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Legal Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "abbr",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Abbreviation",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nInactive",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Default Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "business_activity",
+   "fieldtype": "Select",
+   "label": "Business Activity",
+   "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
+  },
+  {
+   "fieldname": "industry_sector",
+   "fieldtype": "Select",
+   "label": "Industry Sector",
+   "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_branches",
+   "fieldtype": "Check",
+   "label": "Enable Branches"
+  },
+  {
+   "fieldname": "activity_isolation_section",
+   "fieldtype": "Section Break",
+   "label": "Activity Menu Isolation"
+  },
+  {
+   "default": "1",
+   "description": "When enabled, Desk menus, workspaces, and pages are filtered to match this company's business activity. Regular users always see their company activity only. Administrators can switch between company activity or all activities from the navbar.",
+   "fieldname": "strict_activity_menu_filtering",
+   "fieldtype": "Check",
+   "label": "Strict activity menu filtering"
+  },
+  {
+   "fieldname": "activity_isolation_note",
+   "fieldtype": "HTML",
+   "label": "Activity isolation",
+   "options": "<div class=\"text-muted small\">Set <b>Business Activity</b> above, then enable strict filtering to hide menus from other verticals (Healthcare, Hotel Assets, Trading, etc.). Platform apps (Accounting, HR, Fixed Assets core) remain available.</div>"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tax_section",
+   "fieldtype": "Section Break",
+   "label": "Tax & e-Invoice"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "description": "Egypt taxpayer registration (ETA) when e-invoicing is enabled",
+   "fieldname": "rin",
+   "fieldtype": "Data",
+   "label": "RIN"
+  },
+  {
+   "fieldname": "eta_branch_setup_note",
+   "fieldtype": "HTML",
+   "label": "ETA setup",
+   "options": "<div class=\"text-muted small\">Configure e-Receipt and e-Invoice on each <b>Branch</b> → tab <b>Egypt ETA</b>. Company-level ETA profiles are no longer used.</div>"
+  },
+  {
+   "fieldname": "group_section",
+   "fieldtype": "Section Break",
+   "label": "Group"
+  },
+  {
+   "fieldname": "parent_company",
+   "fieldtype": "Link",
+   "label": "Parent Company",
+   "options": "Company"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "global_erp_section",
+   "fieldtype": "Section Break",
+   "label": "Global ERP"
+  },
+  {
+   "default": "0",
+   "description": "Master switch for optional sales/purchase chain checks below. Turn off to allow Sales Invoice without Delivery Note or Sales Order.",
+   "fieldname": "global_erp_strict_workflow",
+   "fieldtype": "Check",
+   "label": "Strict Global ERP chain validations"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.global_erp_strict_workflow",
+   "description": "When Strict mode is on: block saving Sales Invoice if Sales Order is empty.",
+   "fieldname": "global_erp_require_sales_order_on_sales_invoice",
+   "fieldtype": "Check",
+   "label": "Require Sales Order on Sales Invoice"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.global_erp_strict_workflow",
+   "description": "When Strict mode is on: block saving Sales Invoice with stock items if Delivery Note is empty. Uncheck to invoice stock without a delivery note.",
+   "fieldname": "global_erp_require_delivery_note_on_stock_invoice",
+   "fieldtype": "Check",
+   "label": "Require Delivery Note for stock items (Sales Invoice)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "ifrs_reporting_section",
+   "fieldtype": "Section Break",
+   "label": "Reporting framework (international)"
+  },
+  {
+   "default": "IFRS",
+   "description": "Primary reporting basis for disclosure packs, KPI taxonomy, and default account mapping guidance (IFRS / local GAAP may both be configured in parallel at document level).",
+   "fieldname": "reporting_framework",
+   "fieldtype": "Select",
+   "label": "Reporting framework",
+   "options": "IFRS\nLocal GAAP\nIFRS + Local GAAP (dual)"
+  },
+  {
+   "default": "1",
+   "description": "First calendar month of the fiscal year (1 = January). Used for period-close and statutory calendars.",
+   "fieldname": "fiscal_year_start_month",
+   "fieldtype": "Int",
+   "label": "Fiscal year start month"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:!doc.__islocal",
+   "description": "Maps to the professional bilingual chart (account numbers 1101–5109). Use “Fill from CoA” on save or the Production demo button after generating the chart. Site-level Global Defaults (company/currency) stay in sync from this company when it is the primary entity.",
+   "fieldname": "ifrs_gl_defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Default GL accounts (IFRS-oriented)"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1101 — operating cash on hand",
+   "fieldname": "default_petty_cash_gl",
+   "fieldtype": "Link",
+   "label": "Default petty cash GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1102",
+   "fieldname": "default_bank_operating_gl",
+   "fieldtype": "Link",
+   "label": "Default bank (operating) GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1103 — trade receivables",
+   "fieldname": "default_receivable_gl",
+   "fieldtype": "Link",
+   "label": "Default trade receivable GL",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "column_ifrs_gl_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1104 (IAS 2)",
+   "fieldname": "default_inventory_gl",
+   "fieldtype": "Link",
+   "label": "Default inventory GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1105",
+   "fieldname": "default_advance_to_supplier_gl",
+   "fieldtype": "Link",
+   "label": "Default advances to suppliers GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1106",
+   "fieldname": "default_input_vat_gl",
+   "fieldtype": "Link",
+   "label": "Default input VAT / recoverable GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 1107",
+   "fieldname": "default_other_receivable_gl",
+   "fieldtype": "Link",
+   "label": "Default other receivables GL",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "column_ifrs_gl_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 2101",
+   "fieldname": "default_trade_payable_gl",
+   "fieldtype": "Link",
+   "label": "Default trade payables GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 2103",
+   "fieldname": "default_output_vat_gl",
+   "fieldtype": "Link",
+   "label": "Default output VAT / payable GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 2105 — deferred revenue / customer advances",
+   "fieldname": "default_customer_advances_gl",
+   "fieldtype": "Link",
+   "label": "Default customer advances GL",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "column_ifrs_gl_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 3101",
+   "fieldname": "default_share_capital_gl",
+   "fieldtype": "Link",
+   "label": "Default share capital GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 3102 (IAS 1 equity)",
+   "fieldname": "default_retained_earnings_gl",
+   "fieldtype": "Link",
+   "label": "Default retained earnings GL",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "column_ifrs_gl_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 4101",
+   "fieldname": "default_sales_revenue_gl",
+   "fieldtype": "Link",
+   "label": "Default sales revenue GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 4102",
+   "fieldname": "default_service_revenue_gl",
+   "fieldtype": "Link",
+   "label": "Default service revenue GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 5101",
+   "fieldname": "default_cogs_gl",
+   "fieldtype": "Link",
+   "label": "Default cost of goods sold GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 5102",
+   "fieldname": "default_opex_gl",
+   "fieldtype": "Link",
+   "label": "Default operating expense (G&A) GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "CoA 5109 — interest and bank charges",
+   "fieldname": "default_finance_cost_gl",
+   "fieldtype": "Link",
+   "label": "Default finance cost GL",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "External Reference"
+  },
+  {
+   "fieldname": "column_break_omnexa_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "company_logo",
+   "fieldtype": "Attach Image",
+   "label": "Company Logo",
+   "reqd": 0,
+   "description": "Used as desk app logo when this company is active/default.",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "branding_section",
+   "fieldtype": "Section Break",
+   "label": "Branding",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-30 16:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "Company",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Company Admin",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Desk User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

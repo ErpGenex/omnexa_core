@@ -22,7 +22,25 @@
   "start_date",
   "end_date",
   "details_section",
-  "description"
+  "description",
+  "tab_classification",
+  "project_type",
+  "priority",
+  "currency",
+  "customer_po_number",
+  "customer_contract",
+  "tab_site",
+  "site_address",
+  "site_city",
+  "site_country",
+  "billing_contact_name",
+  "billing_contact_phone",
+  "tab_team",
+  "team_members",
+  "milestones",
+  "attachments_section",
+  "supporting_attachment",
+  "workflow_state"
  ],
  "fields": [
   {
@@ -151,6 +169,139 @@
    "fieldname": "description",
    "fieldtype": "Small Text",
    "label": "Description"
+  },
+  {
+   "fieldname": "tab_classification",
+   "fieldtype": "Tab Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "project_type",
+   "fieldtype": "Select",
+   "label": "Project Type",
+   "options": "Internal\nCustomer\nGrant\nConstruction\nResearch\nMaintenance\nOther"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "customer_po_number",
+   "fieldtype": "Data",
+   "label": "Customer PO Number"
+  },
+  {
+   "fieldname": "customer_contract",
+   "fieldtype": "Data",
+   "label": "Contract / Agreement Ref"
+  },
+  {
+   "fieldname": "tab_site",
+   "fieldtype": "Tab Break",
+   "label": "Site & Contacts"
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "label": "Site Address"
+  },
+  {
+   "fieldname": "site_city",
+   "fieldtype": "Data",
+   "label": "Site City"
+  },
+  {
+   "fieldname": "site_country",
+   "fieldtype": "Link",
+   "label": "Site Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "billing_contact_name",
+   "fieldtype": "Data",
+   "label": "Billing Contact"
+  },
+  {
+   "fieldname": "billing_contact_phone",
+   "fieldtype": "Data",
+   "label": "Billing Phone"
+  },
+  {
+   "fieldname": "tab_team",
+   "fieldtype": "Tab Break",
+   "label": "Team & Milestones"
+  },
+  {
+   "fieldname": "team_members",
+   "fieldtype": "Table",
+   "label": "Team Members",
+   "options": "Project Team Member"
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Project Milestone"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 1,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
   }
  ],
  "grid_page_length": 50,
