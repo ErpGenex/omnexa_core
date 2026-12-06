@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import frappe
 from frappe import _
@@ -331,7 +332,11 @@ def enforce_global_submit_compliance(doc, method=None):
 	# IFRS 16: lease journal entries should include both ROU asset and lease liability legs.
 	if _ifrs16_enabled() and doc.doctype == "Journal Entry":
 		remarks = (doc.get("remarks") or "").lower()
-		is_lease_context = "lease" in remarks or "ifrs 16" in remarks or "ايجار" in remarks
+		is_lease_context = (
+			"ifrs 16" in remarks
+			or "ايجار" in remarks
+			or bool(re.search(r"\blease\b|\bleases\b|\bleased\b", remarks))
+		)
 		if is_lease_context:
 			has_rou, has_lease_liability = _journal_has_lease_accounts(doc)
 			if not (has_rou and has_lease_liability):
