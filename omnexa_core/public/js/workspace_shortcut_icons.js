@@ -31,8 +31,98 @@
 			}
 
 			_omnexa_ws_leading_icon() {
+				const VALID = /^(es-line-|es-solid-|es-small-|fa-|material-icons|ion-|ti-)/;
+				const ALIAS = {
+					"graduation-cap": "es-line-certificates",
+					"hospital": "es-line-security",
+					"plant": "es-line-activity",
+					"car": "es-line-filetype",
+					"child": "es-line-people",
+					"utensils": "es-line-activity",
+					"plane": "es-line-globe",
+					"dashboard": "es-line-dashboard",
+					"users": "es-line-people",
+					"setting": "es-line-settings",
+					"settings": "es-line-settings",
+					"credit-card": "es-line-payments",
+					"dollar-sign": "es-line-payments",
+					"bank": "es-line-payments",
+					"receipt": "es-line-payments",
+					"accounting": "es-line-payments",
+					"tax": "es-line-payments",
+					"chart": "es-line-chart",
+					"bar-chart": "es-line-chart",
+					"bar-chart-2": "es-line-chart",
+					"pie-chart": "es-line-chart",
+					"trending-up": "es-line-arrow-up-right",
+					"calendar": "es-line-calender",
+					"clock": "es-line-time",
+					"bell": "es-line-notifications",
+					"notification": "es-line-notifications",
+					"book": "es-line-book",
+					"book-open": "es-line-book",
+					"award": "es-line-certificates",
+					"star": "es-line-star",
+					"heart": "es-line-heart",
+					"shield": "es-line-security",
+					"lock": "es-line-lock",
+					"unlock": "es-line-unlock",
+					"search": "es-line-search",
+					"home": "es-line-home",
+					"globe": "es-line-globe",
+					"web": "es-line-web",
+					"link": "es-line-link",
+					"file": "es-line-filetype",
+					"file-text": "es-line-article",
+					"edit": "es-line-edit",
+					"copy": "es-line-copy",
+					"trash-2": "es-line-delete",
+					"check": "es-line-check",
+					"check-circle": "es-line-check",
+					"alert-circle": "es-line-alert-circle",
+					"alert-triangle": "es-line-alert-triangle",
+					"alert-octagon": "es-line-alert-triangle",
+					"help-circle": "es-line-question",
+					"package": "es-line-storage",
+					"box": "es-line-storage",
+					"database": "es-line-storage",
+					"stock": "es-line-storage",
+					"truck": "es-line-storage",
+					"shopping-cart": "es-line-storage",
+					"shopping-bag": "es-line-storage",
+					"grid": "es-line-tiles",
+					"layers": "es-line-tiles",
+					"layout": "es-line-dashboard",
+					"list": "es-line-table-view",
+					"columns": "es-line-table-view",
+					"clipboard": "es-line-notes",
+					"message-circle": "es-line-chat",
+					"map": "es-line-location",
+					"map-pin": "es-line-pin",
+					"organization": "es-line-group",
+					"users-alt": "es-line-people",
+					"share": "es-line-share",
+					"share-2": "es-line-share",
+					"upload": "es-line-upload",
+					"smartphone": "es-line-mobile",
+					"zap": "es-line-zap",
+					"sun": "es-line-sparkle",
+					"smile": "es-line-emoji",
+					"play": "es-solid-play",
+					"workflow": "es-line-progress",
+					"tool": "es-line-settings",
+					"sliders": "es-line-settings",
+					"briefcase": "es-line-manage",
+					"target": "es-line-status",
+					"quality": "es-line-star",
+					"activity": "es-line-activity",
+					"thermometer": "es-line-activity",
+					"plant": "es-line-activity",
+					"utensils": "es-line-activity",
+				};
 				if (this.icon) {
-					return this.icon;
+					if (VALID.test(this.icon)) return this.icon;
+					return ALIAS[this.icon] || "es-line-filetype";
 				}
 				const t = (this.type || "").toLowerCase();
 				if (t === "report") {
@@ -44,8 +134,26 @@
 				if (t === "dashboard") {
 					return "es-line-dashboard";
 				}
-				if (t === "page") {
-					return "es-line-filetype";
+				const dt = (this.link_to || "").toLowerCase();
+				const ENT = [
+					[/student| pupil| pupil/, "es-line-certificates"],
+					[/employee|staff|hr[_ ]/, "es-line-people"],
+					[/customer|client|patient/, "es-line-customer"],
+					[/supplier|vendor/, "es-line-people"],
+					[/invoice|payment|salary|payroll|fee|billing/, "es-line-payments"],
+					[/account|gl|journal|budget|expense/, "es-line-chart"],
+					[/asset|equipment|fixed/, "es-line-storage"],
+					[/item|product|inventory|stock/, "es-line-storage"],
+					[/course|subject|class|lesson|curriculum/, "es-line-book"],
+					[/exam|assessment|grade|result|quiz/, "es-line-quiz"],
+					[/attendance|leave|shift/, "es-line-time"],
+					[/appointment|visit|encounter/, "es-line-calender"],
+					[/document|file|report|transcript/, "es-line-article"],
+					[/settings|config|setup/, "es-line-settings"],
+					[/user|member|party|contact/, "es-line-people"],
+				];
+				for (const [re, ic] of ENT) {
+					if (re.test(dt)) return ic;
 				}
 				return "es-line-filetype";
 			}
