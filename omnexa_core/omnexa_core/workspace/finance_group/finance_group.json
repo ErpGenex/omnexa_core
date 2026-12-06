@@ -14,7 +14,7 @@
  "links": [
   {
    "hidden": 0,
-   "icon": "car",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "AutoLend",
    "link_count": 0,
@@ -25,7 +25,7 @@
   },
   {
    "hidden": 0,
-   "icon": "dashboard",
+   "icon": "es-line-dashboard",
    "is_query_report": 0,
    "label": "CreditPulse",
    "link_count": 0,
@@ -36,7 +36,7 @@
   },
   {
    "hidden": 0,
-   "icon": "file",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "FactorFlow",
    "link_count": 0,
@@ -47,7 +47,7 @@
   },
   {
    "hidden": 0,
-   "icon": "setting",
+   "icon": "es-line-settings",
    "is_query_report": 0,
    "label": "Finance Control Center",
    "link_count": 0,
@@ -58,7 +58,7 @@
   },
   {
    "hidden": 0,
-   "icon": "star",
+   "icon": "es-line-star",
    "is_query_report": 0,
    "label": "Finance Workcenter",
    "link_count": 0,
@@ -69,7 +69,7 @@
   },
   {
    "hidden": 0,
-   "icon": "bank",
+   "icon": "es-line-payments",
    "is_query_report": 0,
    "label": "FinanceCore",
    "link_count": 0,
@@ -80,7 +80,7 @@
   },
   {
    "hidden": 0,
-   "icon": "accounting",
+   "icon": "es-line-payments",
    "is_query_report": 0,
    "label": "FinTruth — Accounting (Core)",
    "link_count": 0,
@@ -91,7 +91,7 @@
   },
   {
    "hidden": 0,
-   "icon": "book",
+   "icon": "es-line-book",
    "is_query_report": 0,
    "label": "General Ledger",
    "link_count": 0,
@@ -103,7 +103,7 @@
   },
   {
    "hidden": 0,
-   "icon": "home",
+   "icon": "es-line-home",
    "is_query_report": 0,
    "label": "HomeLend",
    "link_count": 0,
@@ -114,7 +114,7 @@
   },
   {
    "hidden": 0,
-   "icon": "tool",
+   "icon": "es-line-settings",
    "is_query_report": 0,
    "label": "LeaseMaster",
    "link_count": 0,
@@ -125,7 +125,7 @@
   },
   {
    "hidden": 0,
-   "icon": "users",
+   "icon": "es-line-people",
    "is_query_report": 0,
    "label": "MicroCapital",
    "link_count": 0,
@@ -136,7 +136,7 @@
   },
   {
    "hidden": 0,
-   "icon": "quality",
+   "icon": "es-line-star",
    "is_query_report": 0,
    "label": "OpRisk",
    "link_count": 0,
@@ -147,7 +147,7 @@
   },
   {
    "hidden": 0,
-   "icon": "shopping-cart",
+   "icon": "es-line-storage",
    "is_query_report": 0,
    "label": "RetailLend",
    "link_count": 0,
@@ -158,7 +158,7 @@
   },
   {
    "hidden": 0,
-   "icon": "trending-up",
+   "icon": "es-line-arrow-up-right",
    "is_query_report": 0,
    "label": "RiskGuard",
    "link_count": 0,
@@ -169,7 +169,7 @@
   },
   {
    "hidden": 0,
-   "icon": "organization",
+   "icon": "es-line-group",
    "is_query_report": 0,
    "label": "SMECapital",
    "link_count": 0,
@@ -180,7 +180,7 @@
   },
   {
    "hidden": 0,
-   "icon": "stock",
+   "icon": "es-line-storage",
    "is_query_report": 0,
    "label": "TreasuryALM",
    "link_count": 0,
@@ -191,7 +191,7 @@
   },
   {
    "hidden": 0,
-   "icon": "list",
+   "icon": "es-line-table-view",
    "is_query_report": 0,
    "label": "Trial Balance",
    "link_count": 0,

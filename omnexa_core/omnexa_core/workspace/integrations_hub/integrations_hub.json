@@ -16,7 +16,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcc1 E-Invoicing",
+   "label": "📁 E-Invoicing",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -58,14 +58,14 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcb0 Payment & channels",
+   "label": "💰 Payment & channels",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "icon": "icon-money-coins-1",
+   "icon": "es-line-payments",
    "is_query_report": 0,
    "label": "Payment Intent",
    "link_count": 0,

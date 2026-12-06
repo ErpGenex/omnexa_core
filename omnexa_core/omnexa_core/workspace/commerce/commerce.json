@@ -16,7 +16,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcdc Catalog & orders",
+   "label": "📜 Catalog & orders",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -58,7 +58,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcc1 Booking",
+   "label": "📁 Booking",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -89,14 +89,14 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcb0 Payments",
+   "label": "💰 Payments",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "icon": "icon-money-coins-1",
+   "icon": "es-line-payments",
    "is_query_report": 0,
    "label": "Payment Intent",
    "link_count": 0,
@@ -109,7 +109,7 @@
    "hidden": 0,
    "icon": "es-line-dashboard",
    "is_query_report": 0,
-   "label": "\ud83d\udcca Analytics (IFRS 15 / IFRS 8 / O2C / ISO-style KPIs)",
+   "label": "📊 Analytics (IFRS 15 / IFRS 8 / O2C / ISO-style KPIs)",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -192,7 +192,7 @@
   {
    "color": "Red",
    "doc_view": "List",
-   "icon": "icon-money-coins-1",
+   "icon": "es-line-payments",
    "label": "Payment Intent",
    "link_to": "Payment Intent",
    "type": "DocType"

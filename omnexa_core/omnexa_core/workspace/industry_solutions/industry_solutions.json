@@ -14,7 +14,7 @@
  "links": [
   {
    "hidden": 0,
-   "icon": "graduation-cap",
+   "icon": "es-line-certificates",
    "is_query_report": 0,
    "label": "التعليم",
    "link_count": 0,
@@ -25,7 +25,7 @@
   },
   {
    "hidden": 0,
-   "icon": "child",
+   "icon": "es-line-people",
    "is_query_report": 0,
    "label": "الحضانة",
    "link_count": 0,
@@ -36,7 +36,7 @@
   },
   {
    "hidden": 0,
-   "icon": "plant",
+   "icon": "es-line-activity",
    "is_query_report": 0,
    "label": "الزراعة",
    "link_count": 0,
@@ -47,7 +47,7 @@
   },
   {
    "hidden": 0,
-   "icon": "plane",
+   "icon": "es-line-globe",
    "is_query_report": 0,
    "label": "السياحة",
    "link_count": 0,
@@ -58,7 +58,7 @@
   },
   {
    "hidden": 0,
-   "icon": "hospital",
+   "icon": "es-line-security",
    "is_query_report": 0,
    "label": "الصحة",
    "link_count": 0,
@@ -69,7 +69,7 @@
   },
   {
    "hidden": 0,
-   "icon": "utensils",
+   "icon": "es-line-activity",
    "is_query_report": 0,
    "label": "المطاعم",
    "link_count": 0,
@@ -80,7 +80,7 @@
   },
   {
    "hidden": 0,
-   "icon": "car",
+   "icon": "es-line-filetype",
    "is_query_report": 0,
    "label": "تأجير السيارات",
    "link_count": 0,

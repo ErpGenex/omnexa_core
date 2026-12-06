@@ -12,13 +12,13 @@
  "links": [
   {
    "hidden": 0,
-   "icon": "star",
+   "icon": "es-line-star",
    "label": "Workcenter & Portals",
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "icon": "star",
+   "icon": "es-line-star",
    "label": "Finance Workcenter",
    "link_to": "finance-workcenter",
    "link_type": "Page",
@@ -26,7 +26,7 @@
   },
   {
    "hidden": 0,
-   "icon": "setting",
+   "icon": "es-line-settings",
    "label": "Finance Control Center",
    "link_to": "finance-control-center",
    "link_type": "Page",
@@ -34,13 +34,13 @@
   },
   {
    "hidden": 0,
-   "icon": "bank",
+   "icon": "es-line-payments",
    "label": "Core Engines",
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "icon": "reports",
+   "icon": "es-line-filetype",
    "label": "Bank Reconciliation Suggestions",
    "link_to": "Bank Reconciliation Suggestions",
    "link_type": "Report",
@@ -48,7 +48,7 @@
   },
   {
    "hidden": 0,
-   "icon": "reports",
+   "icon": "es-line-filetype",
    "label": "Bank Balance Summary",
    "link_to": "Bank Balance Summary",
    "link_type": "Report",
@@ -56,7 +56,7 @@
   },
   {
    "hidden": 0,
-   "icon": "quality",
+   "icon": "es-line-star",
    "label": "Finance Posting Rule",
    "link_to": "Finance Posting Rule",
    "link_type": "DocType",
@@ -64,7 +64,7 @@
   },
   {
    "hidden": 0,
-   "icon": "tool",
+   "icon": "es-line-settings",
    "label": "Bank Statement Import",
    "link_to": "Bank Statement Import",
    "link_type": "DocType",
