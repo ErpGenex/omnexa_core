@@ -13,12 +13,24 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-05 20:33:09.286350",
+ "modified": "2026-12-06 13:36:53.852128",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 Accounting & Finance",
  "owner": "Administrator",
  "steps": [
+  {
+   "step": "ERPGENEX-WS-accounting_&_finance-01-access_change_log"
+  },
+  {
+   "step": "ERPGENEX-WS-accounting_&_finance-02-activity"
+  },
+  {
+   "step": "ERPGENEX-WS-accounting_&_finance-03-activity_manifest"
+  },
+  {
+   "step": "ERPGENEX-WS-accounting_&_finance-04-branch"
+  },
   {
    "step": "ERPGENEX-WS-accounting_&_finance-home"
   }

@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-06 00:00:46.591544",
+ "description": "Create or review your first **Activity Manifest** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 13:37:06.883375",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-operations_&_industry-03-activity_manifest",
+ "owner": "Administrator",
+ "reference_document": "Activity Manifest",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Activity Manifest",
+ "validate_action": 1
+}

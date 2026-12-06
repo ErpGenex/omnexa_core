@@ -13,12 +13,24 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-05 20:33:14.077796",
+ "modified": "2026-12-06 13:36:59.656186",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 Education & Healthcare",
  "owner": "Administrator",
  "steps": [
+  {
+   "step": "ERPGENEX-WS-education_&_healthcare-01-access_change_log"
+  },
+  {
+   "step": "ERPGENEX-WS-education_&_healthcare-02-activity"
+  },
+  {
+   "step": "ERPGENEX-WS-education_&_healthcare-03-activity_manifest"
+  },
+  {
+   "step": "ERPGENEX-WS-education_&_healthcare-04-branch"
+  },
   {
    "step": "ERPGENEX-WS-education_&_healthcare-home"
   }

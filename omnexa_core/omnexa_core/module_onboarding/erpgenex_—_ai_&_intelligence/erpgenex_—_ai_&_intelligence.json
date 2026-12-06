@@ -13,12 +13,24 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-04 20:56:55.172671",
+ "modified": "2026-12-06 13:36:54.364969",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 AI & Intelligence",
  "owner": "Administrator",
  "steps": [
+  {
+   "step": "ERPGENEX-WS-ai_&_intelligence-01-access_change_log"
+  },
+  {
+   "step": "ERPGENEX-WS-ai_&_intelligence-02-activity"
+  },
+  {
+   "step": "ERPGENEX-WS-ai_&_intelligence-03-activity_manifest"
+  },
+  {
+   "step": "ERPGENEX-WS-ai_&_intelligence-04-branch"
+  },
   {
    "step": "ERPGENEX-WS-ai_&_intelligence-home"
   }

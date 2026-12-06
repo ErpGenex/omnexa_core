@@ -13,12 +13,24 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-04 20:56:57.618616",
+ "modified": "2026-12-06 13:37:04.258068",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 Industry Solutions",
  "owner": "Administrator",
  "steps": [
+  {
+   "step": "ERPGENEX-WS-industry_solutions-01-page-education_workcenter"
+  },
+  {
+   "step": "ERPGENEX-WS-industry_solutions-02-page-nursery_workcenter"
+  },
+  {
+   "step": "ERPGENEX-WS-industry_solutions-03-page-car_rental_workcenter"
+  },
+  {
+   "step": "ERPGENEX-WS-industry_solutions-04-page-agriculture_workcenter"
+  },
   {
    "step": "ERPGENEX-WS-industry_solutions-home"
   }

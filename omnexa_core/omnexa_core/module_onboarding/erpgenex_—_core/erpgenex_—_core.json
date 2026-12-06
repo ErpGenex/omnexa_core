@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-07-20 01:45:26.105879",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-05 23:16:12.827976",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "ERPGENEX \u2014 Core",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-core-01-tax_authority_profile"
+  },
+  {
+   "step": "ERPGENEX-WS-core-02-signing_profile"
+  },
+  {
+   "step": "ERPGENEX-WS-core-03-e_document_submission"
+  },
+  {
+   "step": "ERPGENEX-WS-core-04-user_branch_access"
+  },
+  {
+   "step": "ERPGENEX-WS-core-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Core.",
+ "title": "Core"
+}

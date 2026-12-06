@@ -13,12 +13,24 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-05 21:11:54.814964",
+ "modified": "2026-12-06 15:30:21.170857",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 Marketplace",
  "owner": "Administrator",
  "steps": [
+  {
+   "step": "ERPGENEX-WS-marketplace-01-page-erpgenex_marketplace"
+  },
+  {
+   "step": "ERPGENEX-WS-marketplace-02-access_change_log"
+  },
+  {
+   "step": "ERPGENEX-WS-marketplace-03-activity"
+  },
+  {
+   "step": "ERPGENEX-WS-marketplace-04-activity_manifest"
+  },
   {
    "step": "ERPGENEX-WS-marketplace-home"
   }

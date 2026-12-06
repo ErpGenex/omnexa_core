@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-06 00:00:44.049716",
+ "description": "Create or review your first **Access Change Log** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 13:37:04.698824",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-it_&_intelligence-01-access_change_log",
+ "owner": "Administrator",
+ "reference_document": "Access Change Log",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Access Change Log",
+ "validate_action": 1
+}

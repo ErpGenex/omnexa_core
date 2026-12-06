@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-07-20 01:45:28.827248",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-06 15:30:19.394689",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "ERPGENEX \u2014 Integrations",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-integrations-01-e_document_submission"
+  },
+  {
+   "step": "ERPGENEX-WS-integrations-02-tax_authority_profile"
+  },
+  {
+   "step": "ERPGENEX-WS-integrations-03-signing_profile"
+  },
+  {
+   "step": "ERPGENEX-WS-integrations-04-payment_intent"
+  },
+  {
+   "step": "ERPGENEX-WS-integrations-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Integrations.",
+ "title": "Integrations"
+}

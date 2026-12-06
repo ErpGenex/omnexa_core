@@ -13,12 +13,24 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-04 20:56:55.545380",
+ "modified": "2026-12-06 13:36:55.350968",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 Audit & Compliance",
  "owner": "Administrator",
  "steps": [
+  {
+   "step": "ERPGENEX-WS-audit_&_compliance-01-access_change_log"
+  },
+  {
+   "step": "ERPGENEX-WS-audit_&_compliance-02-activity"
+  },
+  {
+   "step": "ERPGENEX-WS-audit_&_compliance-03-activity_manifest"
+  },
+  {
+   "step": "ERPGENEX-WS-audit_&_compliance-04-branch"
+  },
   {
    "step": "ERPGENEX-WS-audit_&_compliance-home"
   }
