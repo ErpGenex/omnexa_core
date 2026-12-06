@@ -1059,18 +1059,18 @@
 	grid-template-columns: minmax(130px, 160px) minmax(200px, 240px) minmax(280px, 1fr) minmax(220px, 260px);
 	gap: 0;
 	min-height: 560px;
-	background: #0b1220;
+	background: #f5f8fc;
 	border-radius: 14px;
 	overflow: hidden;
-	border: 1px solid #1e293b;
-	color: #e2e8f0;
+	border: 1px solid #f8fafd;
+	color: #34465c;
 }
 
 .oj-dental-years,
 .oj-dental-lessons,
 .oj-dental-side {
-	background: #111827;
-	border-inline-end: 1px solid #1f2937;
+	background: #ffffff;
+	border-inline-end: 1px solid #e2eaf2;
 	padding: 16px 12px;
 	overflow-y: auto;
 }
@@ -1080,7 +1080,7 @@
 .oj-dental-side-card h4 {
 	margin: 0 0 12px;
 	font-size: calc(0.85rem * var(--oj-portal-font-scale));
-	color: #94a3b8;
+	color: #718096;
 	font-weight: 600;
 }
 
@@ -1091,19 +1091,19 @@
 	width: 100%;
 	margin-bottom: 8px;
 	padding: 10px 12px;
-	border: 1px solid #334155;
+	border: 1px solid #e2eaf2;
 	border-radius: 10px;
-	background: #1e293b;
-	color: #cbd5e1;
+	background: #f8fafd;
+	color: #34465c;
 	cursor: pointer;
 	transition: border-color 0.15s, background 0.15s;
 }
 
 .oj-dental-year-btn.is-active {
-	border-color: #a855f7;
-	background: linear-gradient(135deg, #4c1d95, #6d28d9);
+	border-color: #2878d0;
+	background: linear-gradient(135deg, #1d66b5, #2878d0);
 	color: #fff;
-	box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35);
+	box-shadow: 0 0 0 2px rgba(40, 120, 208, 0.30);
 }
 
 .oj-dental-year-num {
@@ -1125,14 +1125,14 @@
 	margin-bottom: 6px;
 	border: 1px solid transparent;
 	border-radius: 10px;
-	background: #1e293b;
-	color: #e2e8f0;
+	background: #f8fafd;
+	color: #34465c;
 	cursor: pointer;
 }
 
 .oj-dental-lesson-row.is-active {
-	border-color: #a855f7;
-	background: #312e81;
+	border-color: #2878d0;
+	background: #eaf3ff;
 }
 
 .oj-dental-lesson-row.is-done {
@@ -1144,7 +1144,7 @@
 	flex: 0 0 24px;
 	height: 24px;
 	border-radius: 50%;
-	background: #334155;
+	background: #e2eaf2;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1160,7 +1160,7 @@
 }
 
 .oj-dental-lesson-text small {
-	color: #94a3b8;
+	color: #718096;
 }
 
 .oj-dental-chart-main {
@@ -1184,7 +1184,7 @@
 }
 
 .oj-dental-svg-title {
-	fill: #64748b;
+	fill: #718096;
 	font-size: calc(13px * var(--oj-portal-font-scale));
 	font-weight: 600;
 }
@@ -1194,14 +1194,14 @@
 }
 
 .oj-dental-tooth-shape {
-	fill: #334155;
+	fill: #e2eaf2;
 	stroke: #475569;
 	stroke-width: 1.5;
 	transition: fill 0.15s, stroke 0.15s, filter 0.15s;
 }
 
 .oj-dental-tooth-num {
-	fill: #e2e8f0;
+	fill: #34465c;
 	font-size: calc(11px * var(--oj-portal-font-scale));
 	font-weight: 700;
 	pointer-events: none;
@@ -1218,18 +1218,18 @@
 }
 
 .oj-dental-tooth--selected .oj-dental-tooth-shape {
-	fill: #4c1d95;
+	fill: #1d66b5;
 	stroke: #c084fc;
 	filter: url(#oj-tooth-glow);
 }
 
 .oj-dental-tooth--completed .oj-dental-tooth-shape {
-	fill: #312e81;
+	fill: #eaf3ff;
 	stroke: #818cf8;
 }
 
 .oj-dental-tooth--locked .oj-dental-tooth-shape {
-	fill: #1e293b;
+	fill: #f8fafd;
 	stroke: #475569;
 	opacity: 0.65;
 }
@@ -1239,11 +1239,11 @@
 }
 
 .oj-dental-side-card {
-	background: #1e293b;
+	background: #f8fafd;
 	border-radius: 12px;
 	padding: 14px;
 	margin-bottom: 12px;
-	border: 1px solid #334155;
+	border: 1px solid #e2eaf2;
 }
 
 .oj-dental-tooth-badge {
@@ -1255,12 +1255,12 @@
 }
 
 .oj-dental-muted {
-	color: #94a3b8;
+	color: #718096;
 	font-size: calc(0.85rem * var(--oj-portal-font-scale));
 }
 
 .oj-dental-legend--dark li {
-	color: #cbd5e1;
+	color: #34465c;
 }
 
 .oj-legend-dot.lesson {

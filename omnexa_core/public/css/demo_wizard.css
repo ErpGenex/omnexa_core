@@ -31,7 +31,7 @@
 }
 
 .demo-config-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #2878d0 0%, #1d66b5 100%);
     color: #fff;
     padding: 20px;
     border-bottom: 1px solid #e2e8f0;
@@ -67,7 +67,7 @@
 }
 
 .demo-execution-header {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: linear-gradient(135deg, #3989ce 0%, #2878d0 100%);
     color: #fff;
     padding: 20px;
     border-bottom: 1px solid #e2e8f0;
@@ -114,7 +114,7 @@
 
 .demo-select:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #2878d0;
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
@@ -139,7 +139,7 @@
 .demo-info-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #2878d0 0%, #1d66b5 100%);
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -152,7 +152,7 @@
     margin: 0;
     font-size: 16px;
     font-weight: 600;
-    color: #1e293b;
+    color: #34465c;
 }
 
 .demo-info-body {
@@ -191,7 +191,7 @@
 .demo-info-value {
     font-size: 14px;
     font-weight: 500;
-    color: #1e293b;
+    color: #34465c;
 }
 
 .demo-info-badge {
@@ -261,7 +261,7 @@
     font-weight: 600;
     border-radius: 8px;
     border: none;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #2878d0 0%, #1d66b5 100%);
     color: #fff;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -304,16 +304,16 @@
 
 .demo-progress-status {
     font-weight: 600;
-    color: #1e293b;
+    color: #34465c;
 }
 
 .demo-progress-percent {
     font-weight: 600;
-    color: #667eea;
+    color: #2878d0;
 }
 
 .demo-progress-bar {
-    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(90deg, #2878d0 0%, #1d66b5 100%);
     transition: width 0.3s ease;
 }
 
@@ -331,7 +331,7 @@
 
 .demo-confirmation-dialog h4 {
     margin: 0 0 16px 0;
-    color: #1e293b;
+    color: #34465c;
 }
 
 .demo-confirmation-details {
@@ -339,11 +339,11 @@
     padding: 12px;
     border-radius: 6px;
     margin: 12px 0;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #2878d0;
 }
 
 .demo-confirmation-details strong {
-    color: #1e293b;
+    color: #34465c;
 }
 
 .demo-confirmation-info {
@@ -401,7 +401,7 @@
 
 .demo-success-item span {
     font-weight: 600;
-    color: #1e293b;
+    color: #34465c;
 }
 
 /* Error Dialog */
@@ -437,7 +437,7 @@
 }
 
 .demo-error-log span {
-    color: #1e293b;
+    color: #34465c;
     font-family: monospace;
 }
 
@@ -500,7 +500,7 @@
 [dir="rtl"] .demo-confirmation-details,
 [dir="rtl"] .demo-error-message {
     border-left: none;
-    border-right: 4px solid #667eea;
+    border-right: 4px solid #2878d0;
 }
 
 [dir="rtl"] .demo-error-message {
@@ -567,6 +567,6 @@
 }
 
 .badge-dark {
-    background: #1e293b;
+    background: #f8fafd;
     color: #fff;
 }

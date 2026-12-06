@@ -321,6 +321,14 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
 	--egx-border-light: var(--omx-surface-secondary);
 	--egx-surface: var(--omx-surface);
 	--egx-canvas: var(--omx-app-bg);
+	/* erpgenex_theme_0426 runtime vars (tenant overrides can inject dark values) */
+	--egx-bg: var(--omx-app-bg);
+	--egx-fg: var(--omx-text);
+	--egx-surface-alt: var(--omx-surface-secondary);
+	--egx-primary-contrast: #ffffff;
+	--egx-font-sans: var(--omx-font);
+	--background-color: var(--omx-app-bg);
+	--font-family: var(--omx-font);
 	--egx-font: var(--omx-font);
 	--egx-shadow-sm: var(--omx-shadow-sm);
 	--egx-shadow: var(--omx-shadow);
