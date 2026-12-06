@@ -14,6 +14,19 @@ class Project(Document):
 		if self.start_date and self.end_date and getdate(self.start_date) > getdate(self.end_date):
 			frappe.throw(_("End Date cannot be before Start Date."), title=_("Validation"))
 		self._validate_activity()
+		self._validate_branch_company()
+
+	def _validate_branch_company(self):
+		if not (self.branch and self.company):
+			return
+		branch_company = frappe.db.get_value("Branch", self.branch, "company")
+		if branch_company and branch_company != self.company:
+			frappe.throw(
+				_("Branch {0} belongs to company {1}, not {2}.").format(
+					self.branch, branch_company, self.company
+				),
+				title=_("Validation"),
+			)
 
 	def _validate_activity(self):
 		if not self.activity:
