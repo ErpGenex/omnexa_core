@@ -12,6 +12,8 @@
   "app_slug",
   "module",
   "sector",
+  "cost_center",
+  "annual_budget",
   "status_section",
   "status",
   "is_system",
@@ -64,6 +66,18 @@
    "fieldtype": "Data",
    "label": "Sector",
    "description": "Sector grouping for sidebar/workspace organization."
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center",
+   "description": "Default cost center for activity-scoped transactions."
+  },
+  {
+   "fieldname": "annual_budget",
+   "fieldtype": "Currency",
+   "label": "Annual Budget"
   },
   {
    "fieldname": "status_section",
