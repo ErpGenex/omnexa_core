@@ -314,7 +314,7 @@ def permission_query_conditions_for_branch_field(doctype: str, user: str | None 
 		meta = None
 
 	if meta and meta.has_field("company") and company:
-		parts.append(f"{table}.company = {frappe.db.escape(company)}")
+		parts.append(f"{table}.`company` = {frappe.db.escape(company)}")
 
 	if doctype == "Branch":
 		if allowed is None:
@@ -322,7 +322,7 @@ def permission_query_conditions_for_branch_field(doctype: str, user: str | None 
 		if not allowed:
 			return "1=0"
 		quoted = ", ".join(frappe.db.escape(v) for v in allowed)
-		parts.append(f"{table}.name in ({quoted})")
+		parts.append(f"{table}.`name` in ({quoted})")
 		return " and ".join(parts)
 
 	if allowed is None:
@@ -333,8 +333,8 @@ def permission_query_conditions_for_branch_field(doctype: str, user: str | None 
 
 	quoted = ", ".join(frappe.db.escape(v) for v in allowed)
 	if user_can_access_all_branches(user):
-		parts.append(f"{table}.branch in ({quoted})")
+		parts.append(f"{table}.`branch` in ({quoted})")
 	else:
 		# Strict: desk users see only their branch rows (no shared null-branch rows).
-		parts.append(f"{table}.branch in ({quoted})")
+		parts.append(f"{table}.`branch` in ({quoted})")
 	return " and ".join(parts)

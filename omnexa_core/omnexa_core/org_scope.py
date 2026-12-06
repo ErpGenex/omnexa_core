@@ -123,7 +123,7 @@ def scope_pqc(doctype: str | None, user: str | None = None) -> str:
 		if not allowed:
 			return "1=0"
 		quoted = ", ".join(frappe.db.escape(v) for v in allowed)
-		parts.append(f"{table}.{field} in ({quoted})")
+		parts.append(f"{table}.`{field}` in ({quoted})")
 
 	return " AND ".join(parts)
 

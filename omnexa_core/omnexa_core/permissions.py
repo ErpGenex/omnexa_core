@@ -49,4 +49,4 @@ def permission_query_conditions_for_company_field(doctype: str, user: str | None
 		return ""
 
 	table = get_table_name(doctype, wrap_in_backticks=True)
-	return f"{table}.company = {frappe.db.escape(company)}"
+	return f"{table}.`company` = {frappe.db.escape(company)}"
