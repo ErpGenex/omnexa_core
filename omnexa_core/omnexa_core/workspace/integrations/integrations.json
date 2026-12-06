@@ -92,12 +92,12 @@
  "name": "Integrations",
  "number_cards": [],
  "owner": "Administrator",
- "parent_page": "IT & Intelligence",
+ "parent_page": "Settings",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 9.02,
+ "sequence_id": 56.0,
  "shortcuts": [
   {
    "color": "Blue",

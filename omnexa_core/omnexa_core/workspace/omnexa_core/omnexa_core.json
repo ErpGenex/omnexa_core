@@ -8,8 +8,8 @@
  "hide_custom": 0,
  "icon": "setting",
  "idx": 0,
- "is_hidden": 0,
- "label": "Settings",
+ "is_hidden": 1,
+ "label": "Core",
  "links": [
   {
    "hidden": 0,
@@ -79,7 +79,7 @@
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 5.0,
+ "sequence_id": 79.0,
  "shortcuts": [],
  "title": "Settings"
 }

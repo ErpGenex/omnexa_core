@@ -16,7 +16,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcc1 Users & roles",
+   "label": "📁 Users & roles",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -47,7 +47,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcdc System design",
+   "label": "📜 System design",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -89,7 +89,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\u2699\ufe0f Data & setup",
+   "label": "⚙️ Data & setup",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -193,12 +193,12 @@
  "name": "Admin",
  "number_cards": [],
  "owner": "Administrator",
- "parent_page": "Platform & Administration",
+ "parent_page": "",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 13.09,
+ "sequence_id": 63.0,
  "shortcuts": [
   {
    "color": "Cyan",

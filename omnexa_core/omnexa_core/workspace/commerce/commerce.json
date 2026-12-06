@@ -121,7 +121,7 @@
  "name": "Commerce",
  "number_cards": [],
  "owner": "Administrator",
- "parent_page": "Core & Infrastructure",
+ "parent_page": "",
  "public": 1,
  "quick_lists": [
   {
@@ -147,7 +147,7 @@
  ],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 2.08,
+ "sequence_id": 26.0,
  "shortcuts": [
   {
    "color": "Cyan",
