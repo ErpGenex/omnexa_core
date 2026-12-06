@@ -48,3 +48,4 @@ omnexa_core.patches.v1_0.remove_frappe_erpgenex_onboarding_files
 omnexa_core.patches.grant_finance_controller_perms
 omnexa_core.patches.grant_executive_full_perms
 omnexa_core.patches.grant_finance_officer_read_perms
+omnexa_core.patches.add_user_posting_permission_field
