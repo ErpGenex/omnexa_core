@@ -9,7 +9,7 @@
  "icon": "setting-gear",
  "idx": 0,
  "indicator_color": "green",
- "is_hidden": 0,
+ "is_hidden": 1,
  "label": "Platform & Administration",
  "links": [],
  "modified": "2026-12-05 20:33:44.200267",
