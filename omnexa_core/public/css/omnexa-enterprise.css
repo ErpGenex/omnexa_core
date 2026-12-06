@@ -47,8 +47,8 @@ html[lang="ar"], body.lang-ar {
 }
 
 /* ============ 2. Frappe variable mapping (light theme only) ============ */
-:root,
-[data-theme="light"] {
+html:not([data-theme="dark"]),
+html[data-theme="light"] {
 	/* brand */
 	--primary: var(--omx-primary);
 	--primary-color: #ffffff;
