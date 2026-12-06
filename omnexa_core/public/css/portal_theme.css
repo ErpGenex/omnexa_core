@@ -1,27 +1,27 @@
 /* ErpGenEx Multi-Portal Theme — additive CSS variables, does not override Desk core styles */
 
 :root {
-	--app-primary: var(--primary-color, #2196f3);
-	--app-secondary: var(--secondary-color, #1976d2);
-	--app-accent: var(--accent-color, #ff4081);
+	--app-primary: var(--primary-color, #1769d2);
+	--app-secondary: var(--secondary-color, #125bb9);
+	--app-accent: var(--accent-color, #2589db);
 }
 
 .omnexa-multi-portal.healthcare {
-	--app-primary: #2196f3;
-	--app-secondary: #1976d2;
-	--app-accent: #ff4081;
+	--app-primary: #1769d2;
+	--app-secondary: #125bb9;
+	--app-accent: #2589db;
 }
 
 .omnexa-multi-portal.education {
-	--app-primary: #4caf50;
-	--app-secondary: #388e3c;
-	--app-accent: #ffc107;
+	--app-primary: #1769d2;
+	--app-secondary: #125bb9;
+	--app-accent: #2589db;
 }
 
 .omnexa-multi-portal.commerce {
-	--app-primary: #9c27b0;
-	--app-secondary: #7b1fa2;
-	--app-accent: #ff9800;
+	--app-primary: #1769d2;
+	--app-secondary: #125bb9;
+	--app-accent: #2589db;
 }
 
 .omnexa-portal-sidebar {
@@ -293,10 +293,10 @@ body.omnexa-role-portal-active .oj-vertical-portal-layout,
 	width: 2.85rem;
 	height: 2.85rem;
 	border-radius: 14px;
-	background: var(--portal-icon-bg, #6366f1);
+	background: var(--portal-icon-bg, #1769d2);
 	color: #fff;
 	flex-shrink: 0;
-	box-shadow: 0 6px 16px color-mix(in srgb, var(--portal-icon-bg, #6366f1) 38%, transparent);
+	box-shadow: 0 6px 16px color-mix(in srgb, var(--portal-icon-bg, #1769d2) 38%, transparent);
 	border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
@@ -333,8 +333,8 @@ body.omnexa-role-portal-active .oj-vertical-portal-layout,
 }
 
 .oj-pharma-ops-link:hover {
-	background: color-mix(in srgb, var(--app-primary, #9c27b0) 10%, transparent);
-	color: var(--app-primary, #9c27b0);
+	background: color-mix(in srgb, var(--app-primary, #1769d2) 10%, transparent);
+	color: var(--app-primary, #1769d2);
 	transform: translateY(-1px);
 	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 	text-decoration: none;

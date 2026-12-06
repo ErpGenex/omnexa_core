@@ -477,7 +477,7 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	gap: 10px;
 	margin-bottom: 16px;
 	font-size: 14px;
-	color: #003366;
+	color: #1769d2;
 }
 .oj-vertical-portal-brand img {
 	width: 40px;
@@ -506,7 +506,7 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 .oj-sidebar-link:hover,
 .oj-sidebar-link.active {
 	background: #e6f0f9;
-	color: #003366;
+	color: #1769d2;
 }
 .oj-sidebar-icon {
 	font-size: 16px;

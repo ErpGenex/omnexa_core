@@ -8,7 +8,7 @@
 	border-radius: 50%;
 	border: none;
 	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
-	background: var(--primary, #2490ef);
+	background: var(--primary, #1769d2);
 	color: #fff;
 	cursor: pointer;
 	display: flex;
@@ -50,7 +50,7 @@
 	right: auto;
 }
 .omnexa-ua-dock__icon {
-	color: var(--primary, #2490ef);
+	color: var(--primary, #1769d2);
 }
 .omnexa-ua-dock__label {
 	font-size: 0.9rem;
@@ -65,7 +65,7 @@
 	width: 3.1rem;
 	height: 3.1rem;
 	border-radius: 50%;
-	background: linear-gradient(135deg, #4c8bf5, #7a5cff);
+	background: linear-gradient(135deg, #1769d2, #2589db);
 	color: #fff;
 	display: inline-flex;
 	align-items: center;
@@ -82,7 +82,7 @@
 	top: -0.2rem;
 	font-size: 0.82rem;
 	background: #fff;
-	color: #6a49ff;
+	color: #1769d2;
 	border-radius: 999px;
 	padding: 0.22rem;
 	line-height: 1;
@@ -96,7 +96,7 @@
 	position: absolute;
 	right: -0.3rem;
 	bottom: -0.3rem;
-	background: #ff3b5b;
+	background: #d94343;
 	color: #fff;
 	font-size: 0.65rem;
 	font-weight: 600;
