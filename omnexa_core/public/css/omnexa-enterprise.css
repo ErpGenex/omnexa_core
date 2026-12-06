@@ -408,3 +408,84 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
 	--app-secondary: var(--omx-primary-hover);
 	--app-accent: var(--omx-info);
 }
+
+/* ============ 9. Enterprise form density & field standards ============
+ * Unified density for standard Frappe DocType forms (reference: Sales Invoice,
+ * Activity, Project). Scoped to .form-layout so bespoke pages are untouched.
+ */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout {
+	--omx-control-h: 34px;
+}
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[type="text"],
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[type="number"],
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[type="date"],
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[type="datetime-local"],
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control select,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control textarea {
+	height: var(--omx-control-h, 34px);
+	border: 1px solid var(--omx-border);
+	border-radius: 8px;
+	background: #ffffff;
+	font-size: 13px;
+	padding: 0 10px;
+}
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control textarea {
+	height: auto;
+	min-height: 60px;
+	padding: 8px 10px;
+}
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .section-head {
+	border-bottom: 1px solid var(--omx-border);
+	padding-bottom: 6px;
+	margin: 14px 0 10px;
+}
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .section-head h6,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .section-head .section-head-text {
+	color: var(--omx-heading);
+	font-size: 13.5px;
+	font-weight: 700;
+}
+/* Read-only / computed fields: quiet gray surface */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[readonly],
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[disabled],
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control .like-disabled-input {
+	background: var(--omx-surface-secondary);
+	color: var(--omx-text-secondary);
+	border-color: var(--omx-border);
+}
+/* Mandatory marker in brand primary, not harsh red */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .reqd,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .text-danger.reqd,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .control-label .reqd,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .control-label.reqd,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .reqd-fielhicon,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .control-input-wrapper .reqd {
+	color: var(--omx-primary);
+}
+/* Tabs: consistent with sidebar active state */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .form-tabs .nav-tabs > li > a,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .form-tabs .nav-tabs > li.nav-item > a {
+	border-radius: 8px 8px 0 0;
+	color: var(--omx-text-secondary);
+	font-weight: 600;
+	font-size: 13px;
+}
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .form-tabs .nav-tabs > li.active > a,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .form-tabs .nav-tabs > li.nav-item.active > a {
+	color: var(--omx-primary);
+	border-bottom-color: var(--omx-primary);
+}
+/* Child tables: compact, readable density */
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-row .data-row,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-static-col,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-heading-row .data-row,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-heading-row .grid-static-col {
+	padding-top: 4px;
+	padding-bottom: 4px;
+	font-size: 13px;
+}
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-row .data-row .frappe-control input,
+html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-row .data-row .frappe-control select {
+	height: 30px;
+	font-size: 13px;
+}

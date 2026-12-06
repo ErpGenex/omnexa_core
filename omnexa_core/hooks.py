@@ -50,7 +50,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/sidebar_categories.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa_navbar_scope.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-desk.css?v=20261206",
-	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206",
+	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
 ]
 app_include_js = [
 	"/assets/omnexa_core/js/route_aliases.js?v=20261206",
