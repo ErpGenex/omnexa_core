@@ -270,6 +270,18 @@ for _bpe_dt in VERTICAL_BPE_DOCTYPES:
 		"omnexa_core.omnexa_core.finance_demo.finance_vertical_bpe.before_workflow_action"
 	)
 
+# Party-master activity scoping: Patient → Healthcare only, Student → Education
+# only, everything else resolves to Customer (see omnexa_core.party_scope).
+has_permission = {
+	"Healthcare Patient": "omnexa_core.omnexa_core.party_scope.has_permission",
+	"Education Student": "omnexa_core.omnexa_core.party_scope.has_permission",
+	"Nursery Student": "omnexa_core.omnexa_core.party_scope.has_permission",
+}
+
+for _party_dt in ("Healthcare Patient", "Education Student", "Nursery Student"):
+	doc_events.setdefault(_party_dt, {})
+	doc_events[_party_dt]["validate"] = "omnexa_core.omnexa_core.party_scope.validate_party_scope"
+
 # Default event subscribers (overlay-safe; can be extended by other apps).
 omnexa_core_event_handlers = [
 	"omnexa_core.omnexa_core.default_event_handlers.accounting_audit_handler",

@@ -77,6 +77,11 @@ def _finance_vertical_workspaces() -> list[str]:
 
 def sync_finance_group_sidebar(*, save: bool = True) -> dict:
 	"""Reparent finance verticals under Finance Group; lift Accounting/E-Invoice to Core root."""
+	from omnexa_core.omnexa_core.sidebar_freeze import sidebar_freeze_active
+
+	if sidebar_freeze_active():
+		return {"ok": True, "frozen": True}
+
 	parent = frappe.db.get_value("Workspace", WORKSPACE_NAME, "title") or WORKSPACE_NAME
 	stats = {"reparented": [], "lifted_to_core": [], "icons_fixed": []
 	}

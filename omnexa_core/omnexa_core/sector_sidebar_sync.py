@@ -269,6 +269,11 @@ def _order_flat_sidebar() -> int:
 
 def sync_sector_sidebar(*, save: bool = True) -> dict:
 	"""Assign ``parent_page`` for registered workspaces; never hide or delete app workspaces."""
+	from omnexa_core.omnexa_core.sidebar_freeze import sidebar_freeze_active
+
+	if sidebar_freeze_active():
+		return {"ok": True, "frozen": True}
+
 	stats = {
 		"ok": True,
 		"parents_ensured": [],

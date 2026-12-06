@@ -3270,6 +3270,10 @@ def sync_workspace_kpi_generic(ws_name: str) -> None:
 
 def _ensure_asset_insurance_workspace() -> None:
 	"""Ensure public ``Asset Insurance`` exists and nests under **Fixed Assets** (not Finance Group)."""
+	from omnexa_core.omnexa_core.sidebar_freeze import sidebar_freeze_active
+
+	if sidebar_freeze_active():
+		return
 	if not _app_installed("omnexa_fixed_assets"):
 		return
 	parent = _resolve_workspace_parent_page_field("Fixed Assets")
@@ -3453,6 +3457,13 @@ def sync_workspace_for_app(app_name: str) -> None:
 	module = spec["module"]
 	prefix = ws_label[:12].replace(" ", "")
 
+	from omnexa_core.omnexa_core.sidebar_freeze import (
+		apply_snapshot_to_workspace,
+		sidebar_freeze_active,
+	)
+
+	_sidebar_frozen = sidebar_freeze_active()
+
 	if not frappe.db.exists("Workspace", ws_label):
 		ws = frappe.new_doc("Workspace")
 		ws.label = ws_label
@@ -3469,29 +3480,32 @@ def sync_workspace_for_app(app_name: str) -> None:
 	else:
 		ws = frappe.get_doc("Workspace", ws_label)
 
-	ws.icon = spec.get("icon", ws.icon)
-	ws.module = module
-	ws.public = 1
-	if "parent_page" in spec:
-		pp = spec.get("parent_page")
-		if isinstance(pp, str):
-			if pp.strip():
-				resolved_parent = _resolve_workspace_parent_page_field(pp.strip())
-				if resolved_parent:
-					ws.parent_page = resolved_parent
+	if _sidebar_frozen:
+		apply_snapshot_to_workspace(ws)
+	else:
+		ws.icon = spec.get("icon", ws.icon)
+		ws.module = module
+		ws.public = 1
+		if "parent_page" in spec:
+			pp = spec.get("parent_page")
+			if isinstance(pp, str):
+				if pp.strip():
+					resolved_parent = _resolve_workspace_parent_page_field(pp.strip())
+					if resolved_parent:
+						ws.parent_page = resolved_parent
+					else:
+						ws.parent_page = pp.strip()
 				else:
-					ws.parent_page = pp.strip()
-			else:
-				ws.parent_page = ""
-	elif app_name in _FINANCE_VERTICAL_APPS and not ws.parent_page:
-		ws.parent_page = "Finance Group"
-	if "is_hidden" in spec:
-		ws.is_hidden = int(spec["is_hidden"])
+					ws.parent_page = ""
+		elif app_name in _FINANCE_VERTICAL_APPS and not ws.parent_page:
+			ws.parent_page = "Finance Group"
+		if "is_hidden" in spec:
+			ws.is_hidden = int(spec["is_hidden"])
 
 	_save_workspace_with_control_tower(ws, spec, prefix)
 
 	# Packaged JSON / migrate may reset ``parent_page`` casing (e.g. *Fixed assets* vs *Fixed Assets*).
-	if ws_label == "Asset Insurance":
+	if ws_label == "Asset Insurance" and not _sidebar_frozen:
 		parent_token = _resolve_workspace_parent_page_field("Fixed Assets")
 		if parent_token and not _parent_page_sidebar_token_matches(
 			frappe.db.get_value("Workspace", ws_label, "parent_page"), parent_token

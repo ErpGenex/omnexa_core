@@ -841,6 +841,13 @@ def after_migrate():
 		sync_activity_manifests()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa Core: activity manifest sync")
+	try:
+		from omnexa_core.omnexa_core.sidebar_freeze import enforce_sidebar_snapshot, sidebar_freeze_active
+
+		if sidebar_freeze_active():
+			enforce_sidebar_snapshot()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: sidebar freeze enforcement")
 
 
 def run_site_hardening_after_app_changes():
@@ -1689,6 +1696,13 @@ def ensure_finance_workflow_templates():
 
 def ensure_default_sidebar_workspace_order():
 	"""Apply default left-sidebar workspace order across the site."""
+	try:
+		from omnexa_core.omnexa_core.sidebar_freeze import sidebar_freeze_active
+
+		if sidebar_freeze_active():
+			return
+	except Exception:
+		pass
 	try:
 		workspaces = frappe.get_all(
 			"Workspace",
