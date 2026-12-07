@@ -80,7 +80,6 @@
   "team_members",
   "note_team",
   "sec_milestones",
-  "milestones",
   "tab_settings",
   "sec_proj_cfg",
   "project_template",
@@ -500,7 +499,8 @@
    "fieldname": "team_members",
    "fieldtype": "Table",
    "label": "Team Members",
-   "options": "Project Team Member"
+   "options": "Project Team Member",
+   "description": "Core project team and roles. Day-to-day task-level allocations are managed via PM Resource Assignment."
   },
   {
    "fieldtype": "HTML",
@@ -511,12 +511,6 @@
    "fieldtype": "Section Break",
    "label": "Milestones",
    "fieldname": "sec_milestones"
-  },
-  {
-   "fieldname": "milestones",
-   "fieldtype": "Table",
-   "label": "Milestones",
-   "options": "Project Milestone"
   },
   {
    "fieldname": "tab_settings",
