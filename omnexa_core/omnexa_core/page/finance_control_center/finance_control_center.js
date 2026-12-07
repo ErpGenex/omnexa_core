@@ -43,6 +43,7 @@ frappe.pages["finance-control-center"].on_page_load = function (wrapper) {
 		render_input: true,
 	});
 
+	{ const _sc = window.omnexa_core && omnexa_core.view_scope ? omnexa_core.view_scope.get() : {}; if (_sc.company) { companyField.set_value(_sc.company); companyField.df.read_only = 1; companyField.refresh(); } }
 	const bankField = frappe.ui.form.make_control({
 		parent: $body.find('[data-field="bank_account"]'),
 		df: {
