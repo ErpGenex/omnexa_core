@@ -20,6 +20,11 @@ def global_branch_permission_query_conditions(user=None, doctype=None):
 	if activity_sql == "1=0":
 		return "1=0"
 
+	from omnexa_core.omnexa_core.party_scope import party_scope_permission_query_conditions
+	party_sql = party_scope_permission_query_conditions(doctype, user)
+	if party_sql == "1=0":
+		return "1=0"
+
 	try:
 		meta = frappe.get_meta(doctype)
 	except Exception:
