@@ -51,3 +51,4 @@ omnexa_core.patches.grant_finance_officer_read_perms
 omnexa_core.patches.add_user_posting_permission_field
 omnexa_core.patches.add_activity_column_indexes
 omnexa_core.patches.backfill_activity_dimension
+omnexa_core.patches.infer_master_activities
