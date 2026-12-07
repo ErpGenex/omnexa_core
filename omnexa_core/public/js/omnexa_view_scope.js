@@ -41,6 +41,7 @@
 			has_scope: Boolean(company),
 			lock_filters: Boolean(company),
 			label: boot.label || "",
+			activity: boot.selected_activity || "",
 		};
 	}
 
