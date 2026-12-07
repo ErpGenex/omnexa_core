@@ -404,8 +404,8 @@ def get_effective_workspace_sections(app_name: str, base_sections: WorkspaceSect
 	sections = _merge_sections(sections, extra)
 
 	seen = {(lt, lto) for _s, items in sections for lt, lto, _lbl in items}
-	if _count_links(sections) < GLOBAL_MIN_LINKS and app_name not in _APPS_WITHOUT_ERP_SUPPLEMENT:
-		sections = _merge_sections(sections, _supplement_standard_erp_catalog(seen))
+	# No ERP-supplement padding: every workspace shows only its own domain
+	# icons. Foreign ERP masters live in their own workspaces (Accounting…).
 
 	return sections
 

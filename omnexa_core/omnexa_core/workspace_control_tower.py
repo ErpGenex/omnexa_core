@@ -3161,9 +3161,8 @@ def _apply_kpi_to_workspace(ws, spec: dict[str, Any], prefix: str) -> None:
 		else:
 			expanded.append(sc)
 	shortcut_seed = expanded
-	_ensure_min_operation_shortcuts_in_seed(shortcut_seed, module)
-	_append_module_reports_to_shortcut_seed(shortcut_seed, module)
-	shortcut_seed = _shortcut_seed_ops_before_reports(shortcut_seed)
+	# No auto-padding: workspaces render only their curated desk layout and
+	# declared shortcuts — foreign module doctypes/reports are not injected.
 
 	shortcut_rows: list[dict[str, Any]] = []
 	for i, sc in enumerate(shortcut_seed):

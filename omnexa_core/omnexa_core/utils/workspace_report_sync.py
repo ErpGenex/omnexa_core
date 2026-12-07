@@ -69,12 +69,19 @@ def append_module_reports(
 
 
 def sync_all_registered_workspace_reports(*, save: bool = True) -> dict:
-	"""Walk control-tower app specs and ensure each workspace lists its module reports."""
+	"""Walk control-tower app specs and ensure each workspace lists its module reports.
+
+	Opt-in only: a spec must set ``auto_module_reports: True`` — dumping an
+	entire module's reports into every workspace produced foreign icons
+	(e.g. finance/borrower reports inside the Sell desk).
+	"""
 	from omnexa_core.omnexa_core.workspace_control_tower import _APP_SPECS
 
 	out: dict[str, dict] = {}
 	for app_name, spec in (_APP_SPECS or {}).items():
 		if app_name not in frappe.get_installed_apps():
+			continue
+		if not spec.get("auto_module_reports"):
 			continue
 		ws_name = (spec.get("workspace") or "").strip()
 		module = (spec.get("module") or "").strip()
