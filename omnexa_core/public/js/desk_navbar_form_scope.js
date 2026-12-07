@@ -208,5 +208,61 @@
 		};
 	}
 
+	// Static/system activities (is_system=1) are settings-only: they must not be
+	// pickable in transaction/master forms, grids, list filters, or reports.
+	// Company/Branch settings and activity-administration screens keep the full list.
+	const ACTIVITY_PICKER_SKIP_DOCTYPES = new Set([
+		"Activity",
+		"Branch Activity",
+		"Activity Manifest",
+		"Activity Template",
+		"Role Template Activity",
+		"Workflow Template",
+	]);
+
+	function activity_picker_allowed(frm_doctype) {
+		if (!frm_doctype) return true; // context-free pickers (pages/dialogs) restrict by default
+		return !ACTIVITY_PICKER_SKIP_DOCTYPES.has(frm_doctype) && !SKIP_DOCTYPES.has(frm_doctype);
+	}
+
+	function add_static_activity_filter(args) {
+		if (!args.filters) {
+			args.filters = { is_system: 0 };
+			return;
+		}
+		if (Array.isArray(args.filters)) {
+			const exists = args.filters.some(
+				(f) => Array.isArray(f) && f[1] === "is_system"
+			);
+			if (!exists) args.filters.push(["Activity", "is_system", "=", 0]);
+		} else if (typeof args.filters === "object") {
+			if (args.filters.is_system === undefined) args.filters.is_system = 0;
+		}
+	}
+
+	if (
+		frappe.ui?.form?.ControlLink?.prototype &&
+		!frappe.ui.form.ControlLink.prototype.__omnexa_activity_scope_patched
+	) {
+		const _control_link_proto = frappe.ui.form.ControlLink.prototype;
+		_control_link_proto.__omnexa_activity_scope_patched = true;
+		const _set_custom_query = _control_link_proto.set_custom_query;
+		_control_link_proto.set_custom_query = function (args) {
+			const out = _set_custom_query.apply(this, arguments);
+			try {
+				if (
+					this.df &&
+					this.df.options === "Activity" &&
+					activity_picker_allowed(this.frm && this.frm.doctype)
+				) {
+					add_static_activity_filter(args);
+				}
+			} catch (e) {
+				/* ignore */
+			}
+			return out;
+		};
+	}
+
 	activate_scope_body_class();
 })();

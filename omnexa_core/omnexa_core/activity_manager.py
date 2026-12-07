@@ -352,6 +352,8 @@ def _activity_coa_root(company: str, activity: str) -> str:
 
 def _ensure_activity_gl_accounts(company: str, activity: str, root_coa: str) -> list[str]:
 	"""Create the standard GL leaf accounts under the activity COA root."""
+	if frappe.db.get_value("Activity", activity, "is_system"):
+		frappe.throw(_("Static/system activities have no CoA accounts."), title=_("Not Allowed"))
 	act_en = frappe.db.get_value("Activity", activity, "activity_name_en") or activity
 	code = frappe.db.get_value("Activity", activity, "activity_code") or activity
 	created = []
@@ -413,6 +415,8 @@ def provision_activity_scope(
 	_require_write()
 	if not frappe.db.exists("Activity", activity):
 		frappe.throw(_("Activity {0} not found.").format(activity))
+	if frappe.db.get_value("Activity", activity, "is_system"):
+		frappe.throw(_("Static/system activities are managed from Company/Branch settings only."), title=_("Not Allowed"))
 	if not frappe.db.exists("Branch", branch):
 		frappe.throw(_("Branch {0} not found.").format(branch))
 	branch_company = frappe.db.get_value("Branch", branch, "company")
