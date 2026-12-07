@@ -58,6 +58,7 @@
 				<div class="omnexa-ctx-wrap">
 					<select class="form-control input-xs omnexa-ctx-company${switcher ? "" : " d-none"}" title="${__("Company")}"></select>
 					<select class="form-control input-xs omnexa-ctx-branch${switcher ? "" : " d-none"}" title="${__("Branch")}"></select>
+					<select class="form-control input-xs omnexa-ctx-activity d-none" title="${__("Activity")}"></select>
 					<select class="form-control input-xs omnexa-ctx-activity-scope d-none" title="${__("Activity menus")}"></select>
 				</div>
 			</li>
@@ -75,8 +76,10 @@
 
 		const $company = $li.find(".omnexa-ctx-company");
 		const $branch = $li.find(".omnexa-ctx-branch");
+		const $activity = $li.find(".omnexa-ctx-activity");
 		const $activityScope = $li.find(".omnexa-ctx-activity-scope");
 		const branchesByCo = { ...(boot.branches_by_company || {}) };
+		const activitiesByScope = {};
 
 		function populateCompanies(companies, active) {
 			if (!switcher) return;
@@ -126,6 +129,50 @@
 			});
 		}
 
+		function activity_label(a) {
+			const name = a.activity_name_en || a.name;
+			const ar = a.activity_name_ar ? ` · ${a.activity_name_ar}` : "";
+			const dyn = a.dynamic ? ` (${a.dynamic === 1 ? __("dynamic") : ""})` : "";
+			return `${name}${ar}${dyn}`;
+		}
+
+		function fill_activities(company, branch, viewAll, active) {
+			if (!switcher) return;
+			$activity.empty();
+			if (!company) {
+				$activity.prop("disabled", true).addClass("d-none");
+				return;
+			}
+			$activity.prop("disabled", false).removeClass("d-none");
+			$activity.append(`<option value="">${__("All activities")}</option>`);
+
+			const scopeKey = viewAll ? `co:${company}` : `br:${branch}`;
+			function renderActivities(rows) {
+				(rows || []).forEach((a) => {
+					$activity.append(
+						`<option value="${frappe.utils.escape_html(a.name)}">${frappe.utils.escape_html(activity_label(a))}</option>`
+					);
+				});
+				const sel = active && active.selected_activity;
+				if (sel && (rows || []).some((a) => a.name === sel)) {
+					$activity.val(sel);
+				}
+			}
+
+			if (activitiesByScope[scopeKey]) {
+				renderActivities(activitiesByScope[scopeKey]);
+				return;
+			}
+			frappe.call({
+				method: "omnexa_core.omnexa_core.session_context.get_activities_for_branch",
+				args: viewAll ? { company } : { branch },
+				callback(r) {
+					activitiesByScope[scopeKey] = r.message || [];
+					renderActivities(activitiesByScope[scopeKey]);
+				},
+			});
+		}
+
 		function apply() {
 			if (!switcher) return;
 			const company = $company.val() || null;
@@ -161,6 +208,12 @@
 			window.omnexaSetCompanyActivities(boot.company_activities);
 		}
 		fill_branches(active.company || "", active);
+		fill_activities(
+			active.company || "",
+			active.branch || "",
+			Boolean(active.view_all_branches),
+			active
+		);
 		bindActivityScope($activityScope, active);
 		wireActivityScopeChange($activityScope);
 
@@ -174,6 +227,25 @@
 				apply();
 			});
 			$branch.on("change", apply);
+			$activity.on("change", function () {
+				const activity = $(this).val() || "";
+				frappe.call({
+					method: "omnexa_core.omnexa_core.session_context.set_desk_activity",
+					type: "POST",
+					args: { activity },
+					freeze: true,
+					freeze_message: __("Updating activity filter…"),
+					callback(res) {
+						if (!res.exc && res.message) {
+							frappe.boot.omnexa_view_context = {
+								...(frappe.boot.omnexa_view_context || {}),
+								...res.message,
+							};
+							window.location.reload();
+						}
+					},
+				});
+			});
 		}
 
 		if (switcher) {
@@ -189,6 +261,12 @@
 					const current = data.context || frappe.boot.omnexa_view_context || {};
 					populateCompanies(data.companies || boot.companies || [], current);
 					fill_branches(current.company || "", current);
+					fill_activities(
+						current.company || "",
+						current.branch || "",
+						Boolean(current.view_all_branches),
+						current
+					);
 					bindActivityScope($activityScope, current);
 				},
 			});

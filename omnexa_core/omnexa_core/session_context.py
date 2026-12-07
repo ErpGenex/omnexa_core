@@ -20,6 +20,7 @@ _COMPANY_KEY = "omnexa_view_company"
 _BRANCH_KEY = "omnexa_view_branch"
 _VIEW_ALL_KEY = "omnexa_view_all_branches"
 _ADMIN_ACTIVITY_SCOPE_KEY = "omnexa_admin_activity_scope"
+_ACTIVITY_KEY = "omnexa_view_activity"
 
 
 def _set_user_default(key: str, value: str | None, user: str) -> None:
@@ -55,11 +56,18 @@ def get_view_context(user: str | None = None) -> dict:
 	activity_info = get_company_activity_info(company)
 	from omnexa_core.omnexa_core.company_activity_utils import company_strict_activity_filtering_enabled
 
+	selected_activity = _get_user_default(_ACTIVITY_KEY, user) if can_switch else None
+	# Stale selections (activity unassigned from the current branch/company)
+	# must not leak into the context.
+	if selected_activity and not _activity_allowed_for_scope(selected_activity, company, branch, view_all):
+		selected_activity = None
+
 	return {
 		"can_switch": can_switch,
 		"company": company,
 		"branch": branch if branch != VIEW_ALL_BRANCHES else None,
 		"view_all_branches": bool(view_all),
+		"selected_activity": selected_activity,
 		"label": _context_label(company, branch, view_all),
 		"activity": activity_info.get("activity"),
 		"activity_raw": activity_info.get("activity_raw"),
@@ -68,6 +76,56 @@ def get_view_context(user: str | None = None) -> dict:
 		"can_set_activity_menu_scope": user_can_set_activity_menu_scope(user),
 		"activity_menu_scope": get_activity_menu_scope(user),
 	}
+
+
+def _activity_allowed_for_scope(activity: str, company: str | None, branch: str | None, view_all: int) -> bool:
+	"""True when ``activity`` is actively assigned to the current scope."""
+	if not activity or not frappe.db.exists("Activity", activity):
+		return False
+	filters = {"activity": activity, "status": "Active"}
+	if branch and branch != VIEW_ALL_BRANCHES:
+		filters["branch"] = branch
+	elif company:
+		filters["company"] = company
+	else:
+		return True
+	return bool(frappe.db.exists("Branch Activity", filters))
+
+
+def _activities_for_scope(branch: str | None = None, company: str | None = None) -> list[dict]:
+	"""Active activities assigned to a branch (or to any branch of the company).
+
+	Returns dynamic + system activities linked through ``Branch Activity`` —
+	this is the "activity inside the branch" layer of the desk filter.
+	"""
+	branch = (branch or "").strip()
+	company = (company or "").strip()
+	if not branch and not company:
+		return []
+	ba_filters = {"status": "Active"}
+	if branch and branch != VIEW_ALL_BRANCHES:
+		ba_filters["branch"] = branch
+	elif company:
+		ba_filters["company"] = company
+	else:
+		return []
+	rows = frappe.get_all(
+		"Branch Activity",
+		filters=ba_filters,
+		fields=["activity"],
+	)
+	activities = sorted({r.activity for r in rows if r.activity})
+	if not activities:
+		return []
+	out = frappe.get_all(
+		"Activity",
+		filters={"name": ["in", activities], "status": "Active"},
+		fields=["name", "activity_code", "activity_name_en", "activity_name_ar", "is_system"],
+		order_by="activity_name_en asc",
+	)
+	for r in out:
+		r["dynamic"] = 0 if cint(r.get("is_system")) else 1
+	return out
 
 
 def _context_label(company: str | None, branch: str | None, view_all: int) -> str:
@@ -127,6 +185,17 @@ def set_view_context(
 		_set_user_default(_COMPANY_KEY, None, user)
 		_set_user_default(_BRANCH_KEY, None, user)
 		_set_user_default(_VIEW_ALL_KEY, "0", user)
+
+	# Activity filter is scope-bound — drop it when company/branch changes
+	# leave it pointing at an unassigned activity.
+	stored_activity = _get_user_default(_ACTIVITY_KEY, user)
+	if stored_activity:
+		probe = get_view_context(user)
+		if not _activity_allowed_for_scope(
+			stored_activity, probe.get("company"), probe.get("branch"),
+			1 if probe.get("view_all_branches") else 0,
+		):
+			_set_user_default(_ACTIVITY_KEY, None, user)
 
 	frappe.clear_cache(user=user)
 	return get_view_context(user)
@@ -278,6 +347,38 @@ def set_desk_activity_menu_scope(scope: str) -> dict:
 	ctx["activity_menu_scope"] = normalized
 	frappe.response["message"] = ctx
 	return ctx
+
+
+@frappe.whitelist()
+def get_activities_for_branch(branch: str | None = None, company: str | None = None) -> list[dict]:
+	"""Desk filter: activities assigned to a branch (or a whole company)."""
+	if not user_can_access_all_branches():
+		company = get_default_company() or company
+		if branch:
+			branch_company = frappe.db.get_value("Branch", branch, "company")
+			if company and branch_company and branch_company != company:
+				return []
+	return _activities_for_scope(branch=branch, company=company)
+
+
+@frappe.whitelist(methods=["POST"])
+def set_desk_activity(activity: str | None = None) -> dict:
+	"""Persist the desk activity filter for the current company/branch scope."""
+	user = frappe.session.user
+	if not user_can_access_all_branches(user):
+		frappe.throw(_("Only administrators can change the activity filter."), frappe.PermissionError)
+	activity = (activity or "").strip()
+	ctx = get_view_context(user)
+	if activity:
+		if not _activity_allowed_for_scope(
+			activity, ctx.get("company"), ctx.get("branch"), 1 if ctx.get("view_all_branches") else 0
+		):
+			frappe.throw(_("Activity {0} is not assigned to the selected branch/company.").format(activity))
+	_set_user_default(_ACTIVITY_KEY, activity or None, user)
+	frappe.clear_cache(user=user)
+	result = get_view_context(user)
+	frappe.response["message"] = result
+	return result
 
 
 @frappe.whitelist(methods=["POST"])
