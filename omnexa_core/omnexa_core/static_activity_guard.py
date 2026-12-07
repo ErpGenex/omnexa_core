@@ -20,9 +20,13 @@ import frappe
 
 
 def _is_link_search() -> bool:
-	"""True while serving a Link-field / search_widget lookup."""
+	"""True only while serving a Link-field lookup (``search_link``).
+
+	``search_widget`` (the global Awesomebar) deliberately stays filtered —
+	static activities must not surface as searchable records.
+	"""
 	cmd = (frappe.form_dict or {}).get("cmd") or ""
-	return "search_link" in cmd or "search_widget" in cmd
+	return "search_link" in cmd
 
 
 def activity_list_pqc(user: str | None = None) -> str:
@@ -41,9 +45,13 @@ def _provisioning_context() -> bool:
 
 
 def has_permission(doc, ptype: str = "read", user: str | None = None, **_kwargs):
-	"""Static activities are read-only for non-Administrator users."""
-	if ptype not in ("create", "write", "delete", "submit", "cancel", "amend"):
-		return None
+	"""Static activities have no user-facing screens at all.
+
+	They are provisioned programmatically and referenced only inside
+	Branch/Company settings — every permission (including read) is denied
+	for non-Administrator users. Administrator and install/migrate/patch
+	flows stay exempt so provisioning and emergency fixes keep working.
+	"""
 	if not getattr(doc, "is_system", 0):
 		return None
 	if _provisioning_context():

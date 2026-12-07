@@ -195,15 +195,22 @@ def unbind_activity_workflow(name: str) -> dict:
 @frappe.whitelist(methods=["POST"])
 def assign_activity_to_branch(
 	activity: str,
-	branch: str,
+	branch: str | None = None,
 	company: str | None = None,
 	financial_mode: str = "branch_dependent",
 	effective_from: str | None = None,
 	notes: str | None = None,
 ) -> dict:
 	"""Attach any Activity (static or dynamic) to a Branch via Branch Activity.
-	Idempotent — returns existing link if present."""
+	Idempotent — returns existing link if present. When ``branch`` is omitted
+	it falls back to the desk view-context branch."""
 	_require_write()
+	if not branch:
+		from omnexa_core.omnexa_core.session_context import get_view_context
+
+		branch = (get_view_context().get("branch") or "").strip() or None
+	if not branch:
+		frappe.throw(_("Branch is required."))
 	if not frappe.db.exists("Activity", activity):
 		frappe.throw(_("Activity {0} not found.").format(activity))
 	if not frappe.db.exists("Branch", branch):
