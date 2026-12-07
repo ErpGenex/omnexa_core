@@ -46,7 +46,8 @@ frappe.pages["inventory-control-center"].on_page_load = function (wrapper) {
 			label: __("Branch"),
 			fieldtype: "Link",
 			options: "Branch",
-			default: frappe.defaults.get_user_default("Branch") || "",
+			default: window.omnexa_core && omnexa_core.view_scope ? omnexa_core.view_scope.default_branch() : "" || frappe.defaults.get_user_default("Branch") || "",
+			read_only: (window.omnexa_core && omnexa_core.view_scope ? omnexa_core.view_scope.default_branch() : "") ? 1 : 0,
 		},
 		render_input: true,
 	});
