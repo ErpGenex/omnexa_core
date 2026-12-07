@@ -44,6 +44,16 @@
  ],
  "fields": [
   {
+   "fieldname": "tab_basic_data",
+   "fieldtype": "Tab Break",
+   "label": "Basic Data"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Project Data",
+   "fieldname": "sec_proj_data"
+  },
+  {
    "fieldname": "project_code",
    "fieldtype": "Data",
    "label": "Project Code",
@@ -67,6 +77,71 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "project_type",
+   "fieldtype": "Select",
+   "label": "Project Type",
+   "options": "Internal\nCustomer\nGrant\nConstruction\nResearch\nMaintenance\nOther"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress %"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 1,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "col_proj_id1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "customer_po_number",
+   "fieldtype": "Data",
+   "label": "Customer PO Number"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Organizational Links",
+   "fieldname": "sec_org_links"
+  },
+  {
    "fieldname": "company",
    "fieldtype": "Link",
    "label": "Company",
@@ -88,14 +163,18 @@
    "in_standard_filter": 0
   },
   {
-   "fieldname": "column_break_org",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "activity",
    "fieldtype": "Link",
    "label": "Activity",
    "options": "Activity"
+  },
+  {
+   "fieldname": "column_break_org",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "col_proj_org1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "customer",
@@ -116,14 +195,9 @@
    "options": "Cost Center"
   },
   {
-   "fieldname": "budget",
-   "fieldtype": "Currency",
-   "label": "Budget"
-  },
-  {
-   "fieldname": "progress",
-   "fieldtype": "Percent",
-   "label": "Progress %"
+   "fieldtype": "Section Break",
+   "label": "Schedule",
+   "fieldname": "sec_proj_dates"
   },
   {
    "fieldname": "dates_section",
@@ -139,6 +213,290 @@
    "fieldname": "end_date",
    "fieldtype": "Date",
    "label": "End Date"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_org_chain",
+   "options": "<div class=\"text-muted small\">Company → Branch → Activity chain is enforced server-side; the activity must be assigned to the branch via <b>Branch Activity</b>.</div>"
+  },
+  {
+   "fieldname": "tab_contract",
+   "fieldtype": "Tab Break",
+   "label": "Contract"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Contract Details",
+   "fieldname": "sec_contract_details"
+  },
+  {
+   "fieldname": "primary_contract",
+   "fieldtype": "Link",
+   "label": "Primary Contract",
+   "options": "Project Contract",
+   "description": "Main Project Contract document for this project"
+  },
+  {
+   "fieldname": "customer_contract",
+   "fieldtype": "Data",
+   "label": "Contract / Agreement Ref"
+  },
+  {
+   "fieldname": "col_proj_con1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_date",
+   "fieldtype": "Date",
+   "label": "Contract Date"
+  },
+  {
+   "fieldname": "contract_type",
+   "fieldtype": "Select",
+   "label": "Contract Type",
+   "options": "LUMP SUM\nUNIT RATE\nCOST PLUS\nTIME & MATERIAL\nOTHER"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Commercial Terms",
+   "fieldname": "sec_commercial"
+  },
+  {
+   "fieldname": "contract_value",
+   "fieldtype": "Currency",
+   "label": "Contract Value"
+  },
+  {
+   "fieldname": "col_proj_con2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Small Text",
+   "label": "Payment Terms"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Terms & Retention",
+   "fieldname": "sec_terms"
+  },
+  {
+   "fieldname": "retention_percent",
+   "fieldtype": "Percent",
+   "label": "Retention %"
+  },
+  {
+   "fieldname": "advance_payment",
+   "fieldtype": "Currency",
+   "label": "Advance Payment"
+  },
+  {
+   "fieldname": "defects_period_days",
+   "fieldtype": "Int",
+   "label": "Defects Liability Period (days)"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_contract_scope",
+   "options": "<div class=\"text-muted small\">Full contract clauses, guarantees, penalties and variations are managed in <b>Project Contract</b> and <b>PM Change Request</b>.</div>"
+  },
+  {
+   "fieldname": "tab_budget",
+   "fieldtype": "Tab Break",
+   "label": "Budget"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Budget Summary",
+   "fieldname": "sec_budget_summary"
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Currency",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "col_proj_bud1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_budget",
+   "fieldtype": "Currency",
+   "label": "Approved Budget"
+  },
+  {
+   "fieldname": "contingency_amount",
+   "fieldtype": "Currency",
+   "label": "Contingency / Reserve"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Margin & Control",
+   "fieldname": "sec_margin"
+  },
+  {
+   "fieldname": "target_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Target Margin %"
+  },
+  {
+   "fieldname": "variance_threshold_percent",
+   "fieldtype": "Percent",
+   "label": "Variance Alert Threshold %"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_budget_scope",
+   "options": "<div class=\"text-muted small\">Line-item budgets live in <b>Project Budget</b> (lines per cost element). Actuals come from posted Journal Entries by cost center / project dimension.</div>"
+  },
+  {
+   "fieldname": "tab_location",
+   "fieldtype": "Tab Break",
+   "label": "Location"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Site",
+   "fieldname": "sec_site"
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "label": "Site Address"
+  },
+  {
+   "fieldname": "site_city",
+   "fieldtype": "Data",
+   "label": "Site City"
+  },
+  {
+   "fieldname": "site_country",
+   "fieldtype": "Link",
+   "label": "Site Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "col_proj_loc1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site_state",
+   "fieldtype": "Data",
+   "label": "State / Governorate"
+  },
+  {
+   "fieldname": "site_district",
+   "fieldtype": "Data",
+   "label": "District"
+  },
+  {
+   "fieldname": "site_area",
+   "fieldtype": "Data",
+   "label": "Area / Landmark"
+  },
+  {
+   "fieldname": "billing_contact_name",
+   "fieldtype": "Data",
+   "label": "Billing Contact"
+  },
+  {
+   "fieldname": "billing_contact_phone",
+   "fieldtype": "Data",
+   "label": "Billing Phone"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Geo & Media",
+   "fieldname": "sec_geo"
+  },
+  {
+   "fieldname": "site_coordinates",
+   "fieldtype": "Data",
+   "label": "GPS Coordinates",
+   "description": "lat, long"
+  },
+  {
+   "fieldname": "site_image",
+   "fieldtype": "Attach Image",
+   "label": "Site Photo"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_site_docs",
+   "options": "<div class=\"text-muted small\">Drawings, permits and site documents are attached in the Documents tab / File records linked to this project.</div>"
+  },
+  {
+   "fieldname": "tab_team",
+   "fieldtype": "Tab Break",
+   "label": "Team"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Project Team",
+   "fieldname": "sec_team"
+  },
+  {
+   "fieldname": "team_members",
+   "fieldtype": "Table",
+   "label": "Team Members",
+   "options": "Project Team Member"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_team",
+   "options": "<div class=\"text-muted small\">Roles: manager, engineering, QA, HSE, procurement, storekeeper… Allocation % feeds resource loading reports.</div>"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Milestones",
+   "fieldname": "sec_milestones"
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Project Milestone"
+  },
+  {
+   "fieldname": "tab_settings",
+   "fieldtype": "Tab Break",
+   "label": "Settings"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Project Configuration",
+   "fieldname": "sec_proj_cfg"
+  },
+  {
+   "fieldname": "project_template",
+   "fieldtype": "Data",
+   "label": "Project Template",
+   "description": "Template name applied at creation (stages/BOQ copied; later template edits do not affect this project)"
+  },
+  {
+   "fieldname": "completion_method",
+   "fieldtype": "Select",
+   "label": "Progress Calculation Method",
+   "options": "MANUAL\nBY TASKS\nBY BOQ ITEMS\nBY WEIGHTED MILESTONES"
+  },
+  {
+   "fieldname": "col_proj_set1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "require_approval_for_billing",
+   "fieldtype": "Check",
+   "label": "Require Approval for Billing"
+  },
+  {
+   "fieldname": "alert_days_before_due",
+   "fieldtype": "Int",
+   "label": "Alert Days Before Due"
+  },
+  {
+   "fieldname": "auto_close_on_complete",
+   "fieldtype": "Check",
+   "label": "Auto Close When 100%"
   },
   {
    "fieldname": "default_accounts_section",
@@ -167,95 +525,14 @@
    "description": "Suggested cost-of-goods account for stock-related transactions."
   },
   {
-   "fieldname": "details_section",
-   "fieldtype": "Section Break",
-   "label": "Details"
+   "fieldtype": "HTML",
+   "fieldname": "note_settings",
+   "options": "<div class=\"text-muted small\">Project-level overrides only. Global PM settings remain centralized in PM Settings.</div>"
   },
   {
-   "fieldname": "description",
-   "fieldtype": "Small Text",
-   "label": "Description"
-  },
-  {
-   "fieldname": "tab_classification",
+   "fieldname": "tab_documents",
    "fieldtype": "Tab Break",
-   "label": "Classification"
-  },
-  {
-   "fieldname": "project_type",
-   "fieldtype": "Select",
-   "label": "Project Type",
-   "options": "Internal\nCustomer\nGrant\nConstruction\nResearch\nMaintenance\nOther"
-  },
-  {
-   "fieldname": "priority",
-   "fieldtype": "Select",
-   "label": "Priority",
-   "options": "Low\nMedium\nHigh\nCritical"
-  },
-  {
-   "fieldname": "currency",
-   "fieldtype": "Link",
-   "label": "Currency",
-   "options": "Currency"
-  },
-  {
-   "fieldname": "customer_po_number",
-   "fieldtype": "Data",
-   "label": "Customer PO Number"
-  },
-  {
-   "fieldname": "customer_contract",
-   "fieldtype": "Data",
-   "label": "Contract / Agreement Ref"
-  },
-  {
-   "fieldname": "tab_site",
-   "fieldtype": "Tab Break",
-   "label": "Site & Contacts"
-  },
-  {
-   "fieldname": "site_address",
-   "fieldtype": "Small Text",
-   "label": "Site Address"
-  },
-  {
-   "fieldname": "site_city",
-   "fieldtype": "Data",
-   "label": "Site City"
-  },
-  {
-   "fieldname": "site_country",
-   "fieldtype": "Link",
-   "label": "Site Country",
-   "options": "Country"
-  },
-  {
-   "fieldname": "billing_contact_name",
-   "fieldtype": "Data",
-   "label": "Billing Contact"
-  },
-  {
-   "fieldname": "billing_contact_phone",
-   "fieldtype": "Data",
-   "label": "Billing Phone"
-  },
-  {
-   "fieldname": "tab_team",
-   "fieldtype": "Tab Break",
-   "label": "Team & Milestones"
-  },
-  {
-   "fieldname": "team_members",
-   "fieldtype": "Table",
-   "label": "Team Members",
-   "options": "Project Team Member"
-  },
-  {
-   "fieldname": "milestones",
-   "fieldtype": "Table",
-   "label": "Milestones",
-   "options": "Project Milestone"
+   "label": "Documents"
   },
   {
    "fieldname": "attachments_section",
@@ -292,22 +569,24 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "workflow_state",
-   "fieldtype": "Link",
-   "label": "Workflow State",
-   "options": "Workflow State",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 1,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
+   "fieldtype": "HTML",
+   "fieldname": "note_documents",
+   "options": "<div class=\"text-muted small\">Contracts, drawings, approvals, licenses, meeting minutes and reports are stored as File records attached to this project or its Project Contract.</div>"
+  },
+  {
+   "fieldname": "tab_audit_trail",
+   "fieldtype": "Tab Break",
+   "label": "Audit Trail"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Record History",
+   "fieldname": "sec_audit"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_audit",
+   "options": "<div class=\"text-muted small\">Created by {{ owner }} on {{ creation }}. Last modified by {{ modified_by }} on {{ modified }}. Full change history is in the timeline below this form; status transitions are logged by workflow.</div>"
   }
  ],
  "grid_page_length": 50,

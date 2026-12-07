@@ -44,6 +44,26 @@ class Project(Document):
 				_("Activity {0} is not Active.").format(self.activity),
 				title=_("Validation"),
 			)
+		self._validate_activity_branch_scope()
+
+	def _validate_activity_branch_scope(self):
+		# Activity must be assigned to the selected branch via Branch Activity.
+		if not self.branch:
+			return
+		if not frappe.db.exists("DocType", "Branch Activity"):
+			return
+		assigned = frappe.db.get_value(
+			"Branch Activity",
+			{"company": self.company, "branch": self.branch, "activity": self.activity, "status": "Active"},
+			"name",
+		)
+		if not assigned:
+			frappe.throw(
+				_("Activity {0} is not assigned to Branch {1} (company {2}). Assign it via Branch Activity first.").format(
+					self.activity, self.branch, self.company
+				),
+				title=_("Validation"),
+			)
 
 	def on_trash(self):
 		try:
