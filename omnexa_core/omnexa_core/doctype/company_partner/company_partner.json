@@ -7,7 +7,9 @@
  "engine": "InnoDB",
  "field_order": [
   "company",
+  "activity",
   "branch",
+  "party",
   "partner_section",
   "partner_name",
   "partner_type",
@@ -37,6 +39,15 @@
    "hidden": 1,
    "read_only": 1,
    "in_standard_filter": 0
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Owning business activity (org scope)."
   },
   {
    "fieldname": "partner_section",
@@ -201,6 +212,14 @@
    "fetch_if_empty": 0,
    "collapsible": 0,
    "permlevel": 0
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party",
+   "description": "Universal party registry (omnexa_customer_core).",
+   "in_standard_filter": 0
   }
  ],
  "grid_page_length": 50,

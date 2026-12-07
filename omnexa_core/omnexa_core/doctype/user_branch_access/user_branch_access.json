@@ -8,6 +8,7 @@
  "field_order": [
   "user",
   "company",
+  "activity",
   "branch",
   "is_default",
   "access_owner",
@@ -30,6 +31,15 @@
    "options": "Company",
    "reqd": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Owning business activity (org scope)."
   },
   {
    "fieldname": "branch",
