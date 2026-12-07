@@ -3404,3 +3404,95 @@ Loading dashboard…,جارٍ تحميل اللوحة…
 No dashboard configured for your roles yet.,لا توجد لوحة مهيأة لأدوارك بعد.
 Shortcuts,اختصارات
 Not permitted — Access Manager rights required.,غير مسموح — صلاحيات مدير الوصول مطلوبة.
+Actual Cost,التكلفة الفعلية
+Actual Cost (GL),التكلفة الفعلية (GL)
+Actuals are posted Journal Entries on the project cost center. Budgets are managed in Project Budget documents.,التكاليف الفعلية هي قيود يومية مرحّلة على مركز تكلفة المشروع. تُدار الموازنات في مستندات موازنة المشروع.
+Alerts,التنبيهات
+Apply,تطبيق
+Apply Project Template,تطبيق قالب المشروع
+Apply Template,تطبيق القالب
+Approved Budget,الميزانية المعتمدة
+Attached To,مرفق بـ
+BOQ Items,بنود جدول الكميات
+Blocked,محظور
+Board,اللوحة
+Budget Planned (Docs),الميزانية المخططة (مستندات)
+Budget Remaining,الميزانية المتبقية
+Change Requests,طلبات التغيير
+Code,الكود
+Contract Value,قيمة العقد
+Days Remaining,الأيام المتبقية
+Done,منجز
+End,النهاية
+Executed Qty,الكمية المنفذة
+Failed to load,فشل التحميل
+File,الملف
+Finance & Budget,المالية والميزانية
+GL Actuals (Cost Center),التكاليف الفعلية (مركز التكلفة)
+In Review,قيد المراجعة
+Issue,المشكلة
+Items,البنود
+Latest EVM Snapshot,أحدث لقطة EVM
+Latest Tasks,أحدث المهام
+Loading control center…,جارٍ تحميل مركز التحكم…
+Milestones,المراحل الرئيسية
+New BOQ Item,بند جديد
+New Stage,مرحلة جديدة
+New Task,مهمة جديدة
+Next ›,التالي ›
+No BOQ items for this contract yet.,لا توجد بنود كميات لهذا العقد بعد.
+No active project templates found.,لا توجد قوالب مشاريع نشطة.
+No alerts.,لا توجد تنبيهات.
+No contract,لا يوجد عقد
+No contract.,لا يوجد عقد.
+No documents attached to this project or its contract.,لا توجد مستندات مرفقة بهذا المشروع أو عقده.
+No projects,لا توجد مشاريع
+No resource assignments.,لا توجد تخصيصات موارد.
+No stages yet — create WBS tasks with no parent to define stages.,لا توجد مراحل بعد — أنشئ مهام WBS بدون أصل لتعريف المراحل.
+No stages.,لا توجد مراحل.
+No tasks.,لا توجد مهام.
+No templates,لا توجد قوالب
+Open Contract,فتح العقد
+Open Issues,المشاكل المفتوحة
+Open Project,فتح المشروع
+Open Risks,المخاطر المفتوحة
+Overdue Tasks,المهام المتأخرة
+PO / Contract Ref,مرجع أمر الشراء / العقد
+Pending Changes,التغييرات المعلقة
+Planned Cost,التكلفة المخططة
+Planned End,النهاية المخططة
+Progress,التقدم
+Project / Contract,المشروع / العقد
+Project Control Center,مركز تحكم المشروع
+Project Details,تفاصيل المشروع
+Project Stages,مراحل المشروع
+Registers,السجلات
+Reports,التقارير
+Reports run against live project data; use filters for company/branch/activity where supported.,التقارير تعمل على بيانات المشروع الحية؛ استخدم عوامل التصفية للشركة/الفرع/النشاط حيثما يدعم.
+Resource,المورد
+Resource Assignments,تخصيصات الموارد
+Resources,الموارد
+Retention Held,الاحتجاز المحتجز
+Select a project that has a Project Contract.,اختر مشروعاً له عقد مشروع.
+Size,الحجم
+Stage,المرحلة
+Stages,المراحل
+Start,البداية
+Status updated,تم تحديث الحالة
+Task,المهمة
+Template,القالب
+contract,العقد
+— Select —,— اختر —
+‹ Prev,‹ السابق
+Under Review,قيد المراجعة
+On Hold,معلق
+Delayed,متأخر
+Planned,مخطط
+Ready,جاهز
+Sun,أحد
+Mon,إثنين
+Tue,ثلاثاء
+Wed,أربعاء
+Thu,خميس
+Fri,جمعة
+Sat,سبت
