@@ -70,6 +70,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/company_branch_link_filters.js?v=20261206",
 	"/assets/omnexa_core/js/omnexa_view_scope.js?v=20261206",
 	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261208",
+	"/assets/omnexa_core/js/activity_field_visibility.js?v=20261208",
 	"/assets/omnexa_core/js/query_report_date_range_defaults.js?v=20261206",
 	"/assets/omnexa_core/js/query_report_ux_enhancements.js?v=20261206",
 	"/assets/omnexa_core/js/query_report_export_enhancements.js?v=20261206",
