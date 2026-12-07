@@ -17,7 +17,7 @@ def global_branch_permission_query_conditions(user=None, doctype=None):
 		return ""
 
 	if doctype == "Activity":
-		from omnexa_core.omnexa_core.activity_scope import activity_list_pqc
+		from omnexa_core.omnexa_core.static_activity_guard import activity_list_pqc
 
 		return activity_list_pqc(user)
 
