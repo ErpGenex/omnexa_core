@@ -4,13 +4,15 @@
 	"use strict";
 	if (typeof frappe === "undefined") return;
 
+	// frappe.re_route matches the FULL sub_path (e.g. "app/hr"), so keys must
+	// include the "app/" prefix — bare slugs never match.
 	const ALIASES = {
-		"human-resources": "hr",
-		"human_resources": "hr",
-		"specialized-services": "services",
-		"specialized_services": "services",
-		"education-&-healthcare": "education",
-		"education_&_healthcare": "education",
+		"app/human-resources": "app/hr",
+		"app/human_resources": "app/hr",
+		"app/specialized-services": "app/services",
+		"app/specialized_services": "app/services",
+		"app/education-&-healthcare": "app/education",
+		"app/education_&_healthcare": "app/education",
 	};
 
 	frappe.re_route = frappe.re_route || {};

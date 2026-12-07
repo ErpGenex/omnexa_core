@@ -53,7 +53,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
 ]
 app_include_js = [
-	"/assets/omnexa_core/js/route_aliases.js?v=20261206",
+	"/assets/omnexa_core/js/route_aliases.js?v=20261207",
 	"/assets/omnexa_core/js/frappe_ready_shim.js?v=20261206",
 	"/assets/omnexa_core/js/egx_desk_page_boot.js?v=20261206",
 	"/assets/omnexa_core/js/egx_desk_dashboard.js?v=20261206",
