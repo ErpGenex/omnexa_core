@@ -178,9 +178,9 @@
  ],
  "fields": [
   {
-   "fieldname": "tab_break_overview",
+   "fieldname": "tab_branch_information",
    "fieldtype": "Tab Break",
-   "label": "Overview"
+   "label": "Branch Information"
   },
   {
    "fieldname": "branch_section",
@@ -223,19 +223,421 @@
    "reqd": 1
   },
   {
-   "fieldname": "parent_branch",
-   "fieldtype": "Link",
-   "label": "Parent Branch",
-   "options": "Branch"
-  },
-  {
    "default": "0",
    "fieldname": "is_head_office",
    "fieldtype": "Check",
    "label": "Is Head Office"
   },
   {
-   "fieldname": "tab_break_demo",
+   "fieldtype": "Section Break",
+   "label": "Identity & Classification",
+   "fieldname": "identity_classification"
+  },
+  {
+   "fieldname": "branch_name_ar",
+   "fieldtype": "Data",
+   "label": "Branch Name (Arabic)"
+  },
+  {
+   "fieldname": "branch_type",
+   "fieldtype": "Select",
+   "label": "Branch Type",
+   "options": "HEAD OFFICE\nBRANCH\nWAREHOUSE\nPROJECT SITE\nOTHER"
+  },
+  {
+   "fieldname": "branch_classification",
+   "fieldtype": "Select",
+   "label": "Classification",
+   "options": "RETAIL\nWHOLESALE\nMANUFACTURING\nSERVICES\nCONSTRUCTION\nOTHER"
+  },
+  {
+   "fieldname": "establishment_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "col_br_id1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address_line",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State / Governorate"
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Contact",
+   "fieldname": "contact"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "phone_2",
+   "fieldtype": "Data",
+   "label": "Phone 2"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "tab_branch_structure",
+   "fieldtype": "Tab Break",
+   "label": "Branch Structure"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Hierarchy",
+   "fieldname": "hierarchy"
+  },
+  {
+   "fieldname": "parent_branch",
+   "fieldtype": "Link",
+   "label": "Parent Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b35614189",
+   "options": "<div class=\"text-muted small\">Departments, cost centers, warehouses and activity assignments are managed from their own masters filtered by this branch. Activities assigned here appear in the desk activity filter (Company → Branch → Activity).</div>"
+  },
+  {
+   "fieldname": "tab_financial_settings",
+   "fieldtype": "Tab Break",
+   "label": "Financial Settings"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "branch_financial_defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Financial defaults (branch)"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "inherit_company_financial_defaults",
+   "fieldtype": "Check",
+   "label": "Inherit company default GL accounts"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "branch_fiscal_reporting_unit_code",
+   "fieldtype": "Data",
+   "label": "Fiscal reporting unit code"
+  },
+  {
+   "fieldname": "column_branch_fin_gl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
+   "fieldname": "branch_default_petty_cash_gl",
+   "fieldtype": "Link",
+   "label": "Branch petty cash GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
+   "fieldname": "branch_default_bank_gl",
+   "fieldtype": "Link",
+   "label": "Branch bank (operating) GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
+   "fieldname": "branch_default_receivable_gl",
+   "fieldtype": "Link",
+   "label": "Branch trade receivable GL",
+   "options": "GL Account"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
+   "fieldname": "branch_default_trade_payable_gl",
+   "fieldtype": "Link",
+   "label": "Branch trade payables GL",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "tab_inventory_and_procurem",
+   "fieldtype": "Tab Break",
+   "label": "Inventory & Procurement"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Scope",
+   "fieldname": "scope"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b55381039",
+   "options": "<div class=\"text-muted small\">Branch warehouses are created per activity via <b>provision_activity_scope</b> / Activity Setup Wizard. Stock documents carry branch + activity and are validated by activity coherence rules.</div>"
+  },
+  {
+   "fieldname": "tab_sales_and_customers",
+   "fieldtype": "Tab Break",
+   "label": "Sales & Customers"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Scope",
+   "fieldname": "scope_2"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b27186144",
+   "options": "<div class=\"text-muted small\">Customers are tagged with activity; price lists, credit limits and POS profiles apply per activity/branch. Sales documents inherit company → branch → activity automatically.</div>"
+  },
+  {
+   "fieldname": "tab_hr_and_operations",
+   "fieldtype": "Tab Break",
+   "label": "HR & Operations"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Operations",
+   "fieldname": "operations"
+  },
+  {
+   "fieldname": "branch_manager",
+   "fieldtype": "Data",
+   "label": "Branch Manager"
+  },
+  {
+   "fieldname": "working_hours",
+   "fieldtype": "Data",
+   "label": "Working Hours",
+   "description": "e.g. 09:00-17:00"
+  },
+  {
+   "fieldname": "col_br_hr1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "working_days",
+   "fieldtype": "Data",
+   "label": "Working Days",
+   "description": "e.g. Sat-Thu"
+  },
+  {
+   "fieldname": "branch_email_ops",
+   "fieldtype": "Data",
+   "label": "Operations Email"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b3393789",
+   "options": "<div class=\"text-muted small\">Employees are tagged with branch + activity. Shifts and attendance policies are managed in HR modules.</div>"
+  },
+  {
+   "fieldname": "tab_projects",
+   "fieldtype": "Tab Break",
+   "label": "Projects"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Scope",
+   "fieldname": "scope_3"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b89760683",
+   "options": "<div class=\"text-muted small\">Projects link to this branch and to an activity. Budgets and cost centers resolve through the unified Chart of Accounts — no separate branch CoA is created.</div>"
+  },
+  {
+   "fieldname": "tab_local_settings",
+   "fieldtype": "Tab Break",
+   "label": "Local Settings"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tax_section",
+   "fieldtype": "Section Break",
+   "label": "Tax & e-invoicing"
+  },
+  {
+   "default": "0",
+   "description": "Branch default VAT rate (percentage).",
+   "fieldname": "default_vat_rate",
+   "fieldtype": "Float",
+   "label": "Default VAT Rate (%)"
+  },
+  {
+   "default": "EG",
+   "description": "Routes e-invoicing to the national authority (ETA, ZATCA, DIAN, etc.).",
+   "fieldname": "country_code",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Country",
+   "options": "EG — Egypt\nSA — Saudi Arabia\nAE — United Arab Emirates\nDE — Germany\nFR — France",
+   "reqd": 1
+  },
+  {
+   "fieldname": "country_iso",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Country ISO",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tax_country",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "country_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Country Name",
+   "read_only": 1
+  },
+  {
+   "default": "einvoice_eta",
+   "description": "Resolved from Country Code (read-only).",
+   "fieldname": "tax_provider",
+   "fieldtype": "Data",
+   "label": "Tax Provider",
+   "read_only": 1
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Locale & Formats",
+   "fieldname": "locale_formats"
+  },
+  {
+   "fieldname": "default_language",
+   "fieldtype": "Select",
+   "label": "Default Language",
+   "options": "English\nالعربية"
+  },
+  {
+   "fieldname": "secondary_language",
+   "fieldtype": "Select",
+   "label": "Secondary Language",
+   "options": "English\nالعربية"
+  },
+  {
+   "fieldname": "col_br_loc1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "timezone",
+   "fieldtype": "Data",
+   "label": "Timezone",
+   "description": "e.g. Africa/Cairo"
+  },
+  {
+   "fieldname": "date_format",
+   "fieldtype": "Select",
+   "label": "Date Format",
+   "options": "YYYY-MM-DD\nDD-MM-YYYY\nMM/DD/YYYY"
+  },
+  {
+   "fieldname": "tab_permissions_and_approv",
+   "fieldtype": "Tab Break",
+   "label": "Permissions & Approvals"
+  },
+  {
+   "fieldname": "partners_section",
+   "fieldtype": "Section Break",
+   "label": "Branch Partners"
+  },
+  {
+   "fieldname": "partners",
+   "fieldtype": "Table",
+   "label": "Partners",
+   "options": "Branch Partner",
+   "description": "Company partners with their share within this branch's legal scope."
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Access",
+   "fieldname": "access"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b75301891",
+   "options": "<div class=\"text-muted small\">User access is enforced by <b>User Branch Access</b> + role permissions + org-scope rules (company → branch → activity). Data isolation is automatic — no per-branch CoA needed.</div>"
+  },
+  {
+   "fieldname": "tab_audit_and_information",
+   "fieldtype": "Tab Break",
+   "label": "Audit & Information"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Record Info",
+   "fieldname": "record_info"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_b42138772",
+   "options": "<div class=\"text-muted small\">Creation date, owner and last modification are tracked automatically by Frappe — see the timeline on this record.</div>"
+  },
+  {
+   "fieldname": "tab_demo_data",
    "fieldtype": "Tab Break",
    "label": "Demo Data"
   },
@@ -338,74 +740,7 @@
    "label": "Sync Education Laravel Hooks"
   },
   {
-   "fieldname": "tab_break_1",
-   "fieldtype": "Tab Break",
-   "label": "Details"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "tax_section",
-   "fieldtype": "Section Break",
-   "label": "Tax & e-invoicing"
-  },
-  {
-   "default": "0",
-   "description": "Branch default VAT rate (percentage).",
-   "fieldname": "default_vat_rate",
-   "fieldtype": "Float",
-   "label": "Default VAT Rate (%)"
-  },
-  {
-   "default": "EG",
-   "description": "Routes e-invoicing to the national authority (ETA, ZATCA, DIAN, etc.).",
-   "fieldname": "country_code",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "Country",
-   "options": "EG — Egypt\nSA — Saudi Arabia\nAE — United Arab Emirates\nDE — Germany\nFR — France",
-   "reqd": 1
-  },
-  {
-   "fieldname": "country_iso",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Country ISO",
-   "read_only": 1
-  },
-  {
-   "fieldname": "column_break_tax_country",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "country_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Country Name",
-   "read_only": 1
-  },
-  {
-   "default": "einvoice_eta",
-   "description": "Resolved from Country Code (read-only).",
-   "fieldname": "tax_provider",
-   "fieldtype": "Data",
-   "label": "Tax Provider",
-   "read_only": 1
-  },
-  {
-   "depends_on": "eval:doc.country_iso=='SA'",
-   "fieldname": "tab_break_zatca",
-   "fieldtype": "Tab Break",
-   "label": "Saudi ZATCA"
-  },
-  {
-   "depends_on": "eval:doc.country_iso && !['EG','SA'].includes(doc.country_iso)",
-   "fieldname": "tab_break_country_tax",
-   "fieldtype": "Tab Break",
-   "label": "Country Tax"
-  },
-  {
-   "depends_on": "eval:doc.country_iso=='EG'",
-   "fieldname": "tab_break_eta",
+   "fieldname": "tab_egypt_eta",
    "fieldtype": "Tab Break",
    "label": "Egypt ETA"
   },
@@ -768,61 +1103,9 @@
    "label": "Require e-Invoice before Sales Invoice Submit"
   },
   {
-   "fieldname": "tab_break_2",
+   "fieldname": "tab_saudi_zatca",
    "fieldtype": "Tab Break",
-   "label": "Financial"
-  },
-  {
-   "collapsible": 1,
-   "depends_on": "eval:!doc.__islocal",
-   "fieldname": "branch_financial_defaults_section",
-   "fieldtype": "Section Break",
-   "label": "Financial defaults (branch)"
-  },
-  {
-   "default": "1",
-   "depends_on": "eval:!doc.__islocal",
-   "fieldname": "inherit_company_financial_defaults",
-   "fieldtype": "Check",
-   "label": "Inherit company default GL accounts"
-  },
-  {
-   "depends_on": "eval:!doc.__islocal",
-   "fieldname": "branch_fiscal_reporting_unit_code",
-   "fieldtype": "Data",
-   "label": "Fiscal reporting unit code"
-  },
-  {
-   "fieldname": "column_branch_fin_gl",
-   "fieldtype": "Column Break"
-  },
-  {
-   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
-   "fieldname": "branch_default_petty_cash_gl",
-   "fieldtype": "Link",
-   "label": "Branch petty cash GL",
-   "options": "GL Account"
-  },
-  {
-   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
-   "fieldname": "branch_default_bank_gl",
-   "fieldtype": "Link",
-   "label": "Branch bank (operating) GL",
-   "options": "GL Account"
-  },
-  {
-   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
-   "fieldname": "branch_default_receivable_gl",
-   "fieldtype": "Link",
-   "label": "Branch trade receivable GL",
-   "options": "GL Account"
-  },
-  {
-   "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
-   "fieldname": "branch_default_trade_payable_gl",
-   "fieldtype": "Link",
-   "label": "Branch trade payables GL",
-   "options": "GL Account"
+   "label": "Saudi ZATCA"
   },
   {
    "depends_on": "eval:doc.eta_ereceipt_enabled",
@@ -1087,6 +1370,11 @@
    "depends_on": "eval:doc.country_iso=='SA' && doc.zatca_enabled"
   },
   {
+   "fieldname": "tab_country_tax",
+   "fieldtype": "Tab Break",
+   "label": "Country Tax"
+  },
+  {
    "fieldname": "intl_tax_setup_help",
    "fieldtype": "HTML",
    "label": "Guide",
@@ -1246,52 +1534,6 @@
    "fieldtype": "Small Text",
    "label": "Remarks",
    "depends_on": "eval:doc.country_iso && !['EG','SA'].includes(doc.country_iso) && doc.intl_tax_enabled"
-  },
-  {
-   "fieldname": "partners_section",
-   "fieldtype": "Section Break",
-   "label": "Branch Partners"
-  },
-  {
-   "fieldname": "partners",
-   "fieldtype": "Table",
-   "label": "Partners",
-   "options": "Branch Partner",
-   "description": "Company partners with their share within this branch's legal scope."
-  },
-  {
-   "fieldname": "attachments_section",
-   "fieldtype": "Section Break",
-   "label": "Attachments",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "supporting_attachment",
-   "fieldtype": "Attach",
-   "label": "Supporting Attachment",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
   }
  ],
  "grid_page_length": 50,

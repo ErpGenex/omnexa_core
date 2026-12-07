@@ -51,6 +51,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/omnexa_navbar_scope.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-desk.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
+	"/assets/omnexa_core/css/master_data_screens.css?v=20261210",
 ]
 app_include_js = [
 	"/assets/omnexa_core/js/route_aliases.js?v=20261207",
@@ -117,8 +118,9 @@ page_js = {
 
 # include js in doctype views
 doctype_js = {
-	"Branch": ["public/js/branch_healthcare_demo.js", "public/js/demo_wizard.js"],
-	"Company": "public/js/company_demo_data_hub.js",
+	"Branch": ["public/js/branch_healthcare_demo.js", "public/js/demo_wizard.js", "public/js/master_data_screens.js"],
+	"Company": ["public/js/company_demo_data_hub.js", "public/js/master_data_screens.js"],
+	"Activity": "public/js/master_data_screens.js",
 	"Event Dead Letter": "public/js/event_dead_letter.js"
 	}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}

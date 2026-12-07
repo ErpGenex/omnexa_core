@@ -70,44 +70,14 @@
  ],
  "fields": [
   {
-   "fieldname": "tab_break_overview",
+   "fieldname": "tab_basic_information",
    "fieldtype": "Tab Break",
-   "label": "Overview"
+   "label": "Basic Information"
   },
   {
-   "fieldname": "tab_break_1",
-   "fieldtype": "Tab Break",
-   "label": "Details"
-  },
-  {
-   "fieldname": "tab_break_2",
-   "fieldtype": "Tab Break",
-   "label": "Further"
-  },
-  {
-   "fieldname": "tab_break_3",
-   "fieldtype": "Tab Break",
-   "label": "Posting"
-  },
-  {
-   "fieldname": "tab_break_4",
-   "fieldtype": "Tab Break",
-   "label": "More"
-  },
-  {
-   "fieldname": "tab_break_5",
-   "fieldtype": "Tab Break",
-   "label": "References"
-  },
-  {
-   "fieldname": "tab_break_6",
-   "fieldtype": "Tab Break",
-   "label": "Additional"
-  },
-  {
-   "fieldname": "company_section",
    "fieldtype": "Section Break",
-   "label": "Company"
+   "label": "Company Identity",
+   "fieldname": "company_identity"
   },
   {
    "fieldname": "company_name",
@@ -134,8 +104,284 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
+   "fieldname": "company_name_ar",
+   "fieldtype": "Data",
+   "label": "Name (Arabic)"
+  },
+  {
+   "fieldname": "trade_name",
+   "fieldtype": "Data",
+   "label": "Trade Name"
+  },
+  {
+   "fieldname": "legal_entity_type",
+   "fieldtype": "Select",
+   "label": "Legal Entity Type",
+   "options": "SOLE PROPRIETORSHIP\nLLC\nJSC\nPARTNERSHIP\nBRANCH OF FOREIGN COMPANY\nOTHER"
+  },
+  {
+   "fieldname": "cr_number",
+   "fieldtype": "Data",
+   "label": "Commercial Registration No."
+  },
+  {
+   "fieldname": "establishment_date",
+   "fieldtype": "Date",
+   "label": "Establishment Date"
+  },
+  {
+   "fieldname": "col_basic_1",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "business_activity",
+   "fieldtype": "Select",
+   "label": "Business Activity",
+   "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
+  },
+  {
+   "fieldname": "industry_sector",
+   "fieldtype": "Select",
+   "label": "Industry Sector",
+   "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Contact Details",
+   "fieldname": "contact_details"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "phone_2",
+   "fieldtype": "Data",
+   "label": "Phone 2"
+  },
+  {
+   "fieldname": "col_contact_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "address_line",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "col_contact_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State / Governorate"
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Branding & Logo",
+   "fieldname": "branding_logo"
+  },
+  {
+   "fieldname": "company_logo",
+   "fieldtype": "Attach Image",
+   "label": "Company Logo",
+   "reqd": 0,
+   "description": "Used as desk app logo when this company is active/default.",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "logo_ar",
+   "fieldtype": "Attach Image",
+   "label": "Logo (Arabic)"
+  },
+  {
+   "fieldname": "col_brand_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logo_en",
+   "fieldtype": "Attach Image",
+   "label": "Logo (English)"
+  },
+  {
+   "fieldname": "brand_primary_color",
+   "fieldtype": "Data",
+   "label": "Primary Brand Color"
+  },
+  {
+   "fieldname": "brand_secondary_color",
+   "fieldtype": "Data",
+   "label": "Secondary Brand Color"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Key Contacts",
+   "fieldname": "key_contacts"
+  },
+  {
+   "fieldname": "owner_name",
+   "fieldtype": "Data",
+   "label": "Owner / Legal Representative"
+  },
+  {
+   "fieldname": "gm_name",
+   "fieldtype": "Data",
+   "label": "General Manager"
+  },
+  {
+   "fieldname": "col_contacts_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_person_name",
+   "fieldtype": "Data",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "contact_person_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "contact_person_email",
+   "fieldtype": "Data",
+   "label": "Contact Email"
+  },
+  {
+   "fieldname": "tab_organizational_struc",
+   "fieldtype": "Tab Break",
+   "label": "Organizational Structure"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Group & Hierarchy",
+   "fieldname": "group_hierarchy"
+  },
+  {
+   "fieldname": "parent_company",
+   "fieldtype": "Link",
+   "label": "Parent Company",
+   "options": "Company"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_90172497",
+   "options": "<div class=\"text-muted small\">Branches are managed under <b>Branch</b> (each linked to this company). Activities are assigned to branches via <b>Branch Activity</b> — see Activity Landscape for the full map.</div>"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Activity Menu Isolation",
+   "fieldname": "activity_menu_isolation"
+  },
+  {
+   "fieldname": "activity_isolation_note",
+   "fieldtype": "HTML",
+   "label": "Activity isolation",
+   "options": "<div class=\"text-muted small\">Set <b>Business Activity</b> above, then enable strict filtering to hide menus from other verticals (Healthcare, Hotel Assets, Trading, etc.). Platform apps (Accounting, HR, Fixed Assets core) remain available.</div>"
+  },
+  {
+   "fieldname": "tab_tax_and_e-invoicing",
+   "fieldtype": "Tab Break",
+   "label": "Tax & E-Invoicing"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Tax Registration",
+   "fieldname": "tax_registration"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "description": "Egypt taxpayer registration (ETA) when e-invoicing is enabled",
+   "fieldname": "rin",
+   "fieldtype": "Data",
+   "label": "RIN"
+  },
+  {
+   "fieldname": "tax_registration_number",
+   "fieldtype": "Data",
+   "label": "Tax Registration Number"
+  },
+  {
+   "fieldname": "col_tax_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_system",
+   "fieldtype": "Select",
+   "label": "Tax System",
+   "options": "EG VAT\nSA VAT\nAE VAT\nDE VAT\nFR VAT\nOTHER"
+  },
+  {
+   "fieldname": "einvoicing_enabled",
+   "fieldtype": "Check",
+   "label": "E-Invoicing Enabled"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "E-Invoice Setup",
+   "fieldname": "e_invoice_setup"
+  },
+  {
+   "fieldname": "eta_branch_setup_note",
+   "fieldtype": "HTML",
+   "label": "ETA setup",
+   "options": "<div class=\"text-muted small\">Configure e-Receipt and e-Invoice on each <b>Branch</b> → tab <b>Egypt ETA</b>. Company-level ETA profiles are no longer used.</div>"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_27925460",
+   "options": "<div class=\"text-muted small\">E-Receipt / E-Invoice credentials are configured per <b>Branch</b> (Egypt ETA, Saudi ZATCA, International tabs) — never duplicated at company level.</div>"
+  },
+  {
+   "fieldname": "tab_finance_and_accounti",
+   "fieldtype": "Tab Break",
+   "label": "Finance & Accounting"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Core Accounting",
+   "fieldname": "core_accounting"
   },
   {
    "fieldname": "default_currency",
@@ -153,109 +399,15 @@
    "reqd": 1
   },
   {
-   "fieldname": "business_activity",
-   "fieldtype": "Select",
-   "label": "Business Activity",
-   "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
-  },
-  {
-   "fieldname": "industry_sector",
-   "fieldtype": "Select",
-   "label": "Industry Sector",
-   "options": "\nGeneral\nBakeries (مخابز)\nConstruction\nEngineering Consulting\nHealthcare\nEducation\nManufacturing\nAgriculture\nTourism\nHotel Assets (إدارة أصول الفنادق)\nTrading\nPharmaceutical Trading (تجارة وتوزيع الأدوية)\nServices\nLegal\nFinancial Services\nStatutory Audit"
+   "fieldname": "col_fin_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "1",
-   "fieldname": "enable_branches",
-   "fieldtype": "Check",
-   "label": "Enable Branches"
-  },
-  {
-   "fieldname": "activity_isolation_section",
-   "fieldtype": "Section Break",
-   "label": "Activity Menu Isolation"
-  },
-  {
-   "default": "1",
-   "description": "When enabled, Desk menus, workspaces, and pages are filtered to match this company's business activity. Regular users always see their company activity only. Administrators can switch between company activity or all activities from the navbar.",
-   "fieldname": "strict_activity_menu_filtering",
-   "fieldtype": "Check",
-   "label": "Strict activity menu filtering"
-  },
-  {
-   "fieldname": "activity_isolation_note",
-   "fieldtype": "HTML",
-   "label": "Activity isolation",
-   "options": "<div class=\"text-muted small\">Set <b>Business Activity</b> above, then enable strict filtering to hide menus from other verticals (Healthcare, Hotel Assets, Trading, etc.). Platform apps (Accounting, HR, Fixed Assets core) remain available.</div>"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "tax_section",
-   "fieldtype": "Section Break",
-   "label": "Tax & e-Invoice"
-  },
-  {
-   "fieldname": "tax_id",
-   "fieldtype": "Data",
-   "label": "Tax ID"
-  },
-  {
-   "description": "Egypt taxpayer registration (ETA) when e-invoicing is enabled",
-   "fieldname": "rin",
-   "fieldtype": "Data",
-   "label": "RIN"
-  },
-  {
-   "fieldname": "eta_branch_setup_note",
-   "fieldtype": "HTML",
-   "label": "ETA setup",
-   "options": "<div class=\"text-muted small\">Configure e-Receipt and e-Invoice on each <b>Branch</b> → tab <b>Egypt ETA</b>. Company-level ETA profiles are no longer used.</div>"
-  },
-  {
-   "fieldname": "group_section",
-   "fieldtype": "Section Break",
-   "label": "Group"
-  },
-  {
-   "fieldname": "parent_company",
-   "fieldtype": "Link",
-   "label": "Parent Company",
-   "options": "Company"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "global_erp_section",
-   "fieldtype": "Section Break",
-   "label": "Global ERP"
-  },
-  {
-   "default": "0",
-   "description": "Master switch for optional sales/purchase chain checks below. Turn off to allow Sales Invoice without Delivery Note or Sales Order.",
-   "fieldname": "global_erp_strict_workflow",
-   "fieldtype": "Check",
-   "label": "Strict Global ERP chain validations"
-  },
-  {
-   "default": "0",
-   "depends_on": "eval:doc.global_erp_strict_workflow",
-   "description": "When Strict mode is on: block saving Sales Invoice if Sales Order is empty.",
-   "fieldname": "global_erp_require_sales_order_on_sales_invoice",
-   "fieldtype": "Check",
-   "label": "Require Sales Order on Sales Invoice"
-  },
-  {
-   "default": "1",
-   "depends_on": "eval:doc.global_erp_strict_workflow",
-   "description": "When Strict mode is on: block saving Sales Invoice with stock items if Delivery Note is empty. Uncheck to invoice stock without a delivery note.",
-   "fieldname": "global_erp_require_delivery_note_on_stock_invoice",
-   "fieldtype": "Check",
-   "label": "Require Delivery Note for stock items (Sales Invoice)"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "ifrs_reporting_section",
-   "fieldtype": "Section Break",
-   "label": "Reporting framework (international)"
+   "description": "First calendar month of the fiscal year (1 = January). Used for period-close and statutory calendars.",
+   "fieldname": "fiscal_year_start_month",
+   "fieldtype": "Int",
+   "label": "Fiscal year start month"
   },
   {
    "default": "IFRS",
@@ -266,19 +418,9 @@
    "options": "IFRS\nLocal GAAP\nIFRS + Local GAAP (dual)"
   },
   {
-   "default": "1",
-   "description": "First calendar month of the fiscal year (1 = January). Used for period-close and statutory calendars.",
-   "fieldname": "fiscal_year_start_month",
-   "fieldtype": "Int",
-   "label": "Fiscal year start month"
-  },
-  {
-   "collapsible": 1,
-   "depends_on": "eval:!doc.__islocal",
-   "description": "Maps to the professional bilingual chart (account numbers 1101–5109). Use “Fill from CoA” on save or the Production demo button after generating the chart. Site-level Global Defaults (company/currency) stay in sync from this company when it is the primary entity.",
-   "fieldname": "ifrs_gl_defaults_section",
    "fieldtype": "Section Break",
-   "label": "Default GL accounts (IFRS-oriented)"
+   "label": "Default GL Accounts — IFRS",
+   "fieldname": "default_gl_accounts_ifrs"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -433,30 +575,171 @@
    "options": "GL Account"
   },
   {
-   "fieldname": "external_reference",
-   "fieldtype": "Data",
-   "label": "External Reference"
+   "fieldtype": "Section Break",
+   "label": "Posting Rules",
+   "fieldname": "posting_rules"
   },
   {
-   "fieldname": "column_break_omnexa_1",
+   "default": "0",
+   "description": "Master switch for optional sales/purchase chain checks below. Turn off to allow Sales Invoice without Delivery Note or Sales Order.",
+   "fieldname": "global_erp_strict_workflow",
+   "fieldtype": "Check",
+   "label": "Strict Global ERP chain validations"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.global_erp_strict_workflow",
+   "description": "When Strict mode is on: block saving Sales Invoice if Sales Order is empty.",
+   "fieldname": "global_erp_require_sales_order_on_sales_invoice",
+   "fieldtype": "Check",
+   "label": "Require Sales Order on Sales Invoice"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.global_erp_strict_workflow",
+   "description": "When Strict mode is on: block saving Sales Invoice with stock items if Delivery Note is empty. Uncheck to invoice stock without a delivery note.",
+   "fieldname": "global_erp_require_delivery_note_on_stock_invoice",
+   "fieldtype": "Check",
+   "label": "Require Delivery Note for stock items (Sales Invoice)"
+  },
+  {
+   "fieldname": "tab_inventory_and_procur",
+   "fieldtype": "Tab Break",
+   "label": "Inventory & Procurement"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Scope Note",
+   "fieldname": "scope_note"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_33820090",
+   "options": "<div class=\"text-muted small\">Warehouse masters, UOM policies and procurement rules are managed per <b>Branch</b> and per <b>Activity</b> (Activity Setup Wizard / provision_activity_scope). The unified Chart of Accounts is shared — inventory accounts resolve via activity defaults → company defaults below.</div>"
+  },
+  {
+   "fieldname": "tab_sales_and_customers",
+   "fieldtype": "Tab Break",
+   "label": "Sales & Customers"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Scope Note",
+   "fieldname": "scope_note_2"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_16806264",
+   "options": "<div class=\"text-muted small\">Customer masters are tagged with <b>activity</b> and isolated per activity. Pricing, credit limits and POS settings live on Activity / Branch records and POS profiles.</div>"
+  },
+  {
+   "fieldname": "tab_projects",
+   "fieldtype": "Tab Break",
+   "label": "Projects"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Scope Note",
+   "fieldname": "scope_note_3"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_16086569",
+   "options": "<div class=\"text-muted small\">Projects link to company + branch + activity. Budgets, cost centers and project GL defaults resolve through the activity/project dimension chain.</div>"
+  },
+  {
+   "fieldname": "tab_regional_settings",
+   "fieldtype": "Tab Break",
+   "label": "Regional Settings"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Locale & Formats",
+   "fieldname": "locale_formats"
+  },
+  {
+   "fieldname": "default_language",
+   "fieldtype": "Select",
+   "label": "Default Language",
+   "options": "English\nالعربية"
+  },
+  {
+   "fieldname": "secondary_language",
+   "fieldtype": "Select",
+   "label": "Secondary Language",
+   "options": "English\nالعربية"
+  },
+  {
+   "fieldname": "col_reg_1",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "attachments_section",
+   "fieldname": "timezone",
+   "fieldtype": "Data",
+   "label": "Timezone",
+   "description": "e.g. Africa/Cairo"
+  },
+  {
+   "fieldname": "date_format",
+   "fieldtype": "Select",
+   "label": "Date Format",
+   "options": "YYYY-MM-DD\nDD-MM-YYYY\nMM/DD/YYYY"
+  },
+  {
+   "fieldname": "number_format",
+   "fieldtype": "Select",
+   "label": "Number Format",
+   "options": "1,234.56\n1.234,56"
+  },
+  {
    "fieldtype": "Section Break",
-   "label": "Attachments",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
+   "label": "Calendar",
+   "fieldname": "calendar"
+  },
+  {
+   "fieldname": "fiscal_calendar",
+   "fieldtype": "Select",
+   "label": "Fiscal Calendar",
+   "options": "GREGORIAN\nHIJRI\nBOTH"
+  },
+  {
+   "fieldname": "week_start",
+   "fieldtype": "Select",
+   "label": "Week Starts On",
+   "options": "Saturday\nSunday\nMonday"
+  },
+  {
+   "fieldname": "tab_general_system_setti",
+   "fieldtype": "Tab Break",
+   "label": "General System Settings"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "Structure Switches",
+   "fieldname": "structure_switches"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_branches",
+   "fieldtype": "Check",
+   "label": "Enable Branches"
+  },
+  {
+   "default": "1",
+   "description": "When enabled, Desk menus, workspaces, and pages are filtered to match this company's business activity. Regular users always see their company activity only. Administrators can switch between company activity or all activities from the navbar.",
+   "fieldname": "strict_activity_menu_filtering",
+   "fieldtype": "Check",
+   "label": "Strict activity menu filtering"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "External & Audit",
+   "fieldname": "external_audit"
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "External Reference"
   },
   {
    "fieldname": "supporting_attachment",
@@ -476,39 +759,43 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "company_logo",
-   "fieldtype": "Attach Image",
-   "label": "Company Logo",
-   "reqd": 0,
-   "description": "Used as desk app logo when this company is active/default.",
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
+   "fieldname": "tab_support_and_informat",
+   "fieldtype": "Tab Break",
+   "label": "Support & Information"
   },
   {
-   "fieldname": "branding_section",
    "fieldtype": "Section Break",
-   "label": "Branding",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
+   "label": "Support Contacts",
+   "fieldname": "support_contacts"
+  },
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support Email"
+  },
+  {
+   "fieldname": "support_phone",
+   "fieldtype": "Data",
+   "label": "Support Phone"
+  },
+  {
+   "fieldname": "col_sup_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "support_url",
+   "fieldtype": "Data",
+   "label": "Support Portal URL"
+  },
+  {
+   "fieldtype": "Section Break",
+   "label": "System Info",
+   "fieldname": "system_info"
+  },
+  {
+   "fieldtype": "HTML",
+   "fieldname": "note_76036574",
+   "options": "<div class=\"text-muted small\">ERPGenex · Frappe framework · version info is shown in the desk sidebar (Help → About). Audit trail: use the timeline on this record.</div>"
   }
  ],
  "grid_page_length": 50,

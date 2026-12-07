@@ -1,0 +1,106 @@
+/* Unified Master Data screens — Company / Branch / Activity
+   Shared corporate visual identity: same tab system, section cards,
+   header treatment and density across all three screens. */
+
+.master-data-screen .form-page .page-head .ellipsis-obj,
+.master-data-screen .form-page .title-text {
+	font-weight: 700;
+	letter-spacing: 0.2px;
+}
+
+/* ---- unified tab bar ---- */
+.master-data-screen .form-tabs .nav-tabs {
+	border-bottom: 2px solid var(--border-color, #d1d8dd);
+	gap: 2px;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+}
+.master-data-screen .form-tabs .nav-tabs > li > a {
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: 6px 6px 0 0;
+	margin-right: 2px;
+	padding: 8px 16px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-muted, #6c7680);
+	white-space: nowrap;
+}
+.master-data-screen .form-tabs .nav-tabs > li.active > a,
+.master-data-screen .form-tabs .nav-tabs > li > a:hover {
+	color: var(--primary, #2490ef);
+	background: var(--fg-hover-color, #f5f7fa);
+	border-color: var(--border-color, #d1d8dd);
+}
+.master-data-screen .form-tabs .nav-tabs > li.active > a {
+	border-bottom-color: var(--fg-color, #fff);
+	background: var(--fg-color, #fff);
+}
+
+/* ---- section cards ---- */
+.master-data-screen .form-section,
+.master-data-screen .section-body,
+.master-data-screen .frappe-control[data-fieldtype="Section Break"] + div {
+	border: 1px solid var(--border-color, #e2e6ea);
+	border-radius: 8px;
+	background: var(--fg-color, #fff);
+	margin-bottom: 12px;
+}
+.master-data-screen .section-head,
+.master-data-screen h6 {
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--primary, #2490ef);
+	border-bottom: 1px solid var(--border-color, #eef1f4);
+	padding-bottom: 4px;
+	margin-bottom: 10px;
+}
+
+/* ---- field density ---- */
+.master-data-screen .frappe-control {
+	margin-bottom: 10px;
+}
+.master-data-screen .control-input input,
+.master-data-screen .control-input textarea,
+.master-data-screen .control-input .like-disabled-input {
+	border-radius: 6px;
+	border-color: var(--border-color, #d1d8dd);
+}
+.master-data-screen .control-input input:focus,
+.master-data-screen .control-input textarea:focus {
+	border-color: var(--primary, #2490ef);
+	box-shadow: 0 0 0 2px rgba(36, 144, 239, 0.12);
+}
+
+/* ---- per-screen accent (identity, not content) ---- */
+.master-data-screen.md-company   { --md-accent: #2490ef; }
+.master-data-screen.md-branch    { --md-accent: #36b37e; }
+.master-data-screen.md-activity  { --md-accent: #8e44ad; }
+.master-data-screen.md-company   .form-tabs .nav-tabs > li.active > a { color: var(--md-accent); }
+.master-data-screen.md-branch    .form-tabs .nav-tabs > li.active > a { color: var(--md-accent); }
+.master-data-screen.md-activity  .form-tabs .nav-tabs > li.active > a { color: var(--md-accent); }
+.master-data-screen .section-head,
+.master-data-screen .form-section .section-head { color: var(--md-accent, var(--primary)); }
+.master-data-screen .form-tabs .nav-tabs > li > a:hover { color: var(--md-accent, var(--primary)); }
+
+/* ---- HTML notes inside screens ---- */
+.master-data-screen .form-page .ql-editor,
+.master-data-screen .frappe-control[data-fieldtype="HTML"] .like-disabled-input {
+	background: var(--fg-hover-color, #f8fafc);
+	border: 1px dashed var(--border-color, #d1d8dd);
+	border-radius: 8px;
+	padding: 8px 12px;
+	font-size: 12.5px;
+	color: var(--text-muted, #6c7680);
+}
+
+/* ---- attachments & tables ---- */
+.master-data-screen .grid-body,
+.master-data-screen .grid-static-head {
+	border-radius: 8px;
+}
+.master-data-screen .grid-static-head {
+	background: var(--fg-hover-color, #f5f7fa);
+}
