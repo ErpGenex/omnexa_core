@@ -49,6 +49,14 @@ _APPS_WITHOUT_ERP_SUPPLEMENT = frozenset(
 	}
 )
 
+# Apps whose workspace sidebar is fully curated — skip gap-register, control-tower,
+# module-inventory and ERP-supplement injection so only the declared sections render.
+_APPS_WITH_CURATED_ONLY_CATALOG = frozenset(
+	{
+		"omnexa_accounting",
+	}
+)
+
 _DOMAIN_SECTIONS: dict[str, str] = {
 	"digital": "📊 Dashboards & portals",
 	"organization": "🏢 Organization",
@@ -341,6 +349,9 @@ def _merge_sections(base: WorkspaceSections, extra_sections: WorkspaceSections) 
 def get_effective_workspace_sections(app_name: str, base_sections: WorkspaceSections) -> WorkspaceSections:
 	"""Merge curated sections with gap register, module inventory, control tower, and ERP glue."""
 	base_sections = _normalize_sections(base_sections)
+
+	if app_name in _APPS_WITH_CURATED_ONLY_CATALOG:
+		return base_sections
 
 	sections = _merge_sections(base_sections, [])
 	seen = {(lt, lto) for _s, items in sections for lt, lto, _lbl in items}
