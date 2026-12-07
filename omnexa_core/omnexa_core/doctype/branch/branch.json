@@ -6,18 +6,73 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "tab_break_overview",
+  "tab_branch_information",
   "branch_section",
   "branch_name",
   "branch_code",
   "status",
   "column_break_1",
   "company",
-  "parent_branch",
+  "company_country",
   "is_head_office",
-  "tab_break_demo",
-  "branch_demo_section",
+  "identity_classification",
+  "branch_name_ar",
+  "branch_type",
+  "branch_classification",
+  "establishment_date",
+  "description",
+  "col_br_id1",
+  "address_line",
+  "city",
+  "state",
+  "zip_code",
+  "contact",
+  "phone",
+  "phone_2",
+  "email",
+  "website",
+  "tab_branch_structure",
+  "hierarchy",
+  "parent_branch",
+  "note_b35614189",
+  "tab_financial_settings",
+  "branch_financial_defaults_section",
+  "inherit_company_financial_defaults",
+  "branch_fiscal_reporting_unit_code",
+  "column_branch_fin_gl",
+  "branch_default_petty_cash_gl",
+  "branch_default_bank_gl",
+  "branch_default_receivable_gl",
+  "branch_default_trade_payable_gl",
+  "branch_manager",
+  "working_hours",
+  "col_br_hr1",
+  "working_days",
+  "branch_email_ops",
+  "tab_local_settings",
+  "tax_section",
+  "default_vat_rate",
+  "country_code",
+  "country_iso",
+  "column_break_tax_country",
+  "country_name",
+  "tax_provider",
+  "locale_formats",
+  "default_language",
+  "secondary_language",
+  "col_br_loc1",
+  "timezone",
+  "date_format",
+  "tab_permissions_and_approv",
+  "partners_section",
+  "partners",
+  "access",
+  "note_b75301891",
+  "supporting_attachment",
   "branch_demo_activity",
+  "branch_demo_legal_clients",
+  "branch_demo_legal_matters",
+  "branch_demo_hotel_assets_count",
   "branch_demo_healthcare_patients",
   "branch_demo_healthcare_force",
   "branch_demo_healthcare_financial",
@@ -27,84 +82,7 @@
   "branch_demo_education_institution_type",
   "branch_demo_education_seed_roles",
   "branch_demo_education_sync_laravel",
-  "branch_demo_legal_clients",
-  "branch_demo_legal_matters",
-  "branch_demo_hotel_assets_count",
-  "tab_break_1",
-  "tax_section",
-  "default_vat_rate",
-  "country_code",
-  "country_iso",
-  "column_break_tax_country",
-  "country_name",
-  "tax_provider",
-  "tab_break_zatca",
-  "zatca_setup_help",
-  "zatca_enabled",
-  "zatca_phase",
-  "zatca_environment",
-  "zatca_auto_submit_on_si_submit",
-  "zatca_section_org",
-  "zatca_vat_registration_number",
-  "zatca_organization_name",
-  "zatca_organization_name_ar",
-  "zatca_column_org",
-  "zatca_street",
-  "zatca_building_number",
-  "zatca_city",
-  "zatca_district",
-  "zatca_postal_code",
-  "zatca_section_csr",
-  "zatca_csr_invoice_type",
-  "zatca_egs_serial_number",
-  "zatca_organization_unit_name",
-  "zatca_csr_common_name",
-  "zatca_industry_business_category",
-  "zatca_location_address",
-  "zatca_csr_pem",
-  "zatca_section_compliance",
-  "zatca_standard_invoice_validated",
-  "zatca_simplified_invoice_validated",
-  "zatca_compliance_validated",
-  "zatca_section_credentials",
-  "zatca_private_key",
-  "zatca_certificate_pem",
-  "zatca_public_key_pem",
-  "zatca_compliance_security_token",
-  "zatca_compliance_secret",
-  "zatca_compliance_request_id",
-  "zatca_production_security_token",
-  "zatca_production_secret",
-  "zatca_section_chain",
-  "zatca_icv_counter",
-  "zatca_last_invoice_hash",
-  "tab_break_country_tax",
-  "intl_tax_setup_help",
-  "intl_tax_enabled",
-  "intl_tax_live_production",
-  "intl_tax_auto_submit_on_si_submit",
-  "intl_tax_section_production",
-  "intl_tax_signing_mode",
-  "intl_tax_section_api",
-  "intl_tax_api_environment",
-  "intl_tax_api_base_url",
-  "intl_tax_registration_number",
-  "intl_tax_authority_name",
-  "intl_tax_section_uae",
-  "intl_uae_seller_tin",
-  "intl_uae_peppol_sender_id",
-  "intl_uae_peppol_receiver_id",
-  "intl_uae_legal_name_ar",
-  "intl_uae_invoice_type_code",
-  "intl_uae_asp_submit_path",
-  "intl_tax_section_credentials",
-  "intl_tax_client_id",
-  "intl_tax_client_secret",
-  "intl_tax_asp_api_key",
-  "intl_tax_section_config",
-  "intl_tax_configuration_json",
-  "intl_tax_remarks",
-  "tab_break_eta",
+  "tab_egypt_eta",
   "eta_setup_help",
   "eta_ereceipt_enabled",
   "eta_receipt_connection_section",
@@ -160,21 +138,74 @@
   "eta_einvoice_send_delay_hours",
   "eta_policy_section",
   "eta_require_einvoice_before_si_submit",
-  "tab_break_2",
-  "branch_financial_defaults_section",
-  "inherit_company_financial_defaults",
-  "branch_fiscal_reporting_unit_code",
-  "column_branch_fin_gl",
-  "branch_default_petty_cash_gl",
-  "branch_default_bank_gl",
-  "branch_default_receivable_gl",
-  "branch_default_trade_payable_gl",
+  "tab_saudi_zatca",
   "eta_connection_section",
   "column_break_eta_conn",
-  "partners_section",
-  "partners",
-  "attachments_section",
-  "supporting_attachment"
+  "zatca_setup_help",
+  "zatca_enabled",
+  "zatca_phase",
+  "zatca_environment",
+  "zatca_auto_submit_on_si_submit",
+  "zatca_section_org",
+  "zatca_vat_registration_number",
+  "zatca_organization_name",
+  "zatca_organization_name_ar",
+  "zatca_column_org",
+  "zatca_street",
+  "zatca_building_number",
+  "zatca_city",
+  "zatca_district",
+  "zatca_postal_code",
+  "zatca_section_csr",
+  "zatca_csr_invoice_type",
+  "zatca_egs_serial_number",
+  "zatca_organization_unit_name",
+  "zatca_csr_common_name",
+  "zatca_industry_business_category",
+  "zatca_location_address",
+  "zatca_csr_pem",
+  "zatca_section_compliance",
+  "zatca_standard_invoice_validated",
+  "zatca_simplified_invoice_validated",
+  "zatca_compliance_validated",
+  "zatca_section_credentials",
+  "zatca_private_key",
+  "zatca_certificate_pem",
+  "zatca_public_key_pem",
+  "zatca_compliance_security_token",
+  "zatca_compliance_secret",
+  "zatca_production_security_token",
+  "zatca_production_secret",
+  "zatca_compliance_request_id",
+  "zatca_section_chain",
+  "zatca_icv_counter",
+  "zatca_last_invoice_hash",
+  "tab_country_tax",
+  "intl_tax_setup_help",
+  "intl_tax_enabled",
+  "intl_tax_live_production",
+  "intl_tax_auto_submit_on_si_submit",
+  "intl_tax_section_production",
+  "intl_tax_signing_mode",
+  "intl_tax_section_api",
+  "intl_tax_api_environment",
+  "intl_tax_api_base_url",
+  "intl_tax_registration_number",
+  "intl_tax_authority_name",
+  "intl_tax_section_uae",
+  "intl_uae_seller_tin",
+  "intl_uae_peppol_sender_id",
+  "intl_uae_peppol_receiver_id",
+  "intl_uae_legal_name_ar",
+  "intl_uae_invoice_type_code",
+  "intl_uae_asp_submit_path",
+  "intl_tax_section_credentials",
+  "intl_tax_client_id",
+  "intl_tax_client_secret",
+  "intl_tax_asp_api_key",
+  "intl_tax_section_config",
+  "intl_tax_configuration_json",
+  "intl_tax_remarks"
  ],
  "fields": [
   {
@@ -221,6 +252,15 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1
+  },
+  {
+   "fieldname": "company_country",
+   "fieldtype": "Link",
+   "label": "Company Country",
+   "options": "Country",
+   "fetch_from": "company.country",
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "default": "0",
@@ -388,55 +428,17 @@
    "options": "GL Account"
   },
   {
-   "fieldname": "tab_inventory_and_procurem",
-   "fieldtype": "Tab Break",
-   "label": "Inventory & Procurement"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Scope",
-   "fieldname": "scope"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_b55381039",
-   "options": "<div class=\"text-muted small\">Branch warehouses are created per activity via <b>provision_activity_scope</b> / Activity Setup Wizard. Stock documents carry branch + activity and are validated by activity coherence rules.</div>"
-  },
-  {
-   "fieldname": "tab_sales_and_customers",
-   "fieldtype": "Tab Break",
-   "label": "Sales & Customers"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Scope",
-   "fieldname": "scope_2"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_b27186144",
-   "options": "<div class=\"text-muted small\">Customers are tagged with activity; price lists, credit limits and POS profiles apply per activity/branch. Sales documents inherit company → branch → activity automatically.</div>"
-  },
-  {
-   "fieldname": "tab_hr_and_operations",
-   "fieldtype": "Tab Break",
-   "label": "HR & Operations"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Operations",
-   "fieldname": "operations"
-  },
-  {
    "fieldname": "branch_manager",
    "fieldtype": "Data",
-   "label": "Branch Manager"
+   "label": "Branch Manager",
+   "hidden": 1
   },
   {
    "fieldname": "working_hours",
    "fieldtype": "Data",
    "label": "Working Hours",
-   "description": "e.g. 09:00-17:00"
+   "description": "e.g. 09:00-17:00",
+   "hidden": 1
   },
   {
    "fieldname": "col_br_hr1",
@@ -446,32 +448,14 @@
    "fieldname": "working_days",
    "fieldtype": "Data",
    "label": "Working Days",
-   "description": "e.g. Sat-Thu"
+   "description": "e.g. Sat-Thu",
+   "hidden": 1
   },
   {
    "fieldname": "branch_email_ops",
    "fieldtype": "Data",
-   "label": "Operations Email"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_b3393789",
-   "options": "<div class=\"text-muted small\">Employees are tagged with branch + activity. Shifts and attendance policies are managed in HR modules.</div>"
-  },
-  {
-   "fieldname": "tab_projects",
-   "fieldtype": "Tab Break",
-   "label": "Projects"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Scope",
-   "fieldname": "scope_3"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_b89760683",
-   "options": "<div class=\"text-muted small\">Projects link to this branch and to an activity. Budgets and cost centers resolve through the unified Chart of Accounts — no separate branch CoA is created.</div>"
+   "label": "Operations Email",
+   "hidden": 1
   },
   {
    "fieldname": "tab_local_settings",
@@ -588,34 +572,12 @@
    "options": "<div class=\"text-muted small\">User access is enforced by <b>User Branch Access</b> + role permissions + org-scope rules (company → branch → activity). Data isolation is automatic — no per-branch CoA needed.</div>"
   },
   {
-   "fieldname": "tab_audit_and_information",
-   "fieldtype": "Tab Break",
-   "label": "Audit & Information"
-  },
-  {
-   "fieldname": "attachments_section",
-   "fieldtype": "Section Break",
-   "label": "Attachments",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
    "fieldname": "supporting_attachment",
    "fieldtype": "Attach",
    "label": "Supporting Attachment",
    "reqd": 0,
    "read_only": 0,
-   "hidden": 0,
+   "hidden": 1,
    "in_list_view": 0,
    "allow_in_quick_entry": 0,
    "print_hide": 0,
@@ -625,26 +587,6 @@
    "unique": 0,
    "bold": 0,
    "fetch_if_empty": 0
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Record Info",
-   "fieldname": "record_info"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_b42138772",
-   "options": "<div class=\"text-muted small\">Creation date, owner and last modification are tracked automatically by Frappe — see the timeline on this record.</div>"
-  },
-  {
-   "fieldname": "tab_demo_data",
-   "fieldtype": "Tab Break",
-   "label": "Demo Data"
-  },
-  {
-   "fieldname": "branch_demo_section",
-   "fieldtype": "Section Break",
-   "label": "Branch Demo"
   },
   {
    "default": "General",
@@ -652,70 +594,80 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Branch Demo Activity",
-   "options": "General\nHealthcare\nEducation\nFinancial Services\nConstruction\nHotel Assets\nLegal"
+   "options": "General\nHealthcare\nEducation\nFinancial Services\nConstruction\nHotel Assets\nLegal",
+   "hidden": 1
   },
   {
    "default": "30",
    "depends_on": "eval:doc.branch_demo_activity=='Legal'",
    "fieldname": "branch_demo_legal_clients",
    "fieldtype": "Int",
-   "label": "Legal Clients"
+   "label": "Legal Clients",
+   "hidden": 1
   },
   {
    "default": "15",
    "depends_on": "eval:doc.branch_demo_activity=='Legal'",
    "fieldname": "branch_demo_legal_matters",
    "fieldtype": "Int",
-   "label": "Legal Matters"
+   "label": "Legal Matters",
+   "hidden": 1
   },
   {
    "default": "200",
    "depends_on": "eval:doc.branch_demo_activity=='Hotel Assets'",
    "fieldname": "branch_demo_hotel_assets_count",
    "fieldtype": "Int",
-   "label": "Hotel Assets Count"
+   "label": "Hotel Assets Count",
+   "hidden": 1
   },
   {
    "default": "20",
    "depends_on": "eval:doc.branch_demo_activity=='Healthcare'",
    "fieldname": "branch_demo_healthcare_patients",
    "fieldtype": "Int",
-   "label": "Healthcare Patients"
+   "label": "Healthcare Patients",
+   "hidden": 1
   },
   {
    "default": "0",
    "depends_on": "eval:doc.branch_demo_activity=='Healthcare'",
    "fieldname": "branch_demo_healthcare_force",
    "fieldtype": "Check",
-   "label": "Force Healthcare Seed"
+   "label": "Force Healthcare Seed",
+   "hidden": 1
   },
   {
    "default": "1",
    "depends_on": "eval:doc.branch_demo_activity=='Healthcare'",
    "fieldname": "branch_demo_healthcare_financial",
    "fieldtype": "Check",
-   "label": "Include Healthcare Financials"
+   "label": "Include Healthcare Financials",
+   "hidden": 1
   },
   {
    "default": "50",
    "depends_on": "eval:doc.branch_demo_activity=='Financial Services'",
    "fieldname": "branch_demo_finance_customers",
    "fieldtype": "Int",
-   "label": "Finance Customers"
+   "label": "Finance Customers",
+   "hidden": 1
   },
   {
    "default": "1",
    "depends_on": "eval:doc.branch_demo_activity=='Financial Services'",
    "fieldname": "branch_demo_finance_sync_roles",
    "fieldtype": "Check",
-   "label": "Sync Finance Roles"
+   "label": "Sync Finance Roles",
+   "hidden": 1
   },
   {
    "default": "0",
    "depends_on": "eval:doc.branch_demo_activity=='Financial Services'",
    "fieldname": "branch_demo_finance_force",
    "fieldtype": "Check",
-   "label": "Force Finance Seed"
+   "label": "Force Finance Seed",
+   "hidden": 1
   },
   {
    "default": "All 5 Types",
@@ -723,26 +675,30 @@
    "fieldname": "branch_demo_education_institution_type",
    "fieldtype": "Select",
    "label": "Education Institution Type",
-   "options": "All 5 Types\nSchool\nUniversity\nTraining Center\nPreschool"
+   "options": "All 5 Types\nSchool\nUniversity\nTraining Center\nPreschool",
+   "hidden": 1
   },
   {
    "default": "1",
    "depends_on": "eval:doc.branch_demo_activity=='Education'",
    "fieldname": "branch_demo_education_seed_roles",
    "fieldtype": "Check",
-   "label": "Seed Education Roles"
+   "label": "Seed Education Roles",
+   "hidden": 1
   },
   {
    "default": "0",
    "depends_on": "eval:doc.branch_demo_activity=='Education'",
    "fieldname": "branch_demo_education_sync_laravel",
    "fieldtype": "Check",
-   "label": "Sync Education Laravel Hooks"
+   "label": "Sync Education Laravel Hooks",
+   "hidden": 1
   },
   {
    "fieldname": "tab_egypt_eta",
    "fieldtype": "Tab Break",
-   "label": "Egypt ETA"
+   "label": "Egypt ETA",
+   "depends_on": "eval:[\"EG\",\"EG — Egypt\"].includes(doc.country_code)||doc.company_country==\"Egypt\""
   },
   {
    "fieldname": "eta_setup_help",
@@ -1105,7 +1061,8 @@
   {
    "fieldname": "tab_saudi_zatca",
    "fieldtype": "Tab Break",
-   "label": "Saudi ZATCA"
+   "label": "Saudi ZATCA",
+   "depends_on": "eval:[\"SA\",\"SA — Saudi Arabia\"].includes(doc.country_code)||doc.company_country==\"Saudi Arabia\""
   },
   {
    "depends_on": "eval:doc.eta_ereceipt_enabled",
@@ -1372,7 +1329,8 @@
   {
    "fieldname": "tab_country_tax",
    "fieldtype": "Tab Break",
-   "label": "Country Tax"
+   "label": "Country Tax",
+   "depends_on": "eval:(doc.country_code&&![\"EG\",\"EG — Egypt\",\"SA\",\"SA — Saudi Arabia\"].includes(doc.country_code))||(doc.company_country&&![\"Egypt\",\"Saudi Arabia\"].includes(doc.company_country))"
   },
   {
    "fieldname": "intl_tax_setup_help",

@@ -6,40 +6,64 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "tab_break_overview",
-  "company_section",
+  "tab_basic_information",
+  "company_identity",
   "company_name",
   "abbr",
   "status",
-  "column_break_1",
-  "default_currency",
-  "country",
+  "company_name_ar",
+  "trade_name",
+  "legal_entity_type",
+  "cr_number",
+  "establishment_date",
+  "col_basic_1",
   "business_activity",
   "industry_sector",
-  "enable_branches",
-  "activity_isolation_section",
-  "strict_activity_menu_filtering",
+  "description",
+  "contact_details",
+  "phone",
+  "phone_2",
+  "col_contact_1",
+  "email",
+  "website",
+  "address_line",
+  "col_contact_2",
+  "city",
+  "state",
+  "zip_code",
+  "branding_logo",
+  "company_logo",
+  "logo_ar",
+  "col_brand_1",
+  "logo_en",
+  "brand_primary_color",
+  "brand_secondary_color",
+  "key_contacts",
+  "owner_name",
+  "gm_name",
+  "col_contacts_1",
+  "contact_person_name",
+  "contact_person_phone",
+  "contact_person_email",
+  "tab_organizational_struc",
+  "group_hierarchy",
+  "parent_company",
+  "note_90172497",
+  "activity_menu_isolation",
   "activity_isolation_note",
-  "tab_break_1",
-  "tax_section",
   "tax_id",
   "rin",
-  "column_break_omnexa_1",
-  "eta_branch_setup_note",
-  "tab_break_2",
-  "group_section",
-  "parent_company",
-  "tab_break_3",
-  "global_erp_section",
-  "global_erp_strict_workflow",
-  "global_erp_require_sales_order_on_sales_invoice",
-  "global_erp_require_delivery_note_on_stock_invoice",
-  "tab_break_4",
-  "ifrs_reporting_section",
-  "reporting_framework",
+  "tax_registration_number",
+  "tax_system",
+  "einvoicing_enabled",
+  "tab_finance_and_accounti",
+  "core_accounting",
+  "default_currency",
+  "country",
+  "col_fin_1",
   "fiscal_year_start_month",
-  "tab_break_5",
-  "ifrs_gl_defaults_section",
+  "reporting_framework",
+  "default_gl_accounts_ifrs",
   "default_petty_cash_gl",
   "default_bank_operating_gl",
   "default_receivable_gl",
@@ -61,12 +85,36 @@
   "default_cogs_gl",
   "default_opex_gl",
   "default_finance_cost_gl",
-  "tab_break_6",
+  "posting_rules",
+  "global_erp_strict_workflow",
+  "global_erp_require_sales_order_on_sales_invoice",
+  "global_erp_require_delivery_note_on_stock_invoice",
+  "tab_regional_settings",
+  "locale_formats",
+  "default_language",
+  "secondary_language",
+  "col_reg_1",
+  "timezone",
+  "date_format",
+  "number_format",
+  "calendar",
+  "fiscal_calendar",
+  "week_start",
+  "tab_general_system_setti",
+  "structure_switches",
+  "enable_branches",
+  "strict_activity_menu_filtering",
+  "external_audit",
   "external_reference",
-  "attachments_section",
   "supporting_attachment",
-  "company_logo",
-  "branding_section"
+  "tab_support_and_informat",
+  "support_contacts",
+  "support_email",
+  "support_phone",
+  "col_sup_1",
+  "support_url",
+  "system_info",
+  "note_76036574"
  ],
  "fields": [
   {
@@ -317,61 +365,36 @@
    "options": "<div class=\"text-muted small\">Set <b>Business Activity</b> above, then enable strict filtering to hide menus from other verticals (Healthcare, Hotel Assets, Trading, etc.). Platform apps (Accounting, HR, Fixed Assets core) remain available.</div>"
   },
   {
-   "fieldname": "tab_tax_and_e-invoicing",
-   "fieldtype": "Tab Break",
-   "label": "Tax & E-Invoicing"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Tax Registration",
-   "fieldname": "tax_registration"
-  },
-  {
    "fieldname": "tax_id",
    "fieldtype": "Data",
-   "label": "Tax ID"
+   "label": "Tax ID",
+   "hidden": 1
   },
   {
    "description": "Egypt taxpayer registration (ETA) when e-invoicing is enabled",
    "fieldname": "rin",
    "fieldtype": "Data",
-   "label": "RIN"
+   "label": "RIN",
+   "hidden": 1
   },
   {
    "fieldname": "tax_registration_number",
    "fieldtype": "Data",
-   "label": "Tax Registration Number"
-  },
-  {
-   "fieldname": "col_tax_1",
-   "fieldtype": "Column Break"
+   "label": "Tax Registration Number",
+   "hidden": 1
   },
   {
    "fieldname": "tax_system",
    "fieldtype": "Select",
    "label": "Tax System",
-   "options": "EG VAT\nSA VAT\nAE VAT\nDE VAT\nFR VAT\nOTHER"
+   "options": "EG VAT\nSA VAT\nAE VAT\nDE VAT\nFR VAT\nOTHER",
+   "hidden": 1
   },
   {
    "fieldname": "einvoicing_enabled",
    "fieldtype": "Check",
-   "label": "E-Invoicing Enabled"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "E-Invoice Setup",
-   "fieldname": "e_invoice_setup"
-  },
-  {
-   "fieldname": "eta_branch_setup_note",
-   "fieldtype": "HTML",
-   "label": "ETA setup",
-   "options": "<div class=\"text-muted small\">Configure e-Receipt and e-Invoice on each <b>Branch</b> → tab <b>Egypt ETA</b>. Company-level ETA profiles are no longer used.</div>"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_27925460",
-   "options": "<div class=\"text-muted small\">E-Receipt / E-Invoice credentials are configured per <b>Branch</b> (Egypt ETA, Saudi ZATCA, International tabs) — never duplicated at company level.</div>"
+   "label": "E-Invoicing Enabled",
+   "hidden": 1
   },
   {
    "fieldname": "tab_finance_and_accounti",
@@ -601,51 +624,6 @@
    "fieldname": "global_erp_require_delivery_note_on_stock_invoice",
    "fieldtype": "Check",
    "label": "Require Delivery Note for stock items (Sales Invoice)"
-  },
-  {
-   "fieldname": "tab_inventory_and_procur",
-   "fieldtype": "Tab Break",
-   "label": "Inventory & Procurement"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Scope Note",
-   "fieldname": "scope_note"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_33820090",
-   "options": "<div class=\"text-muted small\">Warehouse masters, UOM policies and procurement rules are managed per <b>Branch</b> and per <b>Activity</b> (Activity Setup Wizard / provision_activity_scope). The unified Chart of Accounts is shared — inventory accounts resolve via activity defaults → company defaults below.</div>"
-  },
-  {
-   "fieldname": "tab_sales_and_customers",
-   "fieldtype": "Tab Break",
-   "label": "Sales & Customers"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Scope Note",
-   "fieldname": "scope_note_2"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_16806264",
-   "options": "<div class=\"text-muted small\">Customer masters are tagged with <b>activity</b> and isolated per activity. Pricing, credit limits and POS settings live on Activity / Branch records and POS profiles.</div>"
-  },
-  {
-   "fieldname": "tab_projects",
-   "fieldtype": "Tab Break",
-   "label": "Projects"
-  },
-  {
-   "fieldtype": "Section Break",
-   "label": "Scope Note",
-   "fieldname": "scope_note_3"
-  },
-  {
-   "fieldtype": "HTML",
-   "fieldname": "note_16086569",
-   "options": "<div class=\"text-muted small\">Projects link to company + branch + activity. Budgets, cost centers and project GL defaults resolve through the activity/project dimension chain.</div>"
   },
   {
    "fieldname": "tab_regional_settings",

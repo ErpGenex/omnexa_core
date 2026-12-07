@@ -45,6 +45,7 @@ _APPS_WITHOUT_ERP_SUPPLEMENT = frozenset(
 	{
 		"omnexa_hr",
 		"omnexa_healthcare",
+		"omnexa_projects_pm",
 	}
 )
 
