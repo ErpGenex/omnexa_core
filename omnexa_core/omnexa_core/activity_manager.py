@@ -203,8 +203,89 @@ def _wh_code_for(branch: str, activity: str) -> str:
 	return f"{branch}-{activity}"[:60]
 
 
+# Warehouse types every activity scope gets under its group warehouse.
+_ACTIVITY_WH_TYPES = (
+	("RM", "Raw Material"),
+	("FG", "Finished Goods"),
+	("GN", "General"),
+)
+
+# Standard GL account set provisioned under the activity's ACT- COA root.
+# ``suffix`` → (account_class, purpose). INT-* powers inter-activity
+# settlements / borrowing between activities of the same company.
+_ACTIVITY_GL_SET = (
+	("REV", "Revenue", "Revenue"),
+	("COGS", "Expense", "Cost of Goods Sold"),
+	("EXP", "Expense", "Operating Expense"),
+	("INT-AR", "Asset", "Due from Other Activities"),
+	("INT-AP", "Liability", "Due to Other Activities"),
+)
+
+
 def _cc_name_for(branch: str, activity: str) -> str:
 	return f"{branch}-{activity}-CC"[:140]
+
+
+def _activity_coa_root(company: str, activity: str) -> str:
+	"""ACT-{code} Chart of Account root for the activity (any financial_mode)."""
+	code = frappe.db.get_value("Activity", activity, "activity_code") or activity
+	root_name = f"ACT-{code}"
+	existing = frappe.db.get_value(
+		"Chart of Account",
+		{"company": company, "account_name": root_name},
+		"name",
+	)
+	if existing:
+		return existing
+	parent = frappe.db.get_value(
+		"Chart of Account",
+		{"company": company, "parent_account": ["in", ("", None)]},
+		"name",
+		order_by="lft asc",
+	) or frappe.db.get_value(
+		"Chart of Account", {"company": company}, "name", order_by="lft asc"
+	)
+	act_en = frappe.db.get_value("Activity", activity, "activity_name_en") or activity
+	doc = frappe.get_doc({
+		"doctype": "Chart of Account",
+		"company": company,
+		"account_number": root_name,
+		"account_name": root_name,
+		"account_name_ar": frappe.db.get_value("Activity", activity, "activity_name_ar") or "",
+		"parent_account": parent,
+		"activity": activity,
+		"account_class": "Expense",
+		"description": f"Activity root for {act_en}",
+	})
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+def _ensure_activity_gl_accounts(company: str, activity: str, root_coa: str) -> list[str]:
+	"""Create the standard GL leaf accounts under the activity COA root."""
+	act_en = frappe.db.get_value("Activity", activity, "activity_name_en") or activity
+	code = frappe.db.get_value("Activity", activity, "activity_code") or activity
+	created = []
+	for suffix, acc_class, purpose in _ACTIVITY_GL_SET:
+		account_number = f"{code}-{suffix}"
+		if frappe.db.exists("GL Account", {"company": company, "account_number": account_number}):
+			continue
+		gl = frappe.get_doc({
+			"doctype": "GL Account",
+			"account_number": account_number,
+			"account_name": f"{act_en} {purpose}",
+			"account_name_ar": "",
+			"company": company,
+			"parent_account": root_coa,
+			"activity": activity,
+			"account_class": acc_class,
+			"account_label": f"{act_en} {purpose}",
+			"is_group": 0,
+		})
+		gl.flags.ignore_branch_access = True
+		gl.insert(ignore_permissions=True)
+		created.append(gl.name)
+	return created
 
 
 def isolation_coverage(activity: str, branch: str | None = None) -> dict:
@@ -256,9 +337,12 @@ def provision_activity_scope(
 	result["branch_activity"] = link
 
 	wh_code = _wh_code_for(branch, activity)
-	wh_name = f"{company}-{wh_code}"
-	if frappe.db.exists("Warehouse", wh_name):
-		result["created"]["warehouse"] = {"name": wh_name, "created": False}
+	group_name = f"{company}-{wh_code}"
+	if frappe.db.exists("Warehouse", group_name):
+		# Older provisions created a single leaf — promote it to a group.
+		if not frappe.db.get_value("Warehouse", group_name, "is_group"):
+			frappe.db.set_value("Warehouse", group_name, "is_group", 1)
+		result["created"]["warehouse_group"] = {"name": group_name, "created": False}
 	else:
 		wh = frappe.get_doc({
 			"doctype": "Warehouse",
@@ -271,16 +355,41 @@ def provision_activity_scope(
 				"Raw Material", "Finished Goods", "Transit", "Quarantine",
 				"Consignment", "General", "Other",
 			) else "General",
-			"is_group": 0,
+			"is_group": 1,
 		})
 		wh.flags.ignore_branch_access = True
 		wh.insert(ignore_permissions=True)
-		result["created"]["warehouse"] = {"name": wh.name, "created": True}
+		result["created"]["warehouse_group"] = {"name": wh.name, "created": True}
+
+	# Each activity scope gets its own warehouse set under the group.
+	children = []
+	for suffix, wtype in _ACTIVITY_WH_TYPES:
+		child_code = f"{wh_code}-{suffix}"[:60]
+		child_name = f"{company}-{child_code}"
+		if frappe.db.exists("Warehouse", child_name):
+			children.append({"name": child_name, "created": False})
+			continue
+		child = frappe.get_doc({
+			"doctype": "Warehouse",
+			"warehouse_name": child_code,
+			"warehouse_code": child_code,
+			"company": company,
+			"branch": branch,
+			"activity": activity,
+			"parent_warehouse": group_name,
+			"warehouse_type": wtype,
+			"is_group": 0,
+		})
+		child.flags.ignore_branch_access = True
+		child.insert(ignore_permissions=True)
+		children.append({"name": child.name, "created": True})
+	result["created"]["warehouses"] = children
 
 	if cint(create_cost_center):
 		cc_name = _cc_name_for(branch, activity)
-		if frappe.db.exists("Cost Center", cc_name):
-			result["created"]["cost_center"] = {"name": cc_name, "created": False}
+		cc_full = f"{company}-{cc_name}"
+		if frappe.db.exists("Cost Center", cc_full):
+			result["created"]["cost_center"] = {"name": cc_full, "created": False}
 		else:
 			cc = frappe.get_doc({
 				"doctype": "Cost Center",
@@ -293,6 +402,16 @@ def provision_activity_scope(
 			cc.flags.ignore_branch_access = True
 			cc.insert(ignore_permissions=True)
 			result["created"]["cost_center"] = {"name": cc.name, "created": True}
+
+	# Chart of Accounts: ACT-{code} root + standard GL account set.
+	if frappe.db.exists("DocType", "Chart of Account"):
+		try:
+			root_coa = _activity_coa_root(company, activity)
+			result["created"]["coa_root"] = root_coa
+			result["created"]["gl_accounts"] = _ensure_activity_gl_accounts(company, activity, root_coa)
+		except Exception as exc:  # COA apps may differ per deployment
+			frappe.log_error(f"activity scope COA provisioning failed: {exc}")
+			result["created"]["coa_error"] = str(exc)[:200]
 
 	result["coverage"] = isolation_coverage(activity, branch)
 	return result
