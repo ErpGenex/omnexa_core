@@ -92,6 +92,7 @@ def apply_company_branch_defaults(doc, method=None):
 		return
 
 	_apply_company_currency_default(doc)
+	_apply_activity_default(doc)
 
 
 @frappe.whitelist()
@@ -111,6 +112,81 @@ def get_navbar_form_defaults() -> dict:
 		"branch": branch,
 		"context": ctx,
 	}
+
+
+#: Link fields that can carry an owning project/contract, in priority order.
+_ACTIVITY_LINK_FIELDS = (
+	"project_contract", "project", "subcontract_work_order", "ipc_certificate",
+	"construction_change_order", "boq_item",
+)
+
+
+def _resolve_activity_from_links(doc) -> str | None:
+	"""Derive ``activity`` from the doc's project/contract/party links.
+
+	Walks up to two hops: doc → link DocType → its project/contract →
+	``Project.activity`` (or the linked party master's own ``activity``).
+	"""
+	try:
+		if not doc.meta.has_field("activity") or (doc.get("activity") or "").strip():
+			return None
+	except Exception:
+		return None
+
+	def _activity_of(doctype: str, name: str) -> str | None:
+		if not name or not frappe.db.exists(doctype, name):
+			return None
+		try:
+			if frappe.get_meta(doctype).has_field("activity"):
+				act = frappe.db.get_value(doctype, name, "activity")
+				if act:
+					return act
+		except Exception:
+			pass
+		# Transactional docs without their own activity: hop to project links.
+		for fld in ("project", "project_contract"):
+			try:
+				if frappe.get_meta(doctype).has_field(fld):
+					linked = frappe.db.get_value(doctype, name, fld)
+					if linked:
+						return _activity_of("Project Contract" if fld == "project_contract" else "Project", linked)
+			except Exception:
+				continue
+		return None
+
+	for fld in _ACTIVITY_LINK_FIELDS:
+		try:
+			if not doc.meta.has_field(fld):
+				continue
+		except Exception:
+			continue
+		linked = (doc.get(fld) or "").strip()
+		if not linked:
+			continue
+		# Map link field → target DocType via field options.
+		try:
+			options = next(
+				(f.options for f in doc.meta.fields if f.fieldname == fld), None)
+		except Exception:
+			options = None
+		if not options:
+			continue
+		act = _activity_of(options, linked)
+		if act:
+			return act
+	return None
+
+
+def _apply_activity_default(doc) -> None:
+	"""Auto-fill the ``activity`` dimension from linked project/party masters."""
+	try:
+		if not doc.meta.has_field("activity"):
+			return
+		if (doc.get("activity") or "").strip():
+			return
+		doc.activity = _resolve_activity_from_links(doc) or ""
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "activity default resolution failed")
 
 
 def _apply_company_currency_default(doc) -> None:

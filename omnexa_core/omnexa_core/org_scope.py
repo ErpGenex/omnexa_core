@@ -44,6 +44,9 @@ _SCOPE_EXEMPT_DOCTYPES = {
 	"Branch", "Company", "Activity", "Branch Activity", "Activity Manifest",
 	"DocType", "DocField", "Module Def", "Workspace", "Page", "Report",
 	"Role Template", "Access Change Log", "User Scope Assignment",
+	# Cross-activity reference/config data — no single owning activity.
+	"Regional Cost Factor", "Construction FIDIC Clause Reference",
+	"Construction User NPS",
 }
 
 

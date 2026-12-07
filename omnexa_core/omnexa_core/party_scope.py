@@ -220,10 +220,12 @@ def party_scope_allows_for_context(doctype: str | None, doc=None, user: str | No
 
 
 def party_scope_permission_query_conditions(doctype: str | None, user: str | None = None) -> str:
-	"""SQL fragment for list/report queries — hides scoped masters out of activity."""
+	"""SQL fragment for list/report queries — hides scoped masters out of activity.
+
+	Strict for every user including Administrator: the fixed company/branch
+	activity rule is absolute and cannot be escaped via the activity switcher.
+	"""
 	if not is_party_scoped_doctype(doctype):
-		return ""
-	if user in (None, "Administrator", "Guest") or _escape_scope_allows(user):
 		return ""
 	if party_scope_allows_for_context(doctype, user=user):
 		return ""
@@ -341,12 +343,8 @@ def _deny_message(doctype: str, activity: str) -> str:
 
 def has_permission(doc, ptype: str = "read", user: str | None = None) -> bool | None:
 	"""Frappe ``has_permission`` hook for the scoped party masters."""
-	if user in (None, "Administrator", "Guest"):
-		return None
 	doctype = getattr(doc, "doctype", None)
 	if not is_party_scoped_doctype(doctype):
-		return None
-	if _escape_scope_allows(user):
 		return None
 	activity = activity_for_context(doc, user)
 	if party_scope_allows_doctype(doctype, activity) or party_scope_allows_for_context(doctype, doc, user):
@@ -358,8 +356,6 @@ def validate_party_scope(doc, method=None) -> None:
 	"""``validate`` doc event — hard block on writes outside the party's activity."""
 	doctype = getattr(doc, "doctype", None)
 	if not is_party_scoped_doctype(doctype):
-		return
-	if _escape_scope_allows():
 		return
 	activity = activity_for_context(doc)
 	if not party_scope_allows_doctype(doctype, activity) and not party_scope_allows_for_context(doctype, doc):
