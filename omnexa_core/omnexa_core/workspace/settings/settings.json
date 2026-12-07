@@ -1,6 +1,27 @@
 {
- "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Settings\", \"col\": 12}}, {\"id\": \"omx-core-h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Settings</b></span>\", \"col\": 12}}, {\"id\": \"omx-core-c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance & e-invoice\", \"col\": 4}}, {\"id\": \"omx-core-c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Branch access\", \"col\": 4}}, {\"id\": \"settings-sec-0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Company &amp; organization</b></span>\", \"col\": 12}}, {\"id\": \"settings-sc-0-company\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Company\", \"col\": 4}}, {\"id\": \"settings-sc-0-branches\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branches\", \"col\": 4}}, {\"id\": \"settings-sc-0-activities\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activities\", \"col\": 4}}, {\"id\": \"settings-sc-0-global_defaults\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Global Defaults\", \"col\": 4}}, {\"id\": \"settings-sec-1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Chart of accounts &amp; numbering</b></span>\", \"col\": 12}}, {\"id\": \"settings-sc-1-coa_settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CoA Settings\", \"col\": 4}}, {\"id\": \"settings-sc-1-account_numbering\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Account Numbering\", \"col\": 4}}, {\"id\": \"settings-sc-1-chart_of_accounts\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Chart of Accounts\", \"col\": 4}}, {\"id\": \"settings-sc-1-fiscal_years\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fiscal Years\", \"col\": 4}}, {\"id\": \"settings-sec-2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Users &amp; access</b></span>\", \"col\": 12}}, {\"id\": \"settings-sc-2-users\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Users\", \"col\": 4}}, {\"id\": \"settings-sc-2-roles\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Roles\", \"col\": 4}}, {\"id\": \"settings-sc-2-user_permissions\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Permissions\", \"col\": 4}}, {\"id\": \"settings-sc-2-workflows\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workflows\", \"col\": 4}}, {\"id\": \"settings-sec-3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>System</b></span>\", \"col\": 12}}, {\"id\": \"settings-sc-3-system_settings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"System Settings\", \"col\": 4}}, {\"id\": \"settings-sc-3-activity_log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Log\", \"col\": 4}}, {\"id\": \"settings-sec-4\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Compliance &amp; e-invoice</b></span>\", \"col\": 12}}, {\"id\": \"settings-sc-4-tax_authority_profil\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Authority Profile\", \"col\": 4}}, {\"id\": \"settings-sc-4-e_invoice_signing_pr\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"E-Invoice Signing Profile\", \"col\": 4}}, {\"id\": \"settings-sc-4-e_invoice_submission\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"E-Invoice Submissions\", \"col\": 4}}, {\"id\": \"settings-sec-5\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Branch access</b></span>\", \"col\": 12}}, {\"id\": \"settings-sc-5-user_branch_access\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Branch Access\", \"col\": 4}}]",
+ "charts": [
+  {
+   "chart_name": "Settings \u00b7 Tax Rule Trend",
+   "label": "Settings \u00b7 Tax Rule Trend"
+  },
+  {
+   "chart_name": "Settings \u00b7 Customer Trend",
+   "label": "Settings \u00b7 Customer Trend"
+  },
+  {
+   "chart_name": "Settings \u00b7 Supplier Trend",
+   "label": "Settings \u00b7 Supplier Trend"
+  },
+  {
+   "chart_name": "Settings \u00b7 Item Trend",
+   "label": "Settings \u00b7 Item Trend"
+  },
+  {
+   "chart_name": "Settings \u00b7 Tax Rule Vol",
+   "label": "Settings \u00b7 Tax Rule Vol"
+  }
+ ],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Settings\", \"col\": 12}}, {\"id\": \"settings-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Settings \\u00b7 Enterprise setup</b></span>\", \"col\": 12}}, {\"id\": \"settings-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"settings-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Company\", \"col\": 4}}, {\"id\": \"settings-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branches\", \"col\": 4}}, {\"id\": \"settings-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activities\", \"col\": 4}}, {\"id\": \"sc-landscape-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dynamic Activities\", \"col\": 4}}, {\"id\": \"settings-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Global Defaults\", \"col\": 4}}, {\"id\": \"settings-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CoA Settings\", \"col\": 4}}, {\"id\": \"settings-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Account Numbering\", \"col\": 4}}, {\"id\": \"settings-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Chart of Accounts\", \"col\": 4}}, {\"id\": \"settings-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fiscal Years\", \"col\": 4}}, {\"id\": \"settings-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Users\", \"col\": 4}}, {\"id\": \"settings-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Roles\", \"col\": 4}}, {\"id\": \"settings-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Permissions\", \"col\": 4}}, {\"id\": \"settings-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workflows\", \"col\": 4}}, {\"id\": \"settings-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"System Settings\", \"col\": 4}}, {\"id\": \"settings-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Log\", \"col\": 4}}, {\"id\": \"settings-op14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Company Settings\", \"col\": 4}}, {\"id\": \"settings-op15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branches\", \"col\": 4}}, {\"id\": \"settings-op16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Taxes (Categories)\", \"col\": 4}}, {\"id\": \"settings-op17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Taxes (Rules & Rates)\", \"col\": 4}}, {\"id\": \"settings-op18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Chart of accounts\", \"col\": 4}}, {\"id\": \"settings-op19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fiscal years\", \"col\": 4}}, {\"id\": \"settings-op20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cost centers\", \"col\": 4}}, {\"id\": \"settings-op21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency exchange rates\", \"col\": 4}}, {\"id\": \"settings-op22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customers (AR master)\", \"col\": 4}}, {\"id\": \"settings-op23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Suppliers (AP master)\", \"col\": 4}}, {\"id\": \"settings-op24\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase approval rules\", \"col\": 4}}, {\"id\": \"settings-op25\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Items (product master)\", \"col\": 4}}, {\"id\": \"settings-op26\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warehouses\", \"col\": 4}}, {\"id\": \"settings-op27\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Units of measure\", \"col\": 4}}, {\"id\": \"settings-op28\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax authority profile\", \"col\": 4}}, {\"id\": \"settings-op29\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"E-Invoice Signing Profile\", \"col\": 4}}, {\"id\": \"settings-op30\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"E-Invoice Submissions\", \"col\": 4}}, {\"id\": \"settings-op31\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Users\", \"col\": 4}}, {\"id\": \"settings-op32\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Roles\", \"col\": 4}}, {\"id\": \"settings-op33\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User permissions\", \"col\": 4}}, {\"id\": \"settings-op34\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workflows\", \"col\": 4}}, {\"id\": \"settings-op35\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"System settings\", \"col\": 4}}, {\"id\": \"settings-op36\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity log\", \"col\": 4}}, {\"id\": \"settings-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"settings-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax configuration summary\", \"col\": 4}}, {\"id\": \"settings-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Configuration change summary\", \"col\": 4}}, {\"id\": \"settings-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User activity summary\", \"col\": 4}}, {\"id\": \"settings-rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access control summary\", \"col\": 4}}, {\"id\": \"settings-rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Audit trail summary\", \"col\": 4}}, {\"id\": \"settings-rp5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workflow execution summary\", \"col\": 4}}, {\"id\": \"settings-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"settings-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Companies\", \"col\": 4}}, {\"id\": \"settings-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Branches\", \"col\": 4}}, {\"id\": \"settings-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Tax categories\", \"col\": 4}}, {\"id\": \"settings-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Tax rules\", \"col\": 4}}, {\"id\": \"settings-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Customers\", \"col\": 4}}, {\"id\": \"settings-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Suppliers\", \"col\": 4}}, {\"id\": \"settings-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Items\", \"col\": 4}}, {\"id\": \"settings-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Warehouses\", \"col\": 4}}, {\"id\": \"settings-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Users\", \"col\": 4}}, {\"id\": \"settings-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}, {\"id\": \"settings-ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Settings \\u00b7 Tax Rule Trend\", \"col\": 4}}, {\"id\": \"settings-ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Settings \\u00b7 Customer Trend\", \"col\": 4}}, {\"id\": \"settings-ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Settings \\u00b7 Supplier Trend\", \"col\": 4}}, {\"id\": \"settings-ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Settings \\u00b7 Item Trend\", \"col\": 4}}, {\"id\": \"settings-ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Settings \\u00b7 Tax Rule Vol\", \"col\": 4}}]",
  "creation": "2026-07-20 03:54:13.742874",
  "custom_blocks": [],
  "docstatus": 0,
@@ -14,16 +35,367 @@
  "links": [
   {
    "hidden": 0,
+   "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "Compliance & e-invoice",
+   "label": "\ud83d\udcc1 Company & organization",
    "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
+   "icon": "es-line-filetype",
    "is_query_report": 0,
-   "label": "Tax Authority Profile",
+   "label": "Company",
+   "link_count": 0,
+   "link_to": "Company",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Branches",
+   "link_count": 0,
+   "link_to": "Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Activities",
+   "link_count": 0,
+   "link_to": "Activity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Global Defaults",
+   "link_count": 0,
+   "link_to": "Global Defaults",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-dashboard",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Chart of accounts & numbering",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "CoA Settings",
+   "link_count": 0,
+   "link_to": "CoA Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Account Numbering",
+   "link_count": 0,
+   "link_to": "CoA Numbering Segment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Chart of Accounts",
+   "link_count": 0,
+   "link_to": "GL Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Fiscal Years",
+   "link_count": 0,
+   "link_to": "Fiscal Year",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Users & access",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Users",
+   "link_count": 0,
+   "link_to": "User",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Roles",
+   "link_count": 0,
+   "link_to": "Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "User Permissions",
+   "link_count": 0,
+   "link_to": "User Permission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Workflows",
+   "link_count": 0,
+   "link_to": "Workflow",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcdc System",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "System Settings",
+   "link_count": 0,
+   "link_to": "System Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Activity Log",
+   "link_count": 0,
+   "link_to": "Activity Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\u2699\ufe0f Operations",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Company Settings",
+   "link_count": 0,
+   "link_to": "Company",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Branches",
+   "link_count": 0,
+   "link_to": "Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Taxes (Categories)",
+   "link_count": 0,
+   "link_to": "Tax Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Taxes (Rules & Rates)",
+   "link_count": 0,
+   "link_to": "Tax Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Chart of accounts",
+   "link_count": 0,
+   "link_to": "GL Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Fiscal years",
+   "link_count": 0,
+   "link_to": "Fiscal Year",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Cost centers",
+   "link_count": 0,
+   "link_to": "Cost Center",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Currency exchange rates",
+   "link_count": 0,
+   "link_to": "Currency Exchange Rate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Customers (AR master)",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Suppliers (AP master)",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Purchase approval rules",
+   "link_count": 0,
+   "link_to": "Purchase Approval Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Items (product master)",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Warehouses",
+   "link_count": 0,
+   "link_to": "Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Units of measure",
+   "link_count": 0,
+   "link_to": "UOM",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Tax authority profile",
    "link_count": 0,
    "link_to": "Tax Authority Profile",
    "link_type": "DocType",
@@ -32,8 +404,9 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-filetype",
    "is_query_report": 0,
-   "label": "Signing Profile",
+   "label": "E-Invoice Signing Profile",
    "link_count": 0,
    "link_to": "Signing Profile",
    "link_type": "DocType",
@@ -42,8 +415,9 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-filetype",
    "is_query_report": 0,
-   "label": "E-Document Submission",
+   "label": "E-Invoice Submissions",
    "link_count": 0,
    "link_to": "E-Document Submission",
    "link_type": "DocType",
@@ -52,28 +426,207 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-filetype",
    "is_query_report": 0,
-   "label": "Branch access",
+   "label": "Users",
    "link_count": 0,
+   "link_to": "User",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Roles",
+   "link_count": 0,
+   "link_to": "Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "User permissions",
+   "link_count": 0,
+   "link_to": "User Permission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Workflows",
+   "link_count": 0,
+   "link_to": "Workflow",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "System settings",
+   "link_count": 0,
+   "link_to": "System Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-filetype",
+   "is_query_report": 0,
+   "label": "Activity log",
+   "link_count": 0,
+   "link_to": "Activity Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Reports \u00b7 setup & compliance audit",
+   "link_count": 0,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
-   "label": "User Branch Access",
+   "icon": "es-line-reports",
+   "is_query_report": 1,
+   "label": "Tax configuration summary",
    "link_count": 0,
-   "link_to": "User Branch Access",
-   "link_type": "DocType",
+   "link_to": "Tax Configuration Summary",
+   "link_type": "Report",
    "onboard": 0,
+   "report_ref_doctype": "Tax Rule",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 1,
+   "label": "Configuration change summary",
+   "link_count": 0,
+   "link_to": "Configuration Change Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Version",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 1,
+   "label": "User activity summary",
+   "link_count": 0,
+   "link_to": "User Activity Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Activity Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 1,
+   "label": "Access control summary",
+   "link_count": 0,
+   "link_to": "Access Control Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "User Permission",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 1,
+   "label": "Audit trail summary",
+   "link_count": 0,
+   "link_to": "Audit Trail Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Version",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-reports",
+   "is_query_report": 1,
+   "label": "Workflow execution summary",
+   "link_count": 0,
+   "link_to": "Workflow Execution Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Workflow Action",
    "type": "Link"
   }
  ],
- "modified": "2026-12-05 21:59:09.257634",
+ "modified": "2026-12-07 23:02:05.616808",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Settings",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Companies",
+   "number_card_name": "Companies"
+  },
+  {
+   "label": "Branches",
+   "number_card_name": "Branches"
+  },
+  {
+   "label": "Tax categories",
+   "number_card_name": "Tax categories"
+  },
+  {
+   "label": "Tax rules",
+   "number_card_name": "Tax Rules"
+  },
+  {
+   "label": "Customers",
+   "number_card_name": "Customers"
+  },
+  {
+   "label": "Suppliers",
+   "number_card_name": "Suppliers"
+  },
+  {
+   "label": "Items",
+   "number_card_name": "Items"
+  },
+  {
+   "label": "Warehouses",
+   "number_card_name": "Warehouses"
+  },
+  {
+   "label": "Users",
+   "number_card_name": "Users"
+  },
+  {
+   "label": "Access Change Log",
+   "number_card_name": "Access Change Log"
+  },
+  {
+   "label": "Activity",
+   "number_card_name": "Activity"
+  },
+  {
+   "label": "Activity Field Visibility",
+   "number_card_name": "Activity Field Visibility"
+  }
+ ],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
@@ -83,7 +636,7 @@
  "sequence_id": 51.0,
  "shortcuts": [
   {
-   "color": "Blue",
+   "color": "Cyan",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Company",
@@ -99,7 +652,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Purple",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Activities",
@@ -107,7 +660,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Orange",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Global Defaults",
@@ -115,7 +668,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Green",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "CoA Settings",
@@ -123,7 +676,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Red",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Account Numbering",
@@ -131,7 +684,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Teal",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Chart of Accounts",
@@ -139,7 +692,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Pink",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Fiscal Years",
@@ -147,7 +700,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Cyan",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Users",
@@ -163,7 +716,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Purple",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "User Permissions",
@@ -171,7 +724,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Orange",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Workflows",
@@ -179,7 +732,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Green",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "System Settings",
@@ -187,7 +740,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Red",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Activity Log",
@@ -195,15 +748,127 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Teal",
    "doc_view": "List",
    "icon": "es-line-filetype",
-   "label": "Tax Authority Profile",
-   "link_to": "Tax Authority Profile",
+   "label": "Company Settings",
+   "link_to": "Company",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Branches",
+   "link_to": "Branch",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Taxes (Categories)",
+   "link_to": "Tax Category",
    "type": "DocType"
   },
   {
    "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Taxes (Rules & Rates)",
+   "link_to": "Tax Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Chart of accounts",
+   "link_to": "GL Account",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Fiscal years",
+   "link_to": "Fiscal Year",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Cost centers",
+   "link_to": "Cost Center",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Currency exchange rates",
+   "link_to": "Currency Exchange Rate",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Customers (AR master)",
+   "link_to": "Customer",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Suppliers (AP master)",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Purchase approval rules",
+   "link_to": "Purchase Approval Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Items (product master)",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Warehouses",
+   "link_to": "Warehouse",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Units of measure",
+   "link_to": "UOM",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Tax authority profile",
+   "link_to": "Tax Authority Profile",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "E-Invoice Signing Profile",
@@ -211,7 +876,7 @@
    "type": "DocType"
   },
   {
-   "color": "Blue",
+   "color": "Teal",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "E-Invoice Submissions",
@@ -219,12 +884,114 @@
    "type": "DocType"
   },
   {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Users",
+   "link_to": "User",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Roles",
+   "link_to": "Role",
+   "type": "DocType"
+  },
+  {
    "color": "Blue",
    "doc_view": "List",
    "icon": "es-line-filetype",
-   "label": "User Branch Access",
-   "link_to": "User Branch Access",
+   "label": "User permissions",
+   "link_to": "User Permission",
    "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Workflows",
+   "link_to": "Workflow",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "System settings",
+   "link_to": "System Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activity log",
+   "link_to": "Activity Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Tax configuration summary",
+   "link_to": "Tax Configuration Summary",
+   "report_ref_doctype": "Tax Rule",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Configuration change summary",
+   "link_to": "Configuration Change Summary",
+   "report_ref_doctype": "Version",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "User activity summary",
+   "link_to": "User Activity Summary",
+   "report_ref_doctype": "Activity Log",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Access control summary",
+   "link_to": "Access Control Summary",
+   "report_ref_doctype": "User Permission",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Audit trail summary",
+   "link_to": "Audit Trail Summary",
+   "report_ref_doctype": "Version",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Workflow execution summary",
+   "link_to": "Workflow Execution Summary",
+   "report_ref_doctype": "Workflow Action",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "icon": "es-line-graph",
+   "label": "Dynamic Activities",
+   "link_to": "activity-landscape",
+   "type": "Page"
   }
  ],
  "title": "Settings"
