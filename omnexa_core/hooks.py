@@ -274,6 +274,7 @@ for _bpe_dt in VERTICAL_BPE_DOCTYPES:
 # Party-master activity scoping: Patient → Healthcare only, Student → Education
 # only, everything else resolves to Customer (see omnexa_core.party_scope).
 has_permission = {
+	"Activity": "omnexa_core.omnexa_core.activity_scope.has_permission",
 	"Healthcare Patient": "omnexa_core.omnexa_core.party_scope.has_permission",
 	"Education Student": "omnexa_core.omnexa_core.party_scope.has_permission",
 	"Nursery Student": "omnexa_core.omnexa_core.party_scope.has_permission",
