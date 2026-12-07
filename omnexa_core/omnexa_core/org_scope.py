@@ -85,15 +85,41 @@ def user_scope_values(user: str | None, dimension: str) -> list[str] | None:
 	return sorted({r.value for r in active if r.value})
 
 
+def _selected_desk_activity() -> str | None:
+	"""Activity picked in the desk top-bar filter (company → branch → activity).
+
+	When set, it narrows every activity-scoped list/save to that single
+	activity — this is the data-level half of the isolation model.
+	"""
+	try:
+		from omnexa_core.omnexa_core.session_context import get_view_context
+
+		return (get_view_context().get("selected_activity") or "").strip() or None
+	except Exception:
+		return None
+
+
 def allowed_activities(user: str | None = None) -> list[str] | None:
 	"""Activities a user may touch.
 
 	Explicit ``User Scope Assignment`` rows win; otherwise derived from
-	Branch Activity links (None = unrestricted).
+	Branch Activity links (None = unrestricted). The desk top-bar activity
+	filter further narrows the result to the selected activity.
 	"""
 	explicit = user_scope_values(user, "activity")
 	if explicit is not None:
-		return explicit
+		allowed = explicit
+	else:
+		allowed = _derived_allowed_activities(user)
+	selected = _selected_desk_activity()
+	if selected:
+		if allowed is None:
+			return [selected]
+		return [a for a in allowed if a == selected] or []
+	return allowed
+
+
+def _derived_allowed_activities(user: str | None = None) -> list[str] | None:
 	user = user or frappe.session.user
 	if user in ("Administrator", "Guest") or user_can_access_all_branches(user):
 		return None

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import frappe
 from frappe import _
+from frappe.utils import cint
 
 
 def _require_write():
@@ -192,3 +193,106 @@ def bind_activity_workflow(
 	})
 	doc.insert(ignore_permissions=True)
 	return {"name": doc.name, "created": True}
+
+
+# ---------------------------------------------------------------------------
+# Activity isolation provisioning — dedicated masters per (branch, activity)
+# ---------------------------------------------------------------------------
+
+def _wh_code_for(branch: str, activity: str) -> str:
+	return f"{branch}-{activity}"[:60]
+
+
+def _cc_name_for(branch: str, activity: str) -> str:
+	return f"{branch}-{activity}-CC"[:140]
+
+
+def isolation_coverage(activity: str, branch: str | None = None) -> dict:
+	"""Count activity-tagged masters — shows how isolated the scope is."""
+	filters = {"activity": activity}
+	if branch:
+		filters["branch"] = branch
+	out = {}
+	for dt in ("Customer", "Supplier", "Employee", "Warehouse", "GL Account", "Cost Center"):
+		try:
+			out[dt] = frappe.db.count(dt, filters)
+		except Exception:
+			out[dt] = None
+	return out
+
+
+@frappe.whitelist(methods=["POST"])
+def provision_activity_scope(
+	activity: str,
+	branch: str,
+	company: str | None = None,
+	warehouse_type: str = "General",
+	create_cost_center: int | str = 0,
+) -> dict:
+	"""Idempotently provision the isolated scope for one activity on a branch.
+
+	Creates/ensures:
+	* ``Branch Activity`` link (activity ↔ branch, Active)
+	* a dedicated ``Warehouse`` tagged with the activity+branch
+	* optionally a dedicated ``Cost Center`` tagged likewise
+
+	Customers / suppliers / employees / GL accounts are tagged through their
+	native ``activity`` field by users or seeds — this helper reports current
+	coverage via ``isolation_coverage``.
+	"""
+	_require_write()
+	if not frappe.db.exists("Activity", activity):
+		frappe.throw(_("Activity {0} not found.").format(activity))
+	if not frappe.db.exists("Branch", branch):
+		frappe.throw(_("Branch {0} not found.").format(branch))
+	branch_company = frappe.db.get_value("Branch", branch, "company")
+	company = company or branch_company
+	if branch_company and company and company != branch_company:
+		frappe.throw(_("Branch {0} belongs to {1}, not {2}.").format(branch, branch_company, company))
+
+	result = {"activity": activity, "branch": branch, "company": company, "created": {}}
+
+	link = assign_activity_to_branch(activity, branch, company=company)
+	result["branch_activity"] = link
+
+	wh_code = _wh_code_for(branch, activity)
+	wh_name = f"{company}-{wh_code}"
+	if frappe.db.exists("Warehouse", wh_name):
+		result["created"]["warehouse"] = {"name": wh_name, "created": False}
+	else:
+		wh = frappe.get_doc({
+			"doctype": "Warehouse",
+			"warehouse_name": wh_code,
+			"warehouse_code": wh_code,
+			"company": company,
+			"branch": branch,
+			"activity": activity,
+			"warehouse_type": warehouse_type if warehouse_type in (
+				"Raw Material", "Finished Goods", "Transit", "Quarantine",
+				"Consignment", "General", "Other",
+			) else "General",
+			"is_group": 0,
+		})
+		wh.flags.ignore_branch_access = True
+		wh.insert(ignore_permissions=True)
+		result["created"]["warehouse"] = {"name": wh.name, "created": True}
+
+	if cint(create_cost_center):
+		cc_name = _cc_name_for(branch, activity)
+		if frappe.db.exists("Cost Center", cc_name):
+			result["created"]["cost_center"] = {"name": cc_name, "created": False}
+		else:
+			cc = frappe.get_doc({
+				"doctype": "Cost Center",
+				"cost_center_name": cc_name,
+				"company": company,
+				"branch": branch,
+				"activity": activity,
+				"is_group": 0,
+			})
+			cc.flags.ignore_branch_access = True
+			cc.insert(ignore_permissions=True)
+			result["created"]["cost_center"] = {"name": cc.name, "created": True}
+
+	result["coverage"] = isolation_coverage(activity, branch)
+	return result
