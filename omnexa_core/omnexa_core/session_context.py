@@ -207,18 +207,13 @@ def get_effective_company(user: str | None = None) -> str | None:
 
 
 def user_can_set_activity_menu_scope(user: str | None = None) -> bool:
-	"""Desk users may choose company-activity vs all-activities menu filtering."""
-	user = user or frappe.session.user
-	return bool(user and user != "Guest")
+	"""Menu filtering by activity is disabled — always False."""
+	return False
 
 
 def get_activity_menu_scope(user: str | None = None) -> str:
-	"""Menu filter mode: company = current company activity, all = every vertical."""
-	user = user or frappe.session.user
-	if not user_can_set_activity_menu_scope(user):
-		return "company"
-	value = (frappe.defaults.get_user_default(_ADMIN_ACTIVITY_SCOPE_KEY, user) or "company").strip().lower()
-	return value if value in ("company", "all") else "company"
+	"""Always ``all`` — side menus are not filtered by activity."""
+	return "all"
 
 
 def get_admin_activity_scope(user: str | None = None) -> str:
@@ -227,20 +222,8 @@ def get_admin_activity_scope(user: str | None = None) -> str:
 
 
 def set_activity_menu_scope(scope: str, user: str | None = None) -> str:
-	user = user or frappe.session.user
-	if not user_can_set_activity_menu_scope(user):
-		frappe.throw(_("Sign in to change activity menu scope."), frappe.PermissionError)
-	normalized = (scope or "company").strip().lower()
-	if normalized not in ("company", "all"):
-		frappe.throw(_("Activity menu scope must be company or all."))
-	frappe.defaults.set_user_default(_ADMIN_ACTIVITY_SCOPE_KEY, normalized, user)
-	try:
-		from omnexa_core.omnexa_core.app_visibility import clear_desk_visibility_cache
-
-		clear_desk_visibility_cache()
-	except Exception:
-		pass
-	return normalized
+	"""No-op — menu filtering is disabled; always returns ``all``."""
+	return "all"
 
 
 def set_admin_activity_scope(scope: str, user: str | None = None) -> str:

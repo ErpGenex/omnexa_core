@@ -167,7 +167,8 @@ def scope_pqc(doctype: str | None, user: str | None = None) -> str:
 	if not doctype or doctype in _SCOPE_EXEMPT_DOCTYPES:
 		return ""
 	user = user or frappe.session.user
-	if user in ("Administrator", "Guest"):
+	desk_activity = _selected_desk_activity()
+	if user in ("Administrator", "Guest") and not desk_activity:
 		return ""
 
 	scope = get_dimension_scope(user)
@@ -199,7 +200,8 @@ def validate_document_scope(doc, method=None, user: str | None = None) -> None:
 	doctype = getattr(doc, "doctype", None)
 	if not doctype or doctype in _SCOPE_EXEMPT_DOCTYPES:
 		return
-	if user in ("Administrator", "Guest"):
+	desk_activity = _selected_desk_activity()
+	if user in ("Administrator", "Guest") and not desk_activity:
 		return
 	if getattr(getattr(doc, "flags", None), "ignore_org_scope", False):
 		return

@@ -8,43 +8,6 @@
 		return (frappe.boot && frappe.boot.omnexa_filter_options) || {};
 	}
 
-	function activityFilterBoot() {
-		return (frappe.boot && frappe.boot.omnexa_activity_filter) || {};
-	}
-
-	function bindActivityScope($activityScope, active) {
-		$activityScope.removeClass("d-none").empty();
-		$activityScope.append(`<option value="company">${__("Company activity menus")}</option>`);
-		$activityScope.append(`<option value="all">${__("All activities")}</option>`);
-		const filter = activityFilterBoot();
-		$activityScope.val(active.activity_menu_scope || filter.activity_menu_scope || "company");
-	}
-
-	function wireActivityScopeChange($activityScope) {
-		$activityScope.off("change.omnexaActivityScope").on("change.omnexaActivityScope", function () {
-			const scope = $(this).val() || "company";
-			frappe.call({
-				method: "omnexa_core.omnexa_core.session_context.set_desk_activity_menu_scope",
-				type: "POST",
-				args: { scope },
-				freeze: true,
-				freeze_message: __("Updating activity menus…"),
-				callback(res) {
-					if (!res.exc && res.message) {
-						frappe.boot.omnexa_view_context = {
-							...(frappe.boot.omnexa_view_context || {}),
-							...res.message,
-						};
-						if (frappe.boot.omnexa_activity_filter) {
-							frappe.boot.omnexa_activity_filter.activity_menu_scope = res.message.activity_menu_scope;
-							frappe.boot.omnexa_activity_filter.active = res.message.activity_menu_scope === "company";
-						}
-						window.location.reload();
-					}
-				},
-			});
-		});
-	}
 
 	function mount() {
 		if (!window.frappe || frappe.session.user === "Guest") return;
@@ -59,7 +22,6 @@
 					<select class="form-control input-xs omnexa-ctx-company${switcher ? "" : " d-none"}" title="${__("Company")}"></select>
 					<select class="form-control input-xs omnexa-ctx-branch${switcher ? "" : " d-none"}" title="${__("Branch")}"></select>
 					<select class="form-control input-xs omnexa-ctx-activity d-none" title="${__("Activity")}"></select>
-					<select class="form-control input-xs omnexa-ctx-activity-scope d-none" title="${__("Activity menus")}"></select>
 				</div>
 			</li>
 		`);
@@ -77,7 +39,6 @@
 		const $company = $li.find(".omnexa-ctx-company");
 		const $branch = $li.find(".omnexa-ctx-branch");
 		const $activity = $li.find(".omnexa-ctx-activity");
-		const $activityScope = $li.find(".omnexa-ctx-activity-scope");
 		const branchesByCo = { ...(boot.branches_by_company || {}) };
 		const activitiesByScope = {};
 
@@ -214,8 +175,6 @@
 			Boolean(active.view_all_branches),
 			active
 		);
-		bindActivityScope($activityScope, active);
-		wireActivityScopeChange($activityScope);
 
 		if (switcher) {
 			$company.on("change", function () {
@@ -267,7 +226,6 @@
 						Boolean(current.view_all_branches),
 						current
 					);
-					bindActivityScope($activityScope, current);
 				},
 			});
 		}
