@@ -85,7 +85,7 @@ def user_scope_values(user: str | None, dimension: str) -> list[str] | None:
 	return sorted({r.value for r in active if r.value})
 
 
-def _selected_desk_activity() -> str | None:
+def _selected_desk_activity(user: str | None = None) -> str | None:
 	"""Activity picked in the desk top-bar filter (company → branch → activity).
 
 	When set, it narrows every activity-scoped list/save to that single
@@ -94,7 +94,7 @@ def _selected_desk_activity() -> str | None:
 	try:
 		from omnexa_core.omnexa_core.session_context import get_view_context
 
-		return (get_view_context().get("selected_activity") or "").strip() or None
+		return (get_view_context(user).get("selected_activity") or "").strip() or None
 	except Exception:
 		return None
 
@@ -111,7 +111,7 @@ def allowed_activities(user: str | None = None) -> list[str] | None:
 		allowed = explicit
 	else:
 		allowed = _derived_allowed_activities(user)
-	selected = _selected_desk_activity()
+	selected = _selected_desk_activity(user)
 	if selected:
 		if allowed is None:
 			return [selected]
@@ -167,7 +167,7 @@ def scope_pqc(doctype: str | None, user: str | None = None) -> str:
 	if not doctype or doctype in _SCOPE_EXEMPT_DOCTYPES:
 		return ""
 	user = user or frappe.session.user
-	desk_activity = _selected_desk_activity()
+	desk_activity = _selected_desk_activity(user)
 	if user in ("Administrator", "Guest") and not desk_activity:
 		return ""
 
@@ -200,7 +200,7 @@ def validate_document_scope(doc, method=None, user: str | None = None) -> None:
 	doctype = getattr(doc, "doctype", None)
 	if not doctype or doctype in _SCOPE_EXEMPT_DOCTYPES:
 		return
-	desk_activity = _selected_desk_activity()
+	desk_activity = _selected_desk_activity(user)
 	if user in ("Administrator", "Guest") and not desk_activity:
 		return
 	if getattr(getattr(doc, "flags", None), "ignore_org_scope", False):
