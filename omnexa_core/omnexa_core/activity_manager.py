@@ -47,7 +47,7 @@ def get_activity_landscape() -> dict:
 	dynamic_records = frappe.get_all(
 		"Activity",
 		filters={"is_system": 0},
-		fields=["name", "activity_code", "activity_name_en", "activity_name_ar", "sector", "status", "icon", "color"],
+		fields=["name", "activity_code", "activity_name_en", "activity_name_ar", "sector", "status", "icon", "color", "description", "sort_order"],
 	)
 	branch_links = frappe.get_all(
 		"Branch Activity",
@@ -77,11 +77,15 @@ def create_dynamic_activity(
 	icon: str | None = None,
 	color: str | None = None,
 	description: str | None = None,
+	status: str = "Active",
+	sort_order: int | str | None = None,
 ) -> dict:
 	"""Create a user-defined (dynamic) activity. is_system=0, no app binding."""
 	_require_write()
 	if not activity_name_en or not activity_name_en.strip():
 		frappe.throw(_("Activity name (EN) is required."), title=_("Validation"))
+	if status not in ("Planned", "Active", "Suspended", "Retired"):
+		frappe.throw(_("Invalid status {0}.").format(status), title=_("Validation"))
 
 	code = (activity_name_en.strip().lower().replace(" ", "_")[:40])
 	if frappe.db.exists("Activity", {"activity_code": code}):
@@ -95,12 +99,97 @@ def create_dynamic_activity(
 		"sector": sector or "",
 		"description": description or "",
 		"is_system": 0,
-		"status": "Active",
+		"status": status,
 		"icon": icon or "🧩",
 		"color": color or "#6c757d",
+		"sort_order": cint(sort_order) if sort_order is not None else 0,
 	})
 	doc.insert(ignore_permissions=True)
 	return {"name": doc.name, "activity_code": doc.activity_code, "is_system": 0}
+
+
+@frappe.whitelist(methods=["POST"])
+def update_dynamic_activity(
+	name: str,
+	activity_name_en: str | None = None,
+	activity_name_ar: str | None = None,
+	sector: str | None = None,
+	description: str | None = None,
+	icon: str | None = None,
+	color: str | None = None,
+	status: str | None = None,
+	sort_order: int | str | None = None,
+) -> dict:
+	"""Update a user-defined (dynamic) activity. System activities are read-only here."""
+	_require_write()
+	if not frappe.db.exists("Activity", name):
+		frappe.throw(_("Activity {0} not found.").format(name))
+	if frappe.db.get_value("Activity", name, "is_system"):
+		frappe.throw(_("Static/system activities cannot be edited here."), title=_("Not Allowed"))
+
+	doc = frappe.get_doc("Activity", name)
+	if activity_name_en is not None:
+		activity_name_en = activity_name_en.strip()
+		if not activity_name_en:
+			frappe.throw(_("Activity name (EN) is required."), title=_("Validation"))
+		doc.activity_name_en = activity_name_en
+	if activity_name_ar is not None:
+		doc.activity_name_ar = activity_name_ar.strip() or doc.activity_name_en
+	if sector is not None:
+		doc.sector = sector.strip()
+	if description is not None:
+		doc.description = description
+	if icon is not None:
+		doc.icon = icon
+	if color is not None:
+		doc.color = color
+	if status is not None:
+		if status not in ("Planned", "Active", "Suspended", "Retired"):
+			frappe.throw(_("Invalid status {0}.").format(status), title=_("Validation"))
+		doc.status = status
+	if sort_order is not None:
+		doc.sort_order = cint(sort_order)
+	doc.save(ignore_permissions=True)
+	return {"name": doc.name}
+
+
+@frappe.whitelist(methods=["POST"])
+def delete_dynamic_activity(name: str) -> dict:
+	"""Delete a dynamic activity — blocked while branch links or workflow
+	templates still reference it (unassign/unbind first)."""
+	_require_write()
+	if not frappe.db.exists("Activity", name):
+		frappe.throw(_("Activity {0} not found.").format(name))
+	if frappe.db.get_value("Activity", name, "is_system"):
+		frappe.throw(_("Static/system activities cannot be deleted here."), title=_("Not Allowed"))
+
+	links = frappe.get_all("Branch Activity", filters={"activity": name}, pluck="name")
+	if links:
+		frappe.throw(
+			_("Activity is assigned to {0} branch(es). Unassign them first.").format(len(links)),
+			title=_("In Use"),
+		)
+	templates = frappe.get_all("Activity Template", filters={"activity": name}, pluck="name") \
+		if frappe.db.exists("DocType", "Activity Template") else []
+	if templates:
+		frappe.throw(
+			_("Activity has {0} workflow template link(s). Unbind them first.").format(len(templates)),
+			title=_("In Use"),
+		)
+	doc = frappe.get_doc("Activity", name)
+	doc.delete()
+	return {"deleted": name}
+
+
+@frappe.whitelist(methods=["POST"])
+def unbind_activity_workflow(name: str) -> dict:
+	"""Remove an Activity Template ↔ Workflow Template binding."""
+	_require_write()
+	if not frappe.db.exists("Activity Template", name):
+		frappe.throw(_("Activity Template {0} not found.").format(name))
+	doc = frappe.get_doc("Activity Template", name)
+	doc.delete()
+	return {"deleted": name}
 
 
 @frappe.whitelist(methods=["POST"])
