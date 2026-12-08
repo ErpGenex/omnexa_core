@@ -264,22 +264,68 @@ frappe.provide("omnexa_core.unified_report");
 	}
 
 	/* ── orchestrator ───────────────────────────────────────────── */
+	var exempt_cache = {};
+	var exempt_pending = {};
+
+	function report_name_from_route() {
+		if (!frappe.route || !frappe.route.length) return "";
+		var r = frappe.route.join("/");
+		var m = r.match(/(?:query-report|view-report)\/([^/]+)/);
+		return m ? decodeURIComponent(m[1]) : "";
+	}
+
+	function is_exempt_module(module, ref_doctype) {
+		var hay = ((module || "") + " " + (ref_doctype || "")).toLowerCase();
+		return /health|patient|clinic|education|student|nursery|school|course/.test(hay);
+	}
+
+	function check_exemption(name, done) {
+		if (!name) return done(false);
+		if (name in exempt_cache) return done(exempt_cache[name]);
+		if (exempt_pending[name]) { exempt_pending[name].push(done); return; }
+		exempt_pending[name] = [done];
+		frappe.db.get_value("Report", name, ["module", "report_type", "ref_doctype"])
+			.then(function (r) {
+				var row = r && r.message;
+				var ex = !!(row && is_exempt_module(row.module, row.ref_doctype));
+				exempt_cache[name] = ex;
+				(exempt_pending[name] || []).forEach(function (f) { f(ex); });
+				delete exempt_pending[name];
+				if (ex) apply();
+			})
+			.catch(function () {
+				exempt_cache[name] = false;
+				(exempt_pending[name] || []).forEach(function (f) { f(false); });
+				delete exempt_pending[name];
+			});
+	}
+
 	function apply() {
 		if (!is_report_route()) {
 			document.body.classList.remove("unified-report-active");
+			document.body.classList.remove("egx-report-exempt");
 			return;
 		}
 		var page = page_container();
 		if (!page) return;
-		document.body.classList.add("unified-report-active");
-		inject_breadcrumbs(page);
-		enhance_page_header(page);
-		build_stats_panel(page);
-		var table = qs("table.data-table", page) || qs(".datatable table", page);
-		if (table) {
-			build_toolbar(table);
-			enhance_status_cells(table);
-		}
+		var report_name = report_name_from_route();
+		check_exemption(report_name, function (exempt) {
+			if (exempt) {
+				document.body.classList.remove("unified-report-active");
+				document.body.classList.add("egx-report-exempt");
+				return;
+			}
+			document.body.classList.remove("egx-report-exempt");
+			document.body.classList.add("unified-report-active");
+			inject_breadcrumbs(page);
+			enhance_page_header(page);
+			build_stats_panel(page);
+			var table = qs("table.data-table", page) || qs(".datatable table", page);
+			if (table) {
+				build_toolbar(table);
+				enhance_status_cells(table);
+			}
+		});
 	}
 
 	function schedule_apply() {
