@@ -895,3 +895,25 @@ body.unified-report-active .unified-stats-panel .stats-header {
 }
 body.unified-report-active .unified-stats-panel .stats-title { font-weight: 700; }
 body.unified-report-active .unified-stats-panel .stats-toggle { font-size: 13px; }
+
+/* clean print: hide chrome, keep title/filters/table */
+@media print {
+	body.unified-report-active .navbar,
+	body.unified-report-active .navbar-brand,
+	body.unified-report-active .page-head .page-actions,
+	body.unified-report-active .unified-table-toolbar,
+	body.unified-report-active .unified-breadcrumbs .separator,
+	body.unified-report-active .filter-section .btn,
+	body.unified-report-active .page-form .btn,
+	body.unified-report-active .pcc-row-actions,
+	body.unified-report-active .unified-stats-panel,
+	body.unified-report-active .layout-side-section,
+	body.unified-report-active .layout-side-panel {
+		display: none !important;
+	}
+	body.unified-report-active .page-main { max-width: 100% !important; padding: 0 !important; }
+	body.unified-report-active .datatable, body.unified-report-active .report-wrapper {
+		border: none !important;
+		overflow: visible !important;
+	}
+}

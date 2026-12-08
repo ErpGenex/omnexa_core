@@ -350,6 +350,12 @@ frappe.provide("omnexa_core.unified_report");
 			}
 			document.body.classList.remove("egx-report-exempt");
 			document.body.classList.add("unified-report-active");
+			Array.prototype.slice.call(document.body.classList).forEach(function (c) {
+				if (c.indexOf("egx-report-") === 0 && c !== "egx-report-exempt") document.body.classList.remove(c);
+			});
+			if (report_name) {
+				document.body.classList.add("egx-report-" + report_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+			}
 			inject_breadcrumbs(page);
 			enhance_page_header(page);
 			build_stats_panel(page);
