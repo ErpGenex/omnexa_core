@@ -49,11 +49,27 @@ omnexa_core.unified_report = {
 	}
 };
 
-// Global initialization for all reports
-$(document).on("app_ready", function() {
-	if (frappe.route.includes("query-report") || frappe.route.includes("view-report")) {
+function omnexa_is_report_route() {
+	if (!frappe.route || frappe.route.length === 0) {
+		return false;
+	}
+	const route_str = frappe.route.join("/");
+	return route_str.includes("query-report") || route_str.includes("view-report");
+}
+
+function omnexa_sync_report_layout_class() {
+	if (omnexa_is_report_route()) {
+		$("body").addClass("unified-report-active");
 		setTimeout(function() {
 			omnexa_core.unified_report.StatisticsPanel.init($(".unified-stats-panel"));
 		}, 500);
+	} else {
+		$("body").removeClass("unified-report-active");
 	}
-});
+}
+
+// Global initialization for all reports
+$(document).on("app_ready", omnexa_sync_report_layout_class);
+if (window.frappe && frappe.router && frappe.router.on) {
+	frappe.router.on("change", omnexa_sync_report_layout_class);
+}

@@ -505,3 +505,87 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ============================================================
+   Frappe DOM bridge — applies the unified report design to the
+   native Query/Script Report markup. Enabled by JS which adds
+   .unified-report-active to <body> on report routes.
+   ============================================================ */
+
+body.unified-report-active .page-head {
+	border-bottom: 2px solid var(--border-color, #e2e8f0);
+	padding-bottom: 12px;
+	margin-bottom: 16px;
+}
+
+body.unified-report-active .page-head .title-area h1,
+body.unified-report-active .page-head .title-text {
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--text-color, #1f2937);
+}
+
+body.unified-report-active .page-form,
+body.unified-report-active .filter-section,
+body.unified-report-active .standard-filter-section {
+	background: var(--fg-color, #f8fafc);
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 8px;
+	padding: 14px 16px;
+	margin-bottom: 16px;
+}
+
+body.unified-report-active .page-form .frappe-control,
+body.unified-report-active .filter-section .frappe-control {
+	margin-bottom: 10px;
+}
+
+body.unified-report-active .page-form .control-input,
+body.unified-report-active .filter-section .control-input,
+body.unified-report-active .page-form input,
+body.unified-report-active .page-form .awesomplete,
+body.unified-report-active .filter-section input,
+body.unified-report-active .filter-section .awesomplete {
+	border-radius: 6px;
+	border: 1px solid var(--border-color, #cbd5e1);
+	min-height: 34px;
+}
+
+body.unified-report-active .page-form .btn-primary,
+body.unified-report-active .filter-section .btn-primary,
+body.unified-report-active .page-form .btn-search,
+body.unified-report-active .filter-section .btn-search {
+	background: var(--primary, #2490ef);
+	border-radius: 6px;
+	font-weight: 500;
+}
+
+body.unified-report-active .report-summary,
+body.unified-report-active .report-widget,
+body.unified-report-active .datatable {
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+body.unified-report-active table.data-table thead th,
+body.unified-report-active .datatable .dt-header,
+body.unified-report-active .report-widget .dt-header {
+	background: var(--fg-color, #f1f5f9);
+	font-weight: 600;
+	border-bottom: 2px solid var(--border-color, #e2e8f0);
+}
+
+body.unified-report-active table.data-table tbody tr:hover {
+	background: var(--control-bg, #f8fafc);
+}
+
+body.unified-report-active .datatable .dt-header .dt-cell {
+	padding: 10px 12px;
+}
+
+body.unified-report-active .page-form .btn-reset,
+body.unified-report-active .filter-section .btn-reset,
+body.unified-report-active .btn-clear-filters {
+	border-radius: 6px;
+}
