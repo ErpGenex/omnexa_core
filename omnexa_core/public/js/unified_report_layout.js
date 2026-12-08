@@ -17,9 +17,9 @@ frappe.provide("omnexa_core.unified_report");
 	var debounce_timer = null;
 
 	function is_report_route() {
-		if (!frappe.route || !frappe.route.length) return false;
-		var r = frappe.route.join("/");
-		return r.indexOf("query-report") !== -1 || r.indexOf("view-report") !== -1;
+		// frappe.route is unreliable on this desk build — use the URL path.
+		var p = location.pathname || "";
+		return p.indexOf("/query-report/") !== -1 || p.indexOf("/view-report/") !== -1;
 	}
 
 	function page_container() {
@@ -282,9 +282,7 @@ frappe.provide("omnexa_core.unified_report");
 	var exempt_pending = {};
 
 	function report_name_from_route() {
-		if (!frappe.route || !frappe.route.length) return "";
-		var r = frappe.route.join("/");
-		var m = r.match(/(?:query-report|view-report)\/([^/]+)/);
+		var m = (location.pathname || "").match(/\/(?:query-report|view-report)\/([^/?#]+)/);
 		return m ? decodeURIComponent(m[1]) : "";
 	}
 
