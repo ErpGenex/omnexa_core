@@ -16,6 +16,8 @@
   "details_section",
   "description",
   "progress",
+  "planned_cost",
+  "actual_cost",
   "workflow_state",
   "col_proj_id1",
   "currency",
@@ -649,6 +651,20 @@
    "fieldtype": "HTML",
    "fieldname": "note_audit",
    "options": "<div class=\"text-muted small\">Created by {{ owner }} on {{ creation }}. Last modified by {{ modified_by }} on {{ modified }}. Full change history is in the timeline below this form; status transitions are logged by workflow.</div>"
+  },
+  {
+   "fieldname": "planned_cost",
+   "fieldtype": "Currency",
+   "label": "Planned Cost (Rollup)",
+   "read_only": 1,
+   "insert_after": "progress"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost (Rollup)",
+   "read_only": 1,
+   "insert_after": "planned_cost"
   }
  ],
  "grid_page_length": 50,
