@@ -29,7 +29,7 @@ def _is_link_search() -> bool:
 	return "search_link" in cmd
 
 
-def activity_list_pqc(user: str | None = None) -> str:
+def activity_list_pqc(user: str | None = None, doctype: str | None = None) -> str:
 	"""PQC fragment for the ``Activity`` DocType: dynamic activities only."""
 	if _is_link_search():
 		return ""
@@ -60,3 +60,84 @@ def has_permission(doc, ptype: str = "read", user: str | None = None, **_kwargs)
 	if user == "Administrator":
 		return None
 	return False
+
+
+# ---------------------------------------------------------------------------
+# Server-side write guard — static activities are settings-only
+# ---------------------------------------------------------------------------
+
+# DocTypes whose *purpose* is activity administration — they may legitimately
+# reference static (is_system=1) activities. Mirrors
+# ACTIVITY_PICKER_SKIP_DOCTYPES in desk_navbar_form_scope.js.
+ADMIN_ACTIVITY_DOCTYPES = frozenset({
+	"Activity",
+	"Branch Activity",
+	"Activity Manifest",
+	"Activity Template",
+	"Activity Field Visibility",
+	"Role Template Activity",
+	"Workflow Template",
+})
+
+_FIELD_CACHE: dict[str, list[str]] = {}
+
+
+def _activity_link_fields(doctype: str) -> list[str]:
+	"""Fieldnames on ``doctype`` that Link to ``Activity`` (cached)."""
+	if doctype in _FIELD_CACHE:
+		return _FIELD_CACHE[doctype]
+	fields = []
+	try:
+		for df in frappe.get_meta(doctype).fields:
+			if df.fieldtype == "Link" and df.options == "Activity":
+				fields.append(df.fieldname)
+	except Exception:
+		pass
+	_FIELD_CACHE[doctype] = fields
+	return fields
+
+
+def _is_system_activity(name: str | None) -> bool:
+	if not name:
+		return False
+	try:
+		return bool(frappe.db.get_value("Activity", name, "is_system"))
+	except Exception:
+		return False
+
+
+def _check_doc_activity_fields(doctype: str, name: str | None, getter) -> None:
+	for fieldname in _activity_link_fields(doctype):
+		value = getter(fieldname)
+		if not value or not _is_system_activity(value):
+			continue
+		# Legacy records keep their stored value untouched — only block when the
+		# field is being (re)assigned to a static activity.
+		old = frappe.db.get_value(doctype, name, fieldname) if name else None
+		if old == value:
+			continue
+		frappe.throw(
+			_("Static/system activities can only be used in Company/Branch settings. "
+			  "Please select a dynamic activity instead."),
+			title=_("Invalid Activity"),
+		)
+
+
+def validate_activity_fields(doc, method: str | None = None) -> None:
+	"""``doc_events['*']['validate']`` — reject static activities on operational
+	documents (main doc + child-table rows). Whitelisted admin doctypes and
+	install/migrate/patch flows are exempt."""
+	if _provisioning_context() or doc is None:
+		return
+	if getattr(doc, "doctype", None) in ADMIN_ACTIVITY_DOCTYPES:
+		return
+
+	_check_doc_activity_fields(doc.doctype, getattr(doc, "name", None), doc.get)
+
+	meta = frappe.get_meta(doc.doctype)
+	for table_df in meta.get_table_fields():
+		rows = doc.get(table_df.fieldname) or []
+		for row in rows:
+			_check_doc_activity_fields(
+				row.doctype, getattr(row, "name", None), row.get
+			)

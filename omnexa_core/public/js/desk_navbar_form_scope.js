@@ -216,6 +216,7 @@
 		"Branch Activity",
 		"Activity Manifest",
 		"Activity Template",
+		"Activity Field Visibility",
 		"Role Template Activity",
 		"Workflow Template",
 	]);

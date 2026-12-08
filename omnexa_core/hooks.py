@@ -70,7 +70,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/sell_pos_quick_action.js?v=20261206",
 	"/assets/omnexa_core/js/company_branch_link_filters.js?v=20261206",
 	"/assets/omnexa_core/js/omnexa_view_scope.js?v=20261209b",
-	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261209b",
+	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261212",
 	"/assets/omnexa_core/js/activity_field_visibility.js?v=20261208",
 	"/assets/omnexa_core/js/query_report_date_range_defaults.js?v=20261206",
 	"/assets/omnexa_core/js/query_report_ux_enhancements.js?v=20261206",
@@ -251,8 +251,23 @@ elif doc_events["*"]["before_validate"] != "omnexa_core.omnexa_core.user_context
 		doc_events["*"]["before_validate"],
 	]
 
+# Static/system activities (is_system=1) express apps — they are settings-only.
+# Block them from operational document saves outside activity admin screens.
+_ACTIVITY_VALIDATE = "omnexa_core.omnexa_core.static_activity_guard.validate_activity_fields"
+if "validate" not in doc_events["*"]:
+	doc_events["*"]["validate"] = _ACTIVITY_VALIDATE
+elif isinstance(doc_events["*"]["validate"], list):
+	if _ACTIVITY_VALIDATE not in doc_events["*"]["validate"]:
+		doc_events["*"]["validate"].append(_ACTIVITY_VALIDATE)
+elif doc_events["*"]["validate"] != _ACTIVITY_VALIDATE:
+	doc_events["*"]["validate"] = [doc_events["*"]["validate"], _ACTIVITY_VALIDATE]
+
 permission_query_conditions = {
-	"*": "omnexa_core.omnexa_core.permissions.global_branch_permission_query_conditions"
+	"*": "omnexa_core.omnexa_core.permissions.global_branch_permission_query_conditions",
+	# Hide static/system activities from lists/reports/search — Link-field
+	# searches stay unfiltered so Company/Branch settings can still pick them
+	# (see static_activity_guard._is_link_search).
+	"Activity": "omnexa_core.omnexa_core.static_activity_guard.activity_list_pqc",
 	}
 
 _event_overlay_doctypes = [

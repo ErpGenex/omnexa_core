@@ -55,3 +55,4 @@ omnexa_core.patches.infer_master_activities
 omnexa_core.patches.fix_company_branch_language_values
 omnexa_core.patches.hide_duplicate_group_workspaces
 omnexa_core.patches.hide_duplicate_rich_workspaces
+omnexa_core.patches.flag_app_bound_activities_as_system

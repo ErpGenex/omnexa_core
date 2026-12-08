@@ -82,6 +82,10 @@ def _activity_allowed_for_scope(activity: str, company: str | None, branch: str 
 	"""True when ``activity`` is actively assigned to the current scope."""
 	if not activity or not frappe.db.exists("Activity", activity):
 		return False
+	# Static/system activities (is_system=1) express apps — they belong to
+	# Company/Branch settings only, never to operational filters.
+	if frappe.db.get_value("Activity", activity, "is_system"):
+		return False
 	filters = {"activity": activity, "status": "Active"}
 	if branch and branch != VIEW_ALL_BRANCHES:
 		filters["branch"] = branch
@@ -95,8 +99,8 @@ def _activity_allowed_for_scope(activity: str, company: str | None, branch: str 
 def _activities_for_scope(branch: str | None = None, company: str | None = None) -> list[dict]:
 	"""Active activities assigned to a branch (or to any branch of the company).
 
-	Returns dynamic + system activities linked through ``Branch Activity`` —
-	this is the "activity inside the branch" layer of the desk filter.
+	Returns dynamic activities (``is_system=0``) linked through ``Branch
+	Activity`` — static/system activities stay inside Company/Branch settings.
 	"""
 	branch = (branch or "").strip()
 	company = (company or "").strip()
@@ -117,9 +121,11 @@ def _activities_for_scope(branch: str | None = None, company: str | None = None)
 	activities = sorted({r.activity for r in rows if r.activity})
 	if not activities:
 		return []
+	# Only dynamic activities (is_system=0) are user-facing filters —
+	# static activities express apps and stay inside Company/Branch settings.
 	out = frappe.get_all(
 		"Activity",
-		filters={"name": ["in", activities], "status": "Active"},
+		filters={"name": ["in", activities], "status": "Active", "is_system": 0},
 		fields=["name", "activity_code", "activity_name_en", "activity_name_ar", "is_system"],
 		order_by="activity_name_en asc",
 	)

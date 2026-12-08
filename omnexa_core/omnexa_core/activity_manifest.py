@@ -68,9 +68,16 @@ def _upsert_activity(data: dict, app_slug: str) -> str | None:
 			if val and not doc.get(key):
 				doc.set(key, val)
 				changed = True
+		# Manifest-synced activities are app-bound → static/system. They express
+		# installed apps and must stay out of dynamic pickers/filters.
+		if not doc.is_system:
+			doc.is_system = 1
+			changed = True
 		if changed:
 			doc.save(ignore_permissions=True)
 	else:
+		# App-bound activity seeded from an app manifest → static/system.
+		values["is_system"] = 1
 		doc = frappe.get_doc({"doctype": "Activity", "activity_code": code, **values})
 		doc.insert(ignore_permissions=True)
 	return code
