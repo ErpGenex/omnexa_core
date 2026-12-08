@@ -170,11 +170,9 @@ omnexa_core.unified_org_context = {
 };
 
 function omnexa_is_report_route() {
-	if (!frappe.route || frappe.route.length === 0) {
-		return false;
-	}
-	const route_str = frappe.route.join("/");
-	return route_str.includes("query-report") || route_str.includes("view-report");
+	// frappe.route is unreliable on this desk build — use the URL path.
+	var p = location.pathname || "";
+	return p.indexOf("/query-report/") !== -1 || p.indexOf("/view-report/") !== -1;
 }
 
 function omnexa_init_report_filters() {

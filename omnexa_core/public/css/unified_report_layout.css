@@ -874,3 +874,24 @@ body.egx-report-exempt .unified-stats-panel,
 body.egx-report-exempt .unified-table-toolbar {
 	display: none !important;
 }
+
+/* statistics accordion — smooth expand/collapse, collapsed by default */
+body.unified-report-active .unified-stats-panel .stats-content {
+	display: block !important;
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height .28s ease, padding .28s ease;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+body.unified-report-active .unified-stats-panel.open .stats-content {
+	max-height: 4000px;
+	padding-top: 16px !important;
+	padding-bottom: 20px !important;
+}
+body.unified-report-active .unified-stats-panel .stats-header {
+	cursor: pointer;
+	user-select: none;
+}
+body.unified-report-active .unified-stats-panel .stats-title { font-weight: 700; }
+body.unified-report-active .unified-stats-panel .stats-toggle { font-size: 13px; }

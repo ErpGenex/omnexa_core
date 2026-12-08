@@ -98,8 +98,8 @@ app_include_js = [
 	"/assets/omnexa_core/js/socketio_site_fix.js?v=20261206",
 	"/assets/omnexa_core/js/retail_product_manager.js?v=20261206",
 	"/assets/omnexa_core/js/portal_loader.js?v=20261206",
-	"/assets/omnexa_core/js/unified_report_layout.js?v=20261212c",
-	"/assets/omnexa_core/js/unified_org_context_filters.js?v=20261208b",
+	"/assets/omnexa_core/js/unified_report_layout.js?v=20261212e",
+	"/assets/omnexa_core/js/unified_org_context_filters.js?v=20261212a",
 	"/assets/omnexa_core/js/unified_org_context_filters_test.js?v=20261208",
 ]
 

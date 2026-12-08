@@ -75,17 +75,40 @@ frappe.provide("omnexa_core.unified_report");
 	}
 
 	/* ── 3. Collapsible statistics panel ────────────────────────── */
+	function find_grid(page) {
+		var t = qs("table.data-table", page) || qs(".datatable table", page);
+		if (t) return { type: "table", el: t };
+		var d = qs(".datatable", page) || qs(".dt", page);
+		if (d && qs(".dt-row", d)) return { type: "div", el: d };
+		return null;
+	}
+
+	function grid_headers(grid) {
+		return grid.type === "table" ? qsa("thead th", grid.el) : qsa(".dt-cell--header", grid.el);
+	}
+
+	function grid_body_rows(grid) {
+		if (grid.type === "table") return qsa("tbody tr", grid.el);
+		return qsa(".dt-row", grid.el).filter(function (tr) {
+			return !tr.classList.contains("dt-row-header") && !tr.hasAttribute("data-is-header");
+		});
+	}
+
+	function grid_cells(grid, row) {
+		return grid.type === "table" ? qsa("td", row) : qsa(".dt-cell", row);
+	}
+
 	function compute_stats() {
-		var table = qs("table.data-table");
 		var stats = { rows: 0, statuses: {} };
-		if (!table) return stats;
-		var head_cells = qsa("thead th", table);
+		var grid = find_grid(page_container());
+		if (!grid) return stats;
+		var head_cells = grid_headers(grid);
 		var status_idx = -1;
 		head_cells.forEach(function (th, i) {
-			if (/status|state|stage|priority/i.test(th.textContent)) status_idx = i;
+			if (status_idx < 0 && /status|state|stage|priority/i.test(th.textContent)) status_idx = i;
 		});
-		qsa("tbody tr", table).forEach(function (tr) {
-			var tds = qsa("td", tr);
+		grid_body_rows(grid).forEach(function (tr) {
+			var tds = grid_cells(grid, tr);
 			if (!tds.length) return;
 			stats.rows += 1;
 			if (status_idx >= 0 && tds[status_idx]) {
@@ -119,9 +142,9 @@ frappe.provide("omnexa_core.unified_report");
 			panel.innerHTML =
 				'<div class="stats-header">' +
 				'<div class="stats-header-left">' +
-				'<span class="stats-icon fa fa-chevron-right"></span>' +
+				'<span class="stats-icon fa fa-bar-chart"></span>' +
 				'<span class="stats-title">' + esc(__("Statistics")) + '</span>' +
-				'<span class="stats-description">' + esc(__("Auto-computed from the current result set")) + '</span>' +
+				'<span class="stats-description">' + esc(__("Click to view statistics and charts")) + '</span>' +
 				'</div>' +
 				'<div class="stats-toggle"><i class="fa fa-chevron-down"></i></div>' +
 				'</div>' +
@@ -130,19 +153,10 @@ frappe.provide("omnexa_core.unified_report");
 			existing = panel;
 			var toggle = qs(".stats-header", panel);
 			toggle.addEventListener("click", function () {
-				var content = qs(".stats-content", panel);
-				var icon = qs(".stats-icon", panel);
-				if (content.style.display === "none") {
-					content.style.display = "";
-					icon.classList.remove("fa-chevron-right");
-					icon.classList.add("fa-chevron-down");
-				} else {
-					content.style.display = "none";
-					icon.classList.remove("fa-chevron-down");
-					icon.classList.add("fa-chevron-right");
-				}
+				var open = panel.classList.toggle("open");
+				var arrow = qs(".stats-toggle i", panel);
+				if (arrow) arrow.className = "fa " + (open ? "fa-chevron-up" : "fa-chevron-down");
 			});
-			qs(".stats-content", panel).style.display = "none";
 		}
 		qs(".unified-kpi-grid", existing).innerHTML = cards;
 	}
@@ -172,11 +186,11 @@ frappe.provide("omnexa_core.unified_report");
 		return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 	}
 
-	function export_csv(table) {
-		var head = qsa("thead th", table).map(function (th) { return th.textContent.trim(); });
+	function export_csv(grid) {
+		var head = grid_headers(grid).map(function (th) { return th.textContent.trim(); });
 		var lines = [head.map(csv_escape).join(",")];
-		qsa("tbody tr", table).forEach(function (tr) {
-			var cells = qsa("td", tr).map(function (td) { return csv_escape(td.textContent.trim()); });
+		grid_body_rows(grid).forEach(function (tr) {
+			var cells = grid_cells(grid, tr).map(function (td) { return csv_escape(td.textContent.trim()); });
 			if (cells.length) lines.push(cells.join(","));
 		});
 		var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
@@ -188,8 +202,8 @@ frappe.provide("omnexa_core.unified_report");
 		URL.revokeObjectURL(a.href);
 	}
 
-	function build_column_menu(table, menu) {
-		var head = qsa("thead th", table);
+	function build_column_menu(grid, menu) {
+		var head = grid_headers(grid);
 		menu.innerHTML = head.map(function (th, i) {
 			var label = th.textContent.trim() || ("#" + (i + 1));
 			return '<label class="unified-col-item"><input type="checkbox" data-col="' + i + '" checked> ' + esc(label) + "</label>";
@@ -198,21 +212,28 @@ frappe.provide("omnexa_core.unified_report");
 			cb.addEventListener("change", function () {
 				var idx = parseInt(cb.getAttribute("data-col"), 10);
 				var show = cb.checked;
-				qsa("thead tr", table).forEach(function (tr) {
-					var ths = qsa("th", tr);
-					if (ths[idx]) ths[idx].style.display = show ? "" : "none";
-				});
-				qsa("tbody tr", table).forEach(function (tr) {
-					var tds = qsa("td", tr);
-					if (tds[idx]) tds[idx].style.display = show ? "" : "none";
-				});
+				if (grid.type === "table") {
+					qsa("thead tr", grid.el).forEach(function (tr) {
+						var ths = qsa("th", tr);
+						if (ths[idx]) ths[idx].style.display = show ? "" : "none";
+					});
+					qsa("tbody tr", grid.el).forEach(function (tr) {
+						var tds = qsa("td", tr);
+						if (tds[idx]) tds[idx].style.display = show ? "" : "none";
+					});
+				} else {
+					qsa(".dt-row", grid.el).forEach(function (tr) {
+						var cells = qsa(".dt-cell", tr);
+						if (cells[idx]) cells[idx].style.display = show ? "" : "none";
+					});
+				}
 			});
 		});
 	}
 
-	function build_toolbar(table) {
-		var wrap = table_wrapper(table);
-		if (!wrap || wrap.parentNode.querySelector(":scope > .unified-table-toolbar")) return;
+	function build_toolbar(grid) {
+		var host = grid.type === "div" ? (grid.el.closest(".report-widget") || grid.el) : table_wrapper(grid.el);
+		if (!host || host.parentNode.querySelector(":scope > .unified-table-toolbar")) return;
 		var bar = document.createElement("div");
 		bar.className = "unified-table-toolbar";
 		bar.innerHTML =
@@ -225,11 +246,11 @@ frappe.provide("omnexa_core.unified_report");
 			'<button type="button" class="btn-tool unified-export-csv"><i class="fa fa-download"></i> ' + esc(__("Export CSV")) + "</button>" +
 			'<button type="button" class="btn-tool unified-print"><i class="fa fa-print"></i> ' + esc(__("Print")) + "</button>" +
 			"</div>";
-		wrap.parentNode.insertBefore(bar, wrap);
+		host.parentNode.insertBefore(bar, host);
 
 		var count = qs(".toolbar-count", bar);
 		function update_count() {
-			if (count) count.textContent = qsa("tbody tr", table).length + " " + __("rows");
+			if (count) count.textContent = grid_body_rows(grid).length + " " + __("rows");
 		}
 		update_count();
 
@@ -239,12 +260,12 @@ frappe.provide("omnexa_core.unified_report");
 			e.stopPropagation();
 			var open = menu.style.display !== "none";
 			menu.style.display = open ? "none" : "";
-			if (!open) build_column_menu(table, menu);
+			if (!open) build_column_menu(grid, menu);
 		});
 		document.addEventListener("click", function (e) {
 			if (!bar.contains(e.target)) menu.style.display = "none";
 		});
-		qs(".unified-export-csv", bar).addEventListener("click", function () { export_csv(table); });
+		qs(".unified-export-csv", bar).addEventListener("click", function () { export_csv(grid); });
 		qs(".unified-print", bar).addEventListener("click", function () { window.print(); });
 	}
 
@@ -256,15 +277,15 @@ frappe.provide("omnexa_core.unified_report");
 		"closed": "submitted", "open": "planning", "pending": "draft"
 	};
 
-	function enhance_status_cells(table) {
-		var head = qsa("thead th", table);
+	function enhance_status_cells(grid) {
+		var head = grid_headers(grid);
 		var idxs = [];
 		head.forEach(function (th, i) {
 			if (/status|state|stage|priority/i.test(th.textContent)) idxs.push(i);
 		});
 		if (!idxs.length) return;
-		qsa("tbody tr", table).forEach(function (tr) {
-			var tds = qsa("td", tr);
+		grid_body_rows(grid).forEach(function (tr) {
+			var tds = grid_cells(grid, tr);
 			idxs.forEach(function (i) {
 				var td = tds[i];
 				if (!td || td.querySelector(".unified-status-badge")) return;
@@ -333,10 +354,10 @@ frappe.provide("omnexa_core.unified_report");
 			enhance_page_header(page);
 			build_stats_panel(page);
 			relocate_report_widgets(page);
-			var table = qs("table.data-table", page) || qs(".datatable table", page);
-			if (table) {
-				build_toolbar(table);
-				enhance_status_cells(table);
+			var grid = find_grid(page);
+			if (grid) {
+				build_toolbar(grid);
+				enhance_status_cells(grid);
 			}
 		});
 	}
