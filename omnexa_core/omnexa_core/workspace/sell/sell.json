@@ -1,24 +1,24 @@
 {
  "charts": [
   {
-   "chart_name": "Sell \u00b7 Sales Quotation Trend",
-   "label": "Sell \u00b7 Sales Quotation Trend"
+   "chart_name": "Sell · Sales Quotation Trend",
+   "label": "Sell · Sales Quotation Trend"
   },
   {
-   "chart_name": "Sell \u00b7 Sales Order Trend",
-   "label": "Sell \u00b7 Sales Order Trend"
+   "chart_name": "Sell · Sales Order Trend",
+   "label": "Sell · Sales Order Trend"
   },
   {
-   "chart_name": "Sell \u00b7 Delivery Note Trend",
-   "label": "Sell \u00b7 Delivery Note Trend"
+   "chart_name": "Sell · Delivery Note Trend",
+   "label": "Sell · Delivery Note Trend"
   },
   {
-   "chart_name": "Sell \u00b7 Sales Invoice Trend",
-   "label": "Sell \u00b7 Sales Invoice Trend"
+   "chart_name": "Sell · Sales Invoice Trend",
+   "label": "Sell · Sales Invoice Trend"
   },
   {
-   "chart_name": "Sell \u00b7 Sales Quotation Vol",
-   "label": "Sell \u00b7 Sales Quotation Vol"
+   "chart_name": "Sell · Sales Quotation Vol",
+   "label": "Sell · Sales Quotation Vol"
   }
  ],
  "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Sell\", \"col\": 12}}, {\"id\": \"sell-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Sell</b></span>\", \"col\": 12}}, {\"id\": \"sell-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"sell-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Retail POS\", \"col\": 4}}, {\"id\": \"sell-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Settings\", \"col\": 4}}, {\"id\": \"sell-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Item & pricing (master)\", \"col\": 4}}, {\"id\": \"sell-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leads Management\", \"col\": 4}}, {\"id\": \"sell-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Opportunities\", \"col\": 4}}, {\"id\": \"sell-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotations\", \"col\": 4}}, {\"id\": \"sell-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Orders\", \"col\": 4}}, {\"id\": \"sell-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Deliveries\", \"col\": 4}}, {\"id\": \"sell-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Invoices\", \"col\": 4}}, {\"id\": \"sell-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Credit Notes\", \"col\": 4}}, {\"id\": \"sell-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Management\", \"col\": 4}}, {\"id\": \"sell-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"sell-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency Exchange Rate\", \"col\": 4}}, {\"id\": \"sell-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CRM Activity\", \"col\": 4}}, {\"id\": \"sell-op14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CRM Campaign\", \"col\": 4}}, {\"id\": \"sell-op15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Entry\", \"col\": 4}}, {\"id\": \"sell-op16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Counter sales (Sales Invoice)\", \"col\": 4}}, {\"id\": \"sell-op17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warehouse\", \"col\": 4}}, {\"id\": \"sell-op18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock transfer requests\", \"col\": 4}}, {\"id\": \"sell-op19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Entry\", \"col\": 4}}, {\"id\": \"sell-op20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ETA E-Receipt Console\", \"col\": 4}}, {\"id\": \"sell-op21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"E Invoice Submission\", \"col\": 4}}, {\"id\": \"sell-op22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"E-Document Submission\", \"col\": 4}}, {\"id\": \"sell-op23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Authority Profile\", \"col\": 4}}, {\"id\": \"sell-op24\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Signing Profile\", \"col\": 4}}, {\"id\": \"sell-op25\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Import\", \"col\": 4}}, {\"id\": \"sell-op26\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Retail POS\", \"col\": 4}}, {\"id\": \"sell-op27\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sell Settings\", \"col\": 4}}, {\"id\": \"sell-op28\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"sell-op29\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency Exchange Rate\", \"col\": 4}}, {\"id\": \"sell-op30\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer\", \"col\": 4}}, {\"id\": \"sell-op31\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Quotation\", \"col\": 4}}, {\"id\": \"sell-op32\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Order\", \"col\": 4}}, {\"id\": \"sell-op33\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Note\", \"col\": 4}}, {\"id\": \"sell-op34\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Invoice\", \"col\": 4}}, {\"id\": \"sell-op35\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Entry\", \"col\": 4}}, {\"id\": \"sell-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"sell-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Performance Report\", \"col\": 4}}, {\"id\": \"sell-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales by Customer\", \"col\": 4}}, {\"id\": \"sell-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales by Product\", \"col\": 4}}, {\"id\": \"sell-rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales by Region\", \"col\": 4}}, {\"id\": \"sell-rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pipeline Conversion Report\", \"col\": 4}}, {\"id\": \"sell-rp5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Revenue Analysis Report\", \"col\": 4}}, {\"id\": \"sell-rp6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Register\", \"col\": 4}}, {\"id\": \"sell-rp7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Register\", \"col\": 4}}, {\"id\": \"sell-rp8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales by Customer\", \"col\": 4}}, {\"id\": \"sell-rp9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pipeline Funnel\", \"col\": 4}}, {\"id\": \"sell-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"sell-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Customers\", \"col\": 4}}, {\"id\": \"sell-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales quotations\", \"col\": 4}}, {\"id\": \"sell-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales orders\", \"col\": 4}}, {\"id\": \"sell-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Delivery notes\", \"col\": 4}}, {\"id\": \"sell-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales invoices\", \"col\": 4}}, {\"id\": \"sell-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Credit notes (returns)\", \"col\": 4}}, {\"id\": \"sell-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Payment entries\", \"col\": 4}}, {\"id\": \"sell-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pipeline opportunities\", \"col\": 4}}, {\"id\": \"sell-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"sell-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}, {\"id\": \"sell-ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sell \\u00b7 Sales Quotation Trend\", \"col\": 4}}, {\"id\": \"sell-ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sell \\u00b7 Sales Order Trend\", \"col\": 4}}, {\"id\": \"sell-ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sell \\u00b7 Delivery Note Trend\", \"col\": 4}}, {\"id\": \"sell-ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sell \\u00b7 Sales Invoice Trend\", \"col\": 4}}, {\"id\": \"sell-ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sell \\u00b7 Sales Quotation Vol\", \"col\": 4}}]",
@@ -37,7 +37,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\u2699\ufe0f Operations",
+   "label": "⚙️ Operations",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -168,7 +168,7 @@
    "hidden": 0,
    "icon": "es-line-reports",
    "is_query_report": 0,
-   "label": "\ud83d\udcc8 Local Sales Reports",
+   "label": "📈 Local Sales Reports",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -250,7 +250,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83e\uddfe Domain setup (tax \u00b7 FX)",
+   "label": "🧾 Domain setup (tax · FX)",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -282,7 +282,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\uded2 CRM & campaigns (supporting)",
+   "label": "🛒 CRM & campaigns (supporting)",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -314,7 +314,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcb0 Payments \u00b7 counter sales",
+   "label": "💰 Payments · counter sales",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -346,7 +346,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcdc Logistics & fulfillment",
+   "label": "📜 Logistics & fulfillment",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -389,7 +389,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcc1 E-Invoicing & e-receipt",
+   "label": "📁 E-Invoicing & e-receipt",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -454,7 +454,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\udcc1 Data & imports",
+   "label": "📁 Data & imports",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -475,7 +475,7 @@
    "hidden": 0,
    "icon": "es-line-reports",
    "is_query_report": 0,
-   "label": "\ud83d\udcc8 Additional sales reports",
+   "label": "📈 Additional sales reports",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -497,7 +497,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "\ud83d\uded2 Field sales (optional)",
+   "label": "🛒 Field sales (optional)",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -771,14 +771,6 @@
    "type": "DocType"
   },
   {
-   "color": "Teal",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Counter sales (Sales Invoice)",
-   "link_to": "Sales Invoice",
-   "type": "DocType"
-  },
-  {
    "color": "Pink",
    "doc_view": "List",
    "icon": "es-line-filetype",
@@ -860,117 +852,10 @@
    "type": "Report"
   },
   {
-   "color": "Blue",
-   "doc_view": "",
-   "icon": "es-line-filetype",
-   "label": "Retail POS",
-   "link_to": "retail-pos",
-   "type": "Page"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Sell Settings",
-   "link_to": "Omnexa Sales Settings",
-   "type": "DocType"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Tax Rule",
-   "link_to": "Tax Rule",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Currency Exchange Rate",
-   "link_to": "Currency Exchange Rate",
-   "type": "DocType"
-  },
-  {
-   "color": "Red",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Customer",
-   "link_to": "Customer",
-   "type": "DocType"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Sales Quotation",
-   "link_to": "Sales Quotation",
-   "type": "DocType"
-  },
-  {
-   "color": "Pink",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Sales Order",
-   "link_to": "Sales Order",
-   "type": "DocType"
-  },
-  {
-   "color": "Cyan",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Delivery Note",
-   "link_to": "Delivery Note",
-   "type": "DocType"
-  },
-  {
-   "color": "Blue",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Sales Invoice",
-   "link_to": "Sales Invoice",
-   "type": "DocType"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "List",
-   "icon": "es-line-filetype",
-   "label": "Payment Entry",
-   "link_to": "Payment Entry",
-   "type": "DocType"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "",
-   "icon": "es-line-reports",
-   "label": "Sales Register",
-   "link_to": "Sales Register",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Green",
-   "doc_view": "",
-   "icon": "es-line-reports",
-   "label": "Sales by Customer",
-   "link_to": "Sales by Customer",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Red",
-   "doc_view": "",
-   "icon": "es-line-reports",
-   "label": "Pipeline Funnel",
-   "link_to": "Pipeline Funnel",
-   "report_ref_doctype": "Pipeline Opportunity",
-   "type": "Report"
-  },
-  {
    "color": "Teal",
    "doc_view": "",
    "icon": "es-line-link",
-   "label": "Accounting \u2014 global financials",
+   "label": "Accounting — global financials",
    "type": "URL",
    "url": "/app/accounting"
   }
