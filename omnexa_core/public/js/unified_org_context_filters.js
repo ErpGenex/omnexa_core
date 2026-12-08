@@ -19,35 +19,45 @@ omnexa_core.unified_org_context = {
 	 */
 	setup_cascading_filters: function() {
 		const self = this;
-		
-		// Wait for filters to render
-		setTimeout(function() {
+		let attempts = 0;
+
+		// Poll until the report filter controls are rendered (they mount async).
+		const try_setup = function() {
+			attempts += 1;
 			const company_field = self.get_filter_field("company");
 			const branch_field = self.get_filter_field("branch");
 			const activity_field = self.get_filter_field("activity");
 
 			if (!company_field || !branch_field || !activity_field) {
-				console.log("Not all org context filters found, skipping dynamic setup");
+				if (attempts < 30) {
+					setTimeout(try_setup, 400);
+				}
 				return;
 			}
+
+			// Avoid double-binding when init runs again on the same DOM.
+			if (company_field.data("omnexa-cascade-bound")) {
+				return;
+			}
+			company_field.data("omnexa-cascade-bound", true);
 
 			// Company change → filter Branch
 			$(company_field).on("change", function() {
 				const company = $(this).val();
 				self.filter_branches(company, branch_field);
 				// Clear branch and activity when company changes
-				$(branch_field).val("");
-				$(activity_field).val("");
+				$(branch_field).val("").trigger("change");
+				$(activity_field).val("").trigger("change");
 			});
 
 			// Branch change → filter Activity
 			$(branch_field).on("change", function() {
 				const branch = $(this).val();
 				const company = $(company_field).val();
-				const viewAll = $(branch_field).val() === "__ALL__";
-				self.filter_activities(company, branch, viewAll, activity_field);
+				const viewAll = branch === "__ALL__";
+				self.filter_activities(company, branch, viewAll || !branch, activity_field);
 				// Clear activity when branch changes
-				$(activity_field).val("");
+				$(activity_field).val("").trigger("change");
 			});
 
 			// Activity validation before report runs
@@ -72,7 +82,9 @@ omnexa_core.unified_org_context = {
 			}
 
 			console.log("Dynamic org context filters initialized");
-		}, 1000);
+		};
+
+		try_setup();
 	},
 
 	/**
@@ -157,14 +169,25 @@ omnexa_core.unified_org_context = {
 	}
 };
 
-// Auto-initialize on query report pages
-$(document).on("app_ready", function() {
-	if (frappe.route && frappe.route.length > 0) {
-		const route_str = frappe.route.join("/");
-		if (route_str.includes("query-report") || route_str.includes("view-report")) {
-			setTimeout(function() {
-				omnexa_core.unified_org_context.init();
-			}, 1500);
-		}
+function omnexa_is_report_route() {
+	if (!frappe.route || frappe.route.length === 0) {
+		return false;
 	}
-});
+	const route_str = frappe.route.join("/");
+	return route_str.includes("query-report") || route_str.includes("view-report");
+}
+
+function omnexa_init_report_filters() {
+	if (omnexa_is_report_route()) {
+		setTimeout(function() {
+			omnexa_core.unified_org_context.init();
+		}, 800);
+	}
+}
+
+// Auto-initialize on query report pages — app_ready covers first load,
+// router change covers in-app navigation between reports.
+$(document).on("app_ready", omnexa_init_report_filters);
+if (window.frappe && frappe.router && frappe.router.on) {
+	frappe.router.on("change", omnexa_init_report_filters);
+}
