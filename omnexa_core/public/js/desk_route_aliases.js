@@ -13,6 +13,10 @@
 		"education-&-healthcare": "education",
 		// "Specialized Services" group workspace -> canonical Services workspace
 		"specialized-services": "services",
+		// Sparse legacy workspace duplicates -> rich canonical workspaces
+		"maintenance": "maintenance-core",
+		"real-estate-development": "re-development",
+		"real-estate-sales": "re-marketing",
 	};
 
 	function apply() {
