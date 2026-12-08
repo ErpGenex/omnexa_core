@@ -53,3 +53,4 @@ omnexa_core.patches.add_activity_column_indexes
 omnexa_core.patches.backfill_activity_dimension
 omnexa_core.patches.infer_master_activities
 omnexa_core.patches.fix_company_branch_language_values
+omnexa_core.patches.hide_duplicate_group_workspaces
