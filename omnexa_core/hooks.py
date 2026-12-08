@@ -250,6 +250,26 @@ elif doc_events["*"]["before_validate"] != "omnexa_core.omnexa_core.user_context
 		doc_events["*"]["before_validate"],
 	]
 
+# Automatic document coding — every empty ``code``/``*_code`` field gets a
+# per-DocType series value (before_insert so autoname=field:code works too).
+_AUTO_CODE = "omnexa_core.omnexa_core.document_coding.assign_document_codes"
+
+
+def _append_doc_event(event: str, handler: str) -> None:
+	current = doc_events["*"].get(event)
+	if isinstance(current, list):
+		if handler not in current:
+			current.append(handler)
+	elif current:
+		if current != handler:
+			doc_events["*"][event] = [current, handler]
+	else:
+		doc_events["*"][event] = handler
+
+
+_append_doc_event("before_validate", _AUTO_CODE)
+_append_doc_event("before_insert", _AUTO_CODE)
+
 # Static/system activities (is_system=1) express apps — they are settings-only.
 # Block them from operational document saves outside activity admin screens.
 _ACTIVITY_VALIDATE = "omnexa_core.omnexa_core.static_activity_guard.validate_activity_fields"
