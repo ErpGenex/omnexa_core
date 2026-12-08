@@ -102,6 +102,9 @@ omnexa_core.unified_org_context = {
 				if (r.message) {
 					// Store allowed branches in data attribute
 					branch_field.data("allowed-branches", r.message.map(b => b.name));
+					
+					// Update Link field options if it's a standard Frappe Link widget
+					self.update_link_field_options(branch_field, "Branch", r.message.map(b => b.name));
 				}
 			}
 		});
@@ -130,11 +133,38 @@ omnexa_core.unified_org_context = {
 					// Store allowed activities in data attribute
 					const activity_names = r.message.map(a => a.name);
 					activity_field.data("allowed-activities", activity_names);
+					
+					// Update Link field options if it's a standard Frappe Link widget
+					self.update_link_field_options(activity_field, "Activity", activity_names);
 				} else {
 					activity_field.data("allowed-activities", []);
 				}
 			}
 		});
+	},
+
+	/**
+	 * Update Link field options (for Frappe Link widgets)
+	 * @param {jQuery} field - Field element
+	 * @param {string} doctype - Target doctype
+	 * @param {Array} allowed_values - Array of allowed values
+	 */
+	update_link_field_options: function(field, doctype, allowed_values) {
+		// For Frappe Link fields, we need to intercept the autocomplete search
+		// This is a simplified approach - full implementation would require Frappe control API
+		// For now, we'll just store the allowed values for validation
+		field.data("allowed-values", allowed_values);
+		field.data("target-doctype", doctype);
+		
+		// If it's a standard select element, update options
+		const select = field.find("select");
+		if (select.length > 0) {
+			select.empty();
+			select.append(`<option value="">${__("Select")} ${__(doctype)}</option>`);
+			allowed_values.forEach(val => {
+				select.append(`<option value="${val}">${val}</option>`);
+			});
+		}
 	},
 
 	/**
