@@ -78,6 +78,9 @@ def _single_branch_activity(branch: str | None, company: str | None) -> str | No
 	if company:
 		filters["company"] = company
 	rows = frappe.get_all("Branch Activity", filters=filters, pluck="activity", distinct=True)
+	# Static activities (is_system=1) express apps, not operational scopes —
+	# they can never become a document's activity.
+	rows = [a for a in rows if a and not frappe.db.get_value("Activity", a, "is_system")]
 	return rows[0] if len(rows) == 1 else None
 
 
@@ -103,6 +106,11 @@ def _check_master_link(doc, fieldname: str, value: str, doctype: str | None = No
 		return
 	expected = expected_activity if expected_activity is not None else doc.get("activity")
 	master_activity = _master_activity(target_dt, value)
+	# A master tagged with a *static* activity (is_system=1) carries app/sector
+	# semantics, not an operational scope — it cannot contradict a document's
+	# dynamic activity.
+	if master_activity and frappe.db.get_value("Activity", master_activity, "is_system"):
+		return
 	if master_activity and master_activity != expected:
 		frappe.throw(
 			_("{0} {1} belongs to activity {2}, not {3}.").format(
@@ -117,6 +125,8 @@ def _check_warehouse(value: str, doc, role: str) -> None:
 	if not value:
 		return
 	wh_activity = _master_activity("Warehouse", value)
+	if wh_activity and frappe.db.get_value("Activity", wh_activity, "is_system"):
+		wh_activity = None
 	if not wh_activity or wh_activity == doc.get("activity"):
 		return
 	purpose = doc.get("purpose") or ""
@@ -213,6 +223,8 @@ def validate_activity_coherence(doc, method=None) -> None:
 			elif f in ("account", "income_account", "expense_account", "cogs_account"):
 				effective = row_activity or activity
 				acct_activity = _master_activity("GL Account", value)
+				if acct_activity and frappe.db.get_value("Activity", acct_activity, "is_system"):
+					acct_activity = None
 				if acct_activity and acct_activity != effective:
 					frappe.throw(
 						_("Account {0} belongs to activity {1}, not {2}.").format(value, acct_activity, effective),
