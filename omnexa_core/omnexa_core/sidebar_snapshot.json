@@ -499,7 +499,7 @@
    "label": "Education & Healthcare",
    "module": "Omnexa Core",
    "parent_page": "",
-   "public": 1,
+   "public": 0,
    "roles": [],
    "sequence_id": 7.0,
    "title": "Education & Healthcare"
@@ -907,7 +907,7 @@
    "label": "Human Resources",
    "module": "Omnexa Core",
    "parent_page": "",
-   "public": 1,
+   "public": 0,
    "roles": [],
    "sequence_id": 10.0,
    "title": "Human Resources"
@@ -1416,7 +1416,7 @@
    "label": "Specialized Services",
    "module": "Omnexa Core",
    "parent_page": "",
-   "public": 1,
+   "public": 0,
    "roles": [],
    "sequence_id": 8.0,
    "title": "Specialized Services"
