@@ -8,7 +8,11 @@ import json
 import frappe
 
 from omnexa_core.omnexa_core.branch_access import get_default_branch, get_default_company
-from omnexa_core.omnexa_core.session_context import get_effective_company, get_view_context
+from omnexa_core.omnexa_core.session_context import (
+	apply_activity_filter_to_report,
+	get_effective_company,
+	get_view_context,
+)
 
 
 def _merge_navbar_scope_into_report_filters(filters: dict) -> dict:
@@ -63,6 +67,10 @@ def auto_apply_company_branch_report_filters():
 		filters = {}
 
 	filters = _merge_navbar_scope_into_report_filters(filters)
+
+	# Apply session activity context (top-bar dynamic activity) when the report
+	# declares an Activity filter and none was passed explicitly.
+	filters = apply_activity_filter_to_report(filters)
 
 	# Align with desk defaults: bounded date window defaults to Today when unset.
 	td = frappe.utils.today()
