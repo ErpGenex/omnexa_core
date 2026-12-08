@@ -350,6 +350,32 @@ def get_activities_for_branch(branch: str | None = None, company: str | None = N
 	return _activities_for_scope(branch=branch, company=company)
 
 
+@frappe.whitelist()
+def search_activities_for_link(
+	company: str | None = None, branch: str | None = None, txt: str | None = None
+) -> list[dict]:
+	"""Link-field search for Activity filters, scoped to company/branch.
+
+	Returns ``[{value, description}]`` so it can be used as a Link control
+	``get_query`` ``query`` method inside reports.
+	"""
+	if not user_can_access_all_branches():
+		company = get_default_company() or company
+		if branch:
+			branch_company = frappe.db.get_value("Branch", branch, "company")
+			if company and branch_company and branch_company != company:
+				return []
+	rows = _activities_for_scope(branch=branch, company=company)
+	needle = (txt or "").strip().lower()
+	out = []
+	for r in rows:
+		label = r.get("activity_name_en") or r.get("name")
+		if needle and needle not in (r.get("name") or "").lower() and needle not in (label or "").lower():
+			continue
+		out.append({"value": r["name"], "description": label})
+	return out
+
+
 @frappe.whitelist(methods=["POST"])
 def set_desk_activity(activity: str | None = None) -> dict:
 	"""Persist the desk activity filter for the current company/branch scope."""
