@@ -7,6 +7,30 @@
  "doctype": "Report",
  "filters": [
   {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
    "fieldname": "hours",
    "fieldtype": "Int",
    "label": "Hours",
@@ -17,7 +41,7 @@
  "idx": 0,
  "is_standard": "Yes",
  "letterhead": null,
- "modified": "2026-04-27 00:25:00.000000",
+ "modified": "2026-12-08 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Event Pipeline Health",
