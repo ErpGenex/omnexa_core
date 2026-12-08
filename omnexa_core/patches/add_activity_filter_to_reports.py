@@ -6,8 +6,11 @@ import frappe
 
 def execute():
 	"""Add Activity filter to all reports that have Company/Branch filters"""
-	reports = frappe.get_all("Report", filters={"report_type": ["in", ["Script Report", "Query Report"]}, 
-									fields=["name", "filters"])
+	reports = frappe.get_all(
+		"Report",
+		filters={"report_type": ["in", ["Script Report", "Query Report"]]},
+		fields=["name", "filters"],
+	)
 	
 	updated_count = 0
 	for report in reports:
