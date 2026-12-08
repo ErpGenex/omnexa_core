@@ -52,6 +52,12 @@
 				sectorParents.has(wsName) &&
 				(def.sidebar_label === itemTitle || def.label_full === itemTitle)
 			) {
+				// Don't hijack a different workspace that merely shares the sector's
+				// short label (e.g. workspace "HR" vs sector parent "Human Resources").
+				const ws = window.frappe && frappe.workspaces && frappe.workspaces[frappe.router.slug(itemTitle)];
+				if (ws && ws.title === itemTitle && frappe.router.slug(wsName) !== frappe.router.slug(itemTitle)) {
+					continue;
+				}
 				return { def, sectorKey: wsName };
 			}
 		}
