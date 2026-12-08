@@ -518,15 +518,15 @@
   },
   {
    "fieldname": "default_language",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Default Language",
-   "options": "English\nالعربية"
+   "options": "Language"
   },
   {
    "fieldname": "secondary_language",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Secondary Language",
-   "options": "English\nالعربية"
+   "options": "Language"
   },
   {
    "fieldname": "col_br_loc1",
