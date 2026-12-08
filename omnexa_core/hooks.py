@@ -100,6 +100,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/portal_loader.js?v=20261206",
 	"/assets/omnexa_core/js/unified_report_layout.js?v=20261208",
 	"/assets/omnexa_core/js/unified_org_context_filters.js?v=20261208",
+	"/assets/omnexa_core/js/unified_org_context_filters_test.js?v=20261208",
 ]
 
 # Fallback logo URL if Navbar Settings has no app_logo value.
