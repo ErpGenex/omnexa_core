@@ -11,6 +11,8 @@
 		"human-resources": "hr",
 		// "Education & Healthcare" group workspace -> canonical Education workspace
 		"education-&-healthcare": "education",
+		// "Specialized Services" group workspace -> canonical Services workspace
+		"specialized-services": "services",
 	};
 
 	function apply() {
