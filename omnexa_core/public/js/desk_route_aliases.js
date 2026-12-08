@@ -9,6 +9,8 @@
 	const ROUTE_ALIASES = {
 		// Legacy "Human Resources" workspace (module Omnexa Core) -> canonical HR workspace
 		"human-resources": "hr",
+		// "Education & Healthcare" group workspace -> canonical Education workspace
+		"education-&-healthcare": "education",
 	};
 
 	function apply() {
