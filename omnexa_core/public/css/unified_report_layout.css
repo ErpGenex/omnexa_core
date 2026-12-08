@@ -1,0 +1,507 @@
+/**
+ * ERPGenEx Unified Report Layout CSS
+ * Pixel-consistent styling for all 755 reports
+ * Based on Project Cost Ledger reference design
+ */
+
+/* ===== Page Container ===== */
+.unified-report-container {
+	max-width: 100%;
+	padding: 0;
+	background: #ffffff;
+	min-height: 100vh;
+}
+
+/* ===== Breadcrumbs ===== */
+.unified-breadcrumbs {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 24px;
+	font-size: 13px;
+	color: #64748b;
+}
+
+.unified-breadcrumbs a {
+	color: #3b82f6;
+	text-decoration: none;
+}
+
+.unified-breadcrumbs a:hover {
+	text-decoration: underline;
+}
+
+.unified-breadcrumbs .separator {
+	color: #cbd5e1;
+}
+
+.unified-breadcrumbs .current {
+	color: #1e293b;
+	font-weight: 500;
+}
+
+/* ===== Page Header ===== */
+.unified-page-header {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 24px 24px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.unified-page-header .icon {
+	font-size: 32px;
+	color: #3b82f6;
+	line-height: 1;
+}
+
+.unified-page-header .title-block {
+	flex: 1;
+}
+
+.unified-page-header h1 {
+	font-size: 24px;
+	font-weight: 600;
+	color: #0f172a;
+	margin: 0 0 4px 0;
+	line-height: 1.2;
+}
+
+.unified-page-header .description {
+	font-size: 14px;
+	color: #64748b;
+	margin: 0;
+	line-height: 1.4;
+}
+
+/* ===== Filters Panel ===== */
+.unified-filters-panel {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 20px 24px;
+	margin: 16px 24px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-end;
+}
+
+.unified-filters-panel .filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 180px;
+}
+
+.unified-filters-panel .filter-label {
+	font-size: 12px;
+	font-weight: 500;
+	color: #475569;
+}
+
+.unified-filters-panel .filter-input {
+	height: 36px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	padding: 0 12px;
+	font-size: 13px;
+}
+
+.unified-filters-panel .btn-load {
+	background: #3b82f6;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	padding: 0 20px;
+	height: 36px;
+	font-size: 13px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.unified-filters-panel .btn-load:hover {
+	background: #2563eb;
+}
+
+.unified-filters-panel .btn-reset {
+	background: #ffffff;
+	color: #475569;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	padding: 0 16px;
+	height: 36px;
+	font-size: 13px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+
+.unified-filters-panel .btn-reset:hover {
+	background: #f8fafc;
+}
+
+/* ===== Statistics Panel (Collapsible) ===== */
+.unified-stats-panel {
+	background: #f0f9ff;
+	border: 1px solid #bae6fd;
+	border-radius: 8px;
+	margin: 16px 24px;
+}
+
+.unified-stats-panel .stats-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 20px;
+	cursor: pointer;
+}
+
+.unified-stats-panel .stats-header-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.unified-stats-panel .stats-icon {
+	font-size: 18px;
+	color: #3b82f6;
+}
+
+.unified-stats-panel .stats-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+.unified-stats-panel .stats-description {
+	font-size: 12px;
+	color: #64748b;
+}
+
+.unified-stats-panel .stats-toggle {
+	color: #64748b;
+	font-size: 14px;
+}
+
+.unified-stats-panel .stats-content {
+	padding: 16px 20px;
+	display: none;
+}
+
+.unified-stats-panel .stats-content.show {
+	display: block;
+}
+
+/* ===== KPI Cards ===== */
+.unified-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 16px;
+}
+
+.unified-kpi-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 16px;
+}
+
+.unified-kpi-card .kpi-label {
+	font-size: 12px;
+	color: #64748b;
+	margin-bottom: 8px;
+}
+
+.unified-kpi-card .kpi-value {
+	font-size: 24px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+.unified-kpi-card .kpi-trend {
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.unified-kpi-card .kpi-trend.positive {
+	color: #16a34a;
+}
+
+.unified-kpi-card .kpi-trend.negative {
+	color: #dc2626;
+}
+
+/* ===== Table Toolbar ===== */
+.unified-table-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+	background: #ffffff;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.unified-table-toolbar .toolbar-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.unified-table-toolbar .toolbar-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.unified-table-toolbar .btn-tool {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 6px 12px;
+	font-size: 13px;
+	color: #475569;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+
+.unified-table-toolbar .btn-tool:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+/* ===== Main Data Table ===== */
+.unified-data-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: #ffffff;
+}
+
+.unified-data-table thead {
+	background: #f1f5f9;
+}
+
+.unified-data-table th {
+	padding: 12px 16px;
+	text-align: left;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+	border-bottom: 1px solid #e2e8f0;
+	white-space: nowrap;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.unified-data-table th.sortable {
+	cursor: pointer;
+}
+
+.unified-data-table th.sortable:hover {
+	background: #e2e8f0;
+}
+
+.unified-data-table td {
+	padding: 12px 16px;
+	font-size: 13px;
+	color: #334155;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.unified-data-table tbody tr:hover {
+	background: #f8fafc;
+}
+
+.unified-data-table .numeric {
+	text-align: right;
+}
+
+.unified-data-table .currency {
+	text-align: right;
+	font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+.unified-data-table .link-cell a {
+	color: #3b82f6;
+	text-decoration: none;
+}
+
+.unified-data-table .link-cell a:hover {
+	text-decoration: underline;
+}
+
+/* ===== Status Badges ===== */
+.unified-status-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 12px;
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.unified-status-badge.active {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.unified-status-badge.draft {
+	background: #f1f5f9;
+	color: #64748b;
+}
+
+.unified-status-badge.planning {
+	background: #dbeafe;
+	color: #1e40af;
+}
+
+.unified-status-badge.on_hold {
+	background: #fef9c3;
+	color: #854d0e;
+}
+
+.unified-status-badge.submitted {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.unified-status-badge.cancelled {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.unified-status-badge.overdue {
+	background: #fecaca;
+	color: #b91c1c;
+}
+
+/* ===== Pagination ===== */
+.unified-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+	background: #ffffff;
+	border-top: 1px solid #e2e8f0;
+}
+
+.unified-pagination .pagination-info {
+	font-size: 13px;
+	color: #64748b;
+}
+
+.unified-pagination .pagination-controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.unified-pagination .page-btn {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 6px 12px;
+	font-size: 13px;
+	color: #475569;
+	cursor: pointer;
+}
+
+.unified-pagination .page-btn:hover {
+	background: #f8fafc;
+}
+
+.unified-pagination .page-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.unified-pagination .page-select {
+	padding: 6px 12px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+/* ===== RTL Support ===== */
+[dir="rtl"] .unified-breadcrumbs {
+	flex-direction: row-reverse;
+}
+
+[dir="rtl"] .unified-page-header {
+	flex-direction: row-reverse;
+}
+
+[dir="rtl"] .unified-filters-panel {
+	flex-direction: row-reverse;
+}
+
+[dir="rtl"] .unified-stats-panel .stats-header {
+	flex-direction: row-reverse;
+}
+
+[dir="rtl"] .unified-table-toolbar {
+	flex-direction: row-reverse;
+}
+
+[dir="rtl"] .unified-pagination {
+	flex-direction: row-reverse;
+}
+
+[dir="rtl"] .unified-data-table th,
+[dir="rtl"] .unified-data-table td {
+	text-align: right;
+}
+
+[dir="rtl"] .unified-data-table .numeric,
+[dir="rtl"] .unified-data-table .currency {
+	text-align: left;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+	.unified-filters-panel {
+		padding: 16px;
+	}
+	
+	.unified-kpi-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 768px) {
+	.unified-page-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	
+	.unified-filters-panel {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	
+	.unified-filters-panel .filter-group {
+		width: 100%;
+	}
+	
+	.unified-table-toolbar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+	
+	.unified-pagination {
+		flex-direction: column;
+		gap: 12px;
+	}
+	
+	.unified-kpi-grid {
+		grid-template-columns: 1fr;
+	}
+}
