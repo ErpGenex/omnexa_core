@@ -147,6 +147,20 @@ frappe.provide("omnexa_core.unified_report");
 		qs(".unified-kpi-grid", existing).innerHTML = cards;
 	}
 
+	/* ── 3b. Move chart + summary widgets inside collapsible stats ── */
+	function relocate_report_widgets(page) {
+		var panel = qs(".unified-stats-panel", page);
+		var content = panel && qs(".stats-content", panel);
+		if (!content) return;
+		var grid = qs(".unified-kpi-grid", content);
+		[".chart-wrapper", ".report-summary"].forEach(function (sel) {
+			qsa(sel, page).forEach(function (w) {
+				if (w.closest(".unified-stats-panel")) return;
+				content.insertBefore(w, grid || content.firstChild);
+			});
+		});
+	}
+
 	/* ── 4. Table toolbar: columns / export / print ──────────────── */
 	function table_wrapper(table) {
 		var wrap = table.closest(".datatable, .dt, .report-widget, .table-responsive");
@@ -320,6 +334,7 @@ frappe.provide("omnexa_core.unified_report");
 			inject_breadcrumbs(page);
 			enhance_page_header(page);
 			build_stats_panel(page);
+			relocate_report_widgets(page);
 			var table = qs("table.data-table", page) || qs(".datatable table", page);
 			if (table) {
 				build_toolbar(table);
