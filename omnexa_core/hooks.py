@@ -77,6 +77,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/query_report_period_presets.js?v=20261206",
 	"/assets/omnexa_core/js/branch_eta_signing.js?v=20261206",
 	"/assets/omnexa_core/js/desk_navbar_lang_activity.js?v=20261210",
+	"/assets/omnexa_core/js/desk_route_aliases.js?v=20261210",
 	"/assets/omnexa_core/js/desk_context_switcher.js?v=20261209b",
 	"/assets/omnexa_core/js/omnexa-desk.js?v=20261206",
 	"/assets/omnexa_core/js/desk_clear_cache_logout.js?v=20261206",
