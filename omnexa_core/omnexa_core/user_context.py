@@ -46,7 +46,7 @@ def _resolve_doc_branch(doc, company: str | None) -> str | None:
 	return None
 
 
-def apply_company_branch_defaults(doc, method=None):
+def apply_company_branch_defaults(doc, method=None, navbar_activity: bool = True):
 	"""Populate company/branch from desk navbar context (no manual entry on forms)."""
 	if frappe.flags.in_install:
 		return
@@ -92,7 +92,7 @@ def apply_company_branch_defaults(doc, method=None):
 		return
 
 	_apply_company_currency_default(doc)
-	_apply_activity_default(doc)
+	_apply_activity_default(doc, ctx, navbar_fallback=navbar_activity)
 
 
 @frappe.whitelist()
@@ -177,16 +177,54 @@ def _resolve_activity_from_links(doc) -> str | None:
 	return None
 
 
-def _apply_activity_default(doc) -> None:
-	"""Auto-fill the ``activity`` dimension from linked project/party masters."""
+def _apply_activity_default(doc, ctx: dict | None = None, navbar_fallback: bool = True) -> None:
+	"""Auto-fill ``activity``: linked project/party masters first, then the
+	activity selected in the top-bar (navbar) scope filter."""
 	try:
 		if not doc.meta.has_field("activity"):
 			return
 		if (doc.get("activity") or "").strip():
 			return
-		doc.activity = _resolve_activity_from_links(doc) or ""
+		act = _resolve_activity_from_links(doc)
+		if not act and navbar_fallback and ctx:
+			act = (ctx.get("selected_activity") or ctx.get("activity") or "").strip() or None
+			doc.activity = act or ""
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "activity default resolution failed")
+
+
+#: Apps whose contexts are excluded from client org-dimension binding.
+_CLIENT_ORG_EXCLUDED_APPS = {"omnexa_healthcare", "omnexa_education"}
+
+
+def _context_app_slug(ctx: dict | None) -> str:
+	act = ((ctx or {}).get("selected_activity") or (ctx or {}).get("activity") or "").strip()
+	if not act:
+		return ""
+	try:
+		return (frappe.db.get_value("Activity", act, "app_slug") or "").strip()
+	except Exception:
+		return ""
+
+
+def apply_client_org_defaults(doc, method=None):
+	"""Bind client master data (Customer / Party) to the company, branch and
+	activity chosen in the top-bar filters.
+
+	Under Healthcare / Education contexts the activity dimension is left to
+	the vertical masters (Patient / Student) instead of the org filter.
+	"""
+	if frappe.flags.in_install or not getattr(frappe.local, "session", None):
+		return
+	if frappe.session.user == "Guest":
+		return
+	try:
+		from omnexa_core.omnexa_core.session_context import get_view_context
+		ctx = get_view_context()
+	except Exception:
+		ctx = {}
+	navbar_activity = _context_app_slug(ctx) not in _CLIENT_ORG_EXCLUDED_APPS
+	apply_company_branch_defaults(doc, navbar_activity=navbar_activity)
 
 
 def _apply_company_currency_default(doc) -> None:
