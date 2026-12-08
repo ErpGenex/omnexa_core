@@ -241,6 +241,32 @@
 		}
 	}
 
+	// Activity-bound masters: Warehouse / GL Account / Cost Center / Item pickers
+	// must offer only records tagged with the form's activity (plus untagged
+	// shared masters, matching activity_coherence server rules).
+	const ACTIVITY_SCOPED_MASTERS = new Set([
+		"Warehouse",
+		"GL Account",
+		"Cost Center",
+		"Item",
+	]);
+
+	function add_activity_scope_filter(args, activity) {
+		const clause = ["activity", "in", [activity, ""]];
+		if (!args.filters) {
+			args.filters = [clause];
+			return;
+		}
+		if (Array.isArray(args.filters)) {
+			const exists = args.filters.some(
+				(f) => Array.isArray(f) && f[0] === "activity"
+			);
+			if (!exists) args.filters.push(clause);
+		} else if (typeof args.filters === "object") {
+			// dict form cannot express OR — leave untouched, server still validates
+		}
+	}
+
 	if (
 		frappe.ui?.form?.ControlLink?.prototype &&
 		!frappe.ui.form.ControlLink.prototype.__omnexa_activity_scope_patched
@@ -251,12 +277,18 @@
 		_control_link_proto.set_custom_query = function (args) {
 			const out = _set_custom_query.apply(this, arguments);
 			try {
+				if (!this.df) return out;
+				const doc_activity = this.frm && this.frm.doc ? this.frm.doc.activity : null;
 				if (
-					this.df &&
 					this.df.options === "Activity" &&
 					activity_picker_allowed(this.frm && this.frm.doctype)
 				) {
 					add_static_activity_filter(args);
+				} else if (
+					doc_activity &&
+					ACTIVITY_SCOPED_MASTERS.has(this.df.options)
+				) {
+					add_activity_scope_filter(args, doc_activity);
 				}
 			} catch (e) {
 				/* ignore */
