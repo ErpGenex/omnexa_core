@@ -36,15 +36,45 @@ omnexa_core.unified_org_context = {
 			$(company_field).on("change", function() {
 				const company = $(this).val();
 				self.filter_branches(company, branch_field);
-				// Clear activity when company changes
-				$(activity_field).val("").trigger("change");
+				// Clear branch and activity when company changes
+				$(branch_field).val("");
+				$(activity_field).val("");
 			});
 
 			// Branch change → filter Activity
 			$(branch_field).on("change", function() {
 				const branch = $(this).val();
 				self.filter_activities(branch, activity_field);
+				// Clear activity when branch changes
+				$(activity_field).val("");
 			});
+
+			// Activity validation before report runs
+			$(activity_field).on("blur", function() {
+				const activity = $(this).val();
+				const allowed = $(this).data("allowed-activities") || [];
+				if (activity && allowed.length > 0 && !allowed.includes(activity)) {
+					frappe.msgprint(__("This activity is not assigned to the selected branch. Please select a valid activity."));
+					$(this).val("");
+				}
+			});
+
+			// Override report run to validate before execution
+			const original_run_report = window.run_report || frappe.query_report.run;
+			if (original_run_report) {
+				window.run_report = function() {
+					const activity = $(activity_field).val();
+					const branch = $(branch_field).val();
+					const allowed = $(activity_field).data("allowed-activities") || [];
+					
+					if (activity && branch && allowed.length > 0 && !allowed.includes(activity)) {
+						frappe.msgprint(__("Activity '{0}' is not assigned to Branch '{1}'. Please select a valid activity or clear the filter.").format(activity, branch));
+						return;
+					}
+					
+					return original_run_report.apply(this, arguments);
+				};
+			}
 
 			// Initial load: filter based on current values
 			if ($(company_field).val()) {
@@ -75,8 +105,8 @@ omnexa_core.unified_org_context = {
 	 */
 	filter_branches: function(company, branch_field) {
 		if (!company) {
-			// Clear branch options if no company
-			this.update_select_options(branch_field, []);
+			// Clear branch selection if no company
+			branch_field.val("");
 			return;
 		}
 
@@ -91,11 +121,8 @@ omnexa_core.unified_org_context = {
 			},
 			callback: function(r) {
 				if (r.message) {
-					const options = r.message.map(b => ({
-						value: b.name,
-						label: b.name + (b.branch_name ? " - " + b.branch_name : "")
-					}));
-					self.update_select_options(branch_field, options);
+					// Store allowed branches in data attribute for validation
+					branch_field.data("allowed-branches", r.message.map(b => b.name));
 				}
 			}
 		});
@@ -108,8 +135,8 @@ omnexa_core.unified_org_context = {
 	 */
 	filter_activities: function(branch, activity_field) {
 		if (!branch) {
-			// Clear activity options if no branch
-			this.update_select_options(activity_field, []);
+			// Clear activity selection if no branch
+			activity_field.val("");
 			return;
 		}
 
@@ -124,56 +151,15 @@ omnexa_core.unified_org_context = {
 			},
 			callback: function(r) {
 				if (r.message && r.message.length > 0) {
-					// Get activity details
+					// Store allowed activities in data attribute for validation
 					const activity_names = r.message.map(ba => ba.activity);
-					frappe.call({
-						method: "frappe.get_list",
-						args: {
-							doctype: "Activity",
-							filters: { name: ["in", activity_names] },
-							fields: ["name", "activity_name"],
-							order_by: "name asc"
-						},
-						callback: function(r2) {
-							if (r2.message) {
-								const options = r2.message.map(a => ({
-									value: a.name,
-									label: a.name + (a.activity_name ? " - " + a.activity_name : "")
-								}));
-								self.update_select_options(activity_field, options);
-							}
-						}
-					});
+					activity_field.data("allowed-activities", activity_names);
 				} else {
 					// No activities for this branch
-					self.update_select_options(activity_field, []);
+					activity_field.data("allowed-activities", []);
 				}
 			}
 		});
-	},
-
-	/**
-	 * Update select field options
-	 * @param {jQuery} field - Field element
-	 * @param {Array} options - Array of {value, label} objects
-	 */
-	update_select_options: function(field, options) {
-		// For frappe Link fields, we need to use the autocomplete widget
-		const autocomplete = field.data("autocomplete");
-		if (autocomplete) {
-			// Update autocomplete source
-			autocomplete.options.source = options.map(o => o.value);
-			autocomplete.update();
-		} else {
-			// Fallback: replace select options if it's a standard select
-			const select = field.find("select");
-			if (select.length > 0) {
-				select.empty();
-				options.forEach(function(opt) {
-					select.append($("<option>", { value: opt.value, text: opt.label }));
-				});
-			}
-		}
 	}
 };
 
