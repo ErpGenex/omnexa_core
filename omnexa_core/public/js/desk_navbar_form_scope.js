@@ -211,15 +211,9 @@
 	// Static/system activities (is_system=1) are settings-only: they must not be
 	// pickable in transaction/master forms, grids, list filters, or reports.
 	// Company/Branch settings and activity-administration screens keep the full list.
-	const ACTIVITY_PICKER_SKIP_DOCTYPES = new Set([
-		"Activity",
-		"Branch Activity",
-		"Activity Manifest",
-		"Activity Template",
-		"Activity Field Visibility",
-		"Role Template Activity",
-		"Workflow Template",
-	]);
+	// Only the Branch Activity form (branch/company settings) may pick a
+	// static activity — mirrors static_activity_guard._LINK_SEARCH_STATIC_OK.
+	const ACTIVITY_PICKER_SKIP_DOCTYPES = new Set(["Branch Activity"]);
 
 	function activity_picker_allowed(frm_doctype) {
 		if (!frm_doctype) return true; // context-free pickers (pages/dialogs) restrict by default

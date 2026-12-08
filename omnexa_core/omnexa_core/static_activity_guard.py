@@ -19,6 +19,11 @@ from __future__ import annotations
 import frappe
 
 
+# Only the Branch Activity screen (branch/company settings) may pick a
+# static activity — everywhere else lists stay dynamic-only.
+_LINK_SEARCH_STATIC_OK = frozenset({"Branch Activity"})
+
+
 def _is_link_search() -> bool:
 	"""True only while serving a Link-field lookup (``search_link``).
 
@@ -29,9 +34,19 @@ def _is_link_search() -> bool:
 	return "search_link" in cmd
 
 
+def _link_search_allows_static() -> bool:
+	reference = (frappe.form_dict or {}).get("reference_doctype") or ""
+	return reference in _LINK_SEARCH_STATIC_OK
+
+
 def activity_list_pqc(user: str | None = None, doctype: str | None = None) -> str:
-	"""PQC fragment for the ``Activity`` DocType: dynamic activities only."""
-	if _is_link_search():
+	"""PQC fragment for the ``Activity`` DocType: dynamic activities only.
+
+	The single exception is a Link-field search issued from the
+	``Branch Activity`` form (branch/company settings) — static activities
+	must stay pickable there for sector/app tagging.
+	"""
+	if _is_link_search() and _link_search_allows_static():
 		return ""
 	return "`tabActivity`.`is_system` = 0"
 
