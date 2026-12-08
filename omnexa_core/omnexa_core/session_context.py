@@ -373,3 +373,24 @@ def set_desk_view_context(
 	result = set_view_context(company=company, branch=branch, view_all_branches=view_all_branches)
 	frappe.response["message"] = result
 	return result
+
+
+def apply_activity_filter_to_report(filters: dict) -> dict:
+	"""Apply activity filter to report filters based on session context.
+	
+	This function automatically applies activity filtering to reports.
+	It checks if the report has an activity filter and applies it based on
+	current session context (selected activity from top-bar).
+	"""
+	# Get current view context
+	ctx = get_view_context()
+	
+	# If activity filter is already set in report filters, use it
+	if filters.get("activity"):
+		return filters
+	
+	# If user has selected an activity in session, apply it
+	if ctx.get("selected_activity"):
+		filters["activity"] = ctx["selected_activity"]
+	
+	return filters
