@@ -214,6 +214,48 @@ frappe.provide("omnexa_core.unified_report");
 		URL.revokeObjectURL(a.href);
 	}
 
+	/* Document-grade print: reuse Frappe's own report print pipeline
+	   (letterhead, print settings dialog, formatted grid) instead of a
+	   screenshot of the screen. */
+	function print_report(grid) {
+		var qr = window.frappe && frappe.query_report;
+		if (qr && qr.report_name && typeof qr.print_report === "function" && qr.datatable) {
+			frappe.ui.get_print_settings(
+				false,
+				function (print_settings) {
+					qr.print_report(print_settings);
+				},
+				qr.report_doc && qr.report_doc.letter_head,
+				typeof qr.get_visible_columns === "function" ? qr.get_visible_columns() : undefined,
+				true
+			);
+			return;
+		}
+		// fallback: render_grid straight from the visible datatable rows
+		var head = grid_headers(grid).map(function (th) { return th.textContent.trim(); });
+		var rows = grid_body_rows(grid).map(function (tr) {
+			var o = {};
+			grid_cells(grid, tr).forEach(function (td, i) {
+				o["col_" + i] = td.textContent.trim();
+			});
+			return o;
+		});
+		if (!rows.length) {
+			frappe.msgprint(__("No data to print"));
+			return;
+		}
+		var cols = head.map(function (h, i) { return { fieldname: "col_" + i, label: h, fieldtype: "Data" }; });
+		frappe.ui.get_print_settings(false, function (print_settings) {
+			frappe.render_grid({
+				title: report_title(page_container()) || __("Report"),
+				print_settings: print_settings,
+				columns: cols,
+				data: rows,
+				can_use_smaller_font: 1,
+			});
+		});
+	}
+
 	function build_column_menu(grid, menu) {
 		var head = grid_headers(grid);
 		menu.innerHTML = head.map(function (th, i) {
@@ -282,7 +324,7 @@ frappe.provide("omnexa_core.unified_report");
 			if (!bar.contains(e.target)) menu.style.display = "none";
 		});
 		qs(".unified-export-csv", bar).addEventListener("click", function () { export_csv(grid); });
-		qs(".unified-print", bar).addEventListener("click", function () { window.print(); });
+		qs(".unified-print", bar).addEventListener("click", function () { print_report(grid); });
 	}
 
 	/* ── 5. Status badges ───────────────────────────────────────── */

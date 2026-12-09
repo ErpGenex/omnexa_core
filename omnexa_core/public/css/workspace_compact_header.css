@@ -1,0 +1,119 @@
+/* ============================================================
+   ERPGenEx Compact Workspace Header & Unified Statistics
+   Applies only when body.egx-desk-page is set by
+   workspace_compact_header.js (desk/workspace pages).
+   ============================================================ */
+
+/* ---- compact page head ---- */
+body.egx-desk-page .page-head {
+	padding-top: 4px;
+	padding-bottom: 4px;
+	min-height: 0;
+}
+body.egx-desk-page .page-head .page-head-content {
+	min-height: 0;
+}
+body.egx-desk-page .page-head .title-text {
+	font-size: 20px;
+}
+
+/* ---- back button ---- */
+.egx-back-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	margin-inline-end: 8px;
+	border: 1px solid #DCE3EC;
+	border-radius: 6px;
+	background: #fff;
+	color: #2563EB;
+	font-size: 13px;
+	cursor: pointer;
+	flex: none;
+}
+.egx-back-btn:hover {
+	background: #F1F5F9;
+	border-color: #2563EB;
+}
+
+/* ---- read-only org context chips beside the title ---- */
+.egx-ws-context {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-inline-start: 14px;
+	user-select: none;
+}
+.egx-ws-context .egx-ctx-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: #F8FAFD;
+	border: 1px solid #DCE3EC;
+	border-radius: 6px;
+	padding: 3px 10px;
+	font-size: 12px;
+	white-space: nowrap;
+}
+.egx-ws-context .egx-ctx-chip i { color: #64748B; font-size: 11px; }
+.egx-ws-context .egx-ctx-label { color: #64748B; font-weight: 500; }
+.egx-ws-context .egx-ctx-value { color: #172B4D; font-weight: 600; }
+
+@media (max-width: 992px) {
+	.egx-ws-context {
+		margin-inline-start: 0;
+		margin-top: 6px;
+		width: 100%;
+	}
+}
+
+/* ---- unified statistics accordion ---- */
+.egx-statistics {
+	margin: 12px 0;
+	background: #fff;
+	border: 1px solid #DCE3EC;
+	border-radius: 8px;
+	overflow: hidden;
+}
+.egx-statistics-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 16px;
+	cursor: pointer;
+	user-select: none;
+	background: #F8FAFD;
+	border-bottom: 1px solid transparent;
+}
+.egx-statistics-head:hover { background: #F1F5F9; }
+.egx-statistics-head > i:first-child { color: #2563EB; }
+.egx-statistics-title {
+	font-weight: 600;
+	color: #172B4D;
+	font-size: 14px;
+}
+.egx-statistics-hint {
+	color: #64748B;
+	font-size: 12px;
+	flex: 1;
+}
+.egx-statistics-chevron {
+	color: #64748B;
+	transition: transform 0.15s ease;
+}
+.egx-statistics-head.open .egx-statistics-chevron {
+	transform: rotate(180deg);
+}
+.egx-statistics-head.open {
+	border-bottom-color: #DCE3EC;
+}
+.egx-statistics-body {
+	padding: 14px 16px;
+}
+/* keep moved ce-blocks flowing in the original grid */
+.egx-statistics-body > .ce-block {
+	margin-bottom: 12px;
+}
