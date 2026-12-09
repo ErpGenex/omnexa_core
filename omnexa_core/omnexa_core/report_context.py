@@ -89,9 +89,15 @@ def _coerce_filters(filters):
     return {}
 
 
-def _apply_org_scope(report_name: str, filters) -> dict:
+def _apply_org_scope(report_name: str, filters):
     """Force org filter values to the session context for this report."""
+    if filters is not None and not isinstance(filters, (str, dict, frappe._dict)):
+        # list/tuple filters cannot be safely rewritten — pass through untouched
+        return filters
     data = _coerce_filters(filters)
+    if filters and not data:
+        # unparseable payload — never silently drop the caller's filters
+        return filters
     keys = _org_filter_keys(report_name)
     if not keys:
         return data
