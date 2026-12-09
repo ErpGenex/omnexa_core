@@ -9,8 +9,8 @@ import frappe
 
 from omnexa_core.omnexa_core.sector_registry import (
 	ALWAYS_ROOT_WORKSPACES,
-	FLAT_SIDEBAR_CORE_ORDER,
 	FLAT_SIDEBAR_GROUPS,
+	OFFICIAL_APP_NAVIGATION_ORDER,
 	PRESERVE_EXISTING_PARENT,
 	SECTOR_DEFINITIONS,
 	SIDEBAR_HIDDEN_WORKSPACES,
@@ -20,6 +20,7 @@ from omnexa_core.omnexa_core.sector_registry import (
 	get_sector_legacy_titles,
 	get_sector_parent_titles,
 	get_sector_sidebar_title,
+	resolve_official_app_workspace,
 	resolve_workspace_name,
 )
 
@@ -217,9 +218,11 @@ def _flatten_sidebar(stats: dict, *, save: bool = True) -> dict:
 def _order_flat_sidebar() -> int:
 	"""Assign ``sequence_id`` for the flat sidebar.
 
-	Order: core ERP menus first (``FLAT_SIDEBAR_CORE_ORDER``), then all
-	remaining visible workspaces sorted by (module, name), then the
-	Settings group and finally the Admin group with their children.
+	Order: the official centralized application order
+	(``OFFICIAL_APP_NAVIGATION_ORDER``), then any installed workspaces not
+	covered by the registry appended at the end, then remaining Settings /
+	Admin group children.  Only workspaces that actually exist on the site
+	are emitted — uninstalled apps never appear.
 	"""
 	visible = frappe.get_all(
 		"Workspace",
@@ -234,11 +237,47 @@ def _order_flat_sidebar() -> int:
 
 	ordered: list[str] = []
 	seen: set[str] = set()
-	for name in FLAT_SIDEBAR_CORE_ORDER:
-		if name in by_name and name not in grouped_children 				and name not in sector_titles and name not in seen:
-			ordered.append(name)
-			seen.add(name)
 
+	# 1. Official application order — resolve each app to an installed,
+	#    visible workspace; Settings/Admin expand to their group children.
+	for _app_id, _label, candidates in OFFICIAL_APP_NAVIGATION_ORDER:
+		name = None
+		for cand in candidates:
+			# Prefer an exact visible match — resolve_workspace_name() may
+			# return a hidden variant (e.g. "projects" over "Projects").
+			pool = (cand,) if cand in by_name else ()
+			resolved = resolve_workspace_name(cand)
+			choices = list(dict.fromkeys([*pool, resolved] if resolved else pool))
+			for r in choices:
+				if not r:
+					continue
+				if r in FLAT_SIDEBAR_GROUPS:
+					name = r
+					break
+				if (
+					r in by_name
+					and r not in grouped_children
+					and r not in sector_titles
+				):
+					name = r
+					break
+			if name:
+				break
+		if not name or name in seen:
+			continue
+		if name in FLAT_SIDEBAR_GROUPS:
+			if name in by_name:
+				ordered.append(name)
+				seen.add(name)
+			for child in FLAT_SIDEBAR_GROUPS[name]:
+				if child in by_name and child not in seen:
+					ordered.append(child)
+					seen.add(child)
+			continue
+		ordered.append(name)
+		seen.add(name)
+
+	# 2. Installed workspaces not covered by the official registry go last.
 	rest = [
 		w for w in visible
 		if w.name not in seen
@@ -251,10 +290,8 @@ def _order_flat_sidebar() -> int:
 		ordered.append(w.name)
 		seen.add(w.name)
 
+	# 3. Any remaining group children (defensive — normally emitted above).
 	for parent, children in FLAT_SIDEBAR_GROUPS.items():
-		if parent in by_name:
-			ordered.append(parent)
-			seen.add(parent)
 		for child in children:
 			if child in by_name and child not in seen:
 				ordered.append(child)

@@ -246,6 +246,71 @@ FLAT_SIDEBAR_CORE_ORDER: list[str] = [
 	"Experience",
 ]
 
+# ---------------------------------------------------------------------------
+# Official Application Navigation Order (central, version-controlled).
+# Single flat list — no groups/submenus. Each entry maps an official
+# Application ID to the Workspace name(s) that may represent it.
+# Apps not installed on a site are skipped automatically; installed apps
+# missing from this list are appended at the end (pending review).
+# ---------------------------------------------------------------------------
+OFFICIAL_APP_NAVIGATION_ORDER: list[tuple[str, str, tuple[str, ...]]] = [
+	("dashboard", "Dashboard", ("Dashboard",)),
+	("accounting", "Accounting", ("Accounting", "📒 Accounting")),
+	("sell", "Sell", ("Sell",)),
+	("buy", "Buy", ("Buy",)),
+	("stock", "Stock", ("Stock",)),
+	("fixed_assets", "Fixed Assets", ("Fixed assets", "Fixed Assets")),
+	("hr", "HR", ("HR", "Human Resources")),
+	("crm", "CRM", ("CRM",)),
+	("projects", "Projects", ("projects", "Projects")),
+	("maintenance", "Maintenance", ("Maintenance Core", "Maintenance")),
+	("commerce", "Commerce", ("Commerce",)),
+	("trading", "Trading", ("Trading",)),
+	("manufacturing", "Manufacturing", ("Manufacturing",)),
+	("construction", "Construction", ("Construction",)),
+	("engineering_consulting", "Engineering Consulting", ("Engineering Consulting", "engineering-consulting")),
+	("services", "Services", ("Services",)),
+	("finance_engine", "Finance Engine", ("Finance Engine", "Finance GRC")),
+	("credit_engine", "Credit Engine", ("Credit Engine",)),
+	("credit_risk", "Credit Risk", ("Credit Risk", "📈 Credit Risk")),
+	("consumer_finance", "Consumer Finance", ("Consumer Finance", "Finance Consumer", "🛒 Consumer Lending")),
+	("sme_microfinance", "SME Microfinance", ("SME Microfinance", "Finance Microfinance", "🤝 Microfinance Field")),
+	("sme_retail_finance", "SME Retail Finance", ("SME Retail Finance", "Finance SME", "🏪 SME Finance")),
+	("sme_retail_finance_gov", "SME Retail Finance Governance", ("SME Retail Finance Governance",)),
+	("leasing_finance", "Leasing Finance", ("Leasing Finance", "Finance Leasing", "📦 Leasing")),
+	("factoring", "Factoring", ("Factoring", "Finance Factoring", "📄 Factoring")),
+	("mortgage_finance", "Mortgage Finance", ("Mortgage Finance", "Finance Mortgage", "🏠 Mortgage")),
+	("vehicle_finance", "Vehicle Finance", ("Vehicle Finance", "Finance Auto", "🚗 Auto Finance")),
+	("asset_insurance", "Asset Insurance", ("Asset Insurance",)),
+	("operational_risk", "Operational Risk", ("Operational Risk", "🛡️ Operational Risk")),
+	("property_management", "Property Management", ("Property Management",)),
+	("real_estate_development", "Real Estate Development", ("RE Development", "Real Estate Development")),
+	("real_estate_sales", "Real Estate Sales", ("RE Marketing", "Real Estate Sales")),
+	("car_rental", "Car Rental", ("Car Rental",)),
+	("agriculture", "Agriculture", ("Agriculture",)),
+	("healthcare", "Healthcare", ("Healthcare",)),
+	("education", "Education", ("Education",)),
+	("nursery", "Nursery", ("Nursery",)),
+	("restaurant", "Restaurant", ("Restaurant",)),
+	("hotel_front_office", "Hotel Front Office", ("Hotel Front Office",)),
+	("tourism", "Tourism", ("Tourism",)),
+	("ai_employee", "AI Employee", ("AI Employee",)),
+	("alm", "ALM", ("ALM", "Treasury ALM", "💹 Treasury ALM")),
+	("settings", "Settings", ("Settings",)),
+	("admin", "Admin", ("Admin",)),
+	("experience", "Experience", ("Experience",)),
+	("user_academy", "User Academy", ("User Academy",)),
+]
+
+
+def resolve_official_app_workspace(candidates: tuple[str, ...]) -> str | None:
+	"""First existing Workspace name among an official app's candidates."""
+	for name in candidates:
+		resolved = resolve_workspace_name(name)
+		if resolved:
+			return resolved
+	return None
+
 # Never reparent — preserve intentional sub-nesting (e.g. Fixed Assets → Asset Insurance).
 PRESERVE_EXISTING_PARENT: frozenset[str] = frozenset(
 	{
