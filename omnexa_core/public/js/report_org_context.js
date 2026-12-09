@@ -119,6 +119,59 @@
 		anchor.parentNode.insertBefore(bar, anchor.nextSibling);
 	}
 
+	/* ── DataTable row height ──────────────────────────────────────
+	 * Frappe query reports hardcode cellHeight:33, which vertically
+	 * clips cell content (status badges, wrapped labels, currency).
+	 * The datatable derives every row offset from options.cellHeight,
+	 * so raising it keeps header/filter/body/total rows consistent.
+	 * Only applied on report routes — other desk screens untouched. */
+	var REPORT_CELL_HEIGHT = 48;
+
+	function is_report_path() {
+		return /\/(query-report|view-report)\//.test(location.pathname || "");
+	}
+
+	function wrap_data_table(DataTable) {
+		if (typeof DataTable !== "function" || DataTable.__egx_wrapped) {
+			return DataTable;
+		}
+		function ERPGenexDataTable(el, options) {
+			options = options || {};
+			if (
+				is_report_path() &&
+				(options.cellHeight == null || Number(options.cellHeight) < REPORT_CELL_HEIGHT)
+			) {
+				options = Object.assign({}, options, { cellHeight: REPORT_CELL_HEIGHT });
+			}
+			return new DataTable(el, options);
+		}
+		ERPGenexDataTable.__egx_wrapped = true;
+		ERPGenexDataTable.prototype = DataTable.prototype;
+		return ERPGenexDataTable;
+	}
+
+	(function install_data_table_wrap() {
+		var current = window.DataTable;
+		try {
+			var stored = current;
+			Object.defineProperty(window, "DataTable", {
+				configurable: true,
+				enumerable: true,
+				get: function () {
+					return stored;
+				},
+				set: function (v) {
+					stored = wrap_data_table(v);
+				},
+			});
+			window.DataTable = wrap_data_table(current);
+		} catch (e) {
+			if (window.DataTable) {
+				window.DataTable = wrap_data_table(window.DataTable);
+			}
+		}
+	})();
+
 	/* ── orchestrator ────────────────────────────────────────────── */
 	function apply() {
 		if (!is_report_route()) return;

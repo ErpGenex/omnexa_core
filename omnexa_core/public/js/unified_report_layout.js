@@ -90,7 +90,13 @@ frappe.provide("omnexa_core.unified_report");
 	function grid_body_rows(grid) {
 		if (grid.type === "table") return qsa("tbody tr", grid.el);
 		return qsa(".dt-row", grid.el).filter(function (tr) {
-			return !tr.classList.contains("dt-row-header") && !tr.hasAttribute("data-is-header");
+			return (
+				!tr.classList.contains("dt-row-header") &&
+				!tr.classList.contains("dt-row-filter") &&
+				!tr.classList.contains("dt-row-total") &&
+				!tr.hasAttribute("data-is-header") &&
+				!tr.querySelector("[data-is-filter]")
+			);
 		});
 	}
 
@@ -259,6 +265,10 @@ frappe.provide("omnexa_core.unified_report");
 			if (count) count.textContent = grid_body_rows(grid).length + " " + __("rows");
 		}
 		update_count();
+		// Row count changes when the report reloads — keep it in sync.
+		new MutationObserver(function () {
+			update_count();
+		}).observe(host, { childList: true, subtree: true });
 
 		var btn = qs(".btn-tool", bar);
 		var menu = qs(".unified-col-menu", bar);

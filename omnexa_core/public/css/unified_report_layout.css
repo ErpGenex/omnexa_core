@@ -804,6 +804,25 @@ body.unified-report-active table.data-table td {
 	padding-top: 8px !important;
 	padding-bottom: 8px !important;
 }
+/* report_org_context.js raises datatable cellHeight to 48px on report
+   routes; keep the absolute-positioned row boxes in sync so hover
+   backgrounds and borders cover the full row. */
+body.unified-report-active .datatable .dt-row {
+	height: 50px;
+}
+/* Cell content clipping fix: frappe-datatable pins .dt-cell__content to
+   height:100% of a fixed-height cell with overflow:hidden, so badges and
+   multi-line values are cut off.  Make the cell a flex row and let the
+   content size naturally — vertical centering comes from align-items. */
+body.unified-report-active .datatable .dt-cell {
+	display: flex;
+	align-items: center;
+}
+body.unified-report-active .datatable .dt-cell__content {
+	height: auto;
+	flex: 1 1 auto;
+	min-width: 0;
+}
 body.unified-report-active .datatable .dt-row:hover,
 body.unified-report-active table.data-table tbody tr:hover {
 	background: #F8FAFD !important;
