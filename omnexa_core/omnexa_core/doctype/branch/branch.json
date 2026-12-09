@@ -1557,5 +1557,6 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "search_fields": "branch_name,branch_code,branch_name_ar"
 }

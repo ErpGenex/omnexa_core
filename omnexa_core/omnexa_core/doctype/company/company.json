@@ -839,5 +839,6 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "search_fields": "company_name,abbr,company_name_ar,cr_number"
 }
