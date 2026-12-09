@@ -93,8 +93,7 @@
 		function activity_label(a) {
 			const name = a.activity_name_en || a.name;
 			const ar = a.activity_name_ar ? ` · ${a.activity_name_ar}` : "";
-			const dyn = a.dynamic ? ` (${a.dynamic === 1 ? __("dynamic") : ""})` : "";
-			return `${name}${ar}${dyn}`;
+			return `${name}${ar}`;
 		}
 
 		function fill_activities(company, branch, viewAll, active) {
