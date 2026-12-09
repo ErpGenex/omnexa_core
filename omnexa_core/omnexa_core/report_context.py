@@ -173,6 +173,7 @@ def export_query():
 	form_dict = frappe.local.form_dict
 	report_name = form_dict.get("report_name")
 	if report_name:
+		org_keys = _org_filter_keys(report_name)
 		for key in ("filters", "applied_filters"):
 			raw = form_dict.get(key)
 			if not raw:
@@ -183,4 +184,8 @@ def export_query():
 				continue
 			if isinstance(parsed, dict):
 				form_dict[key] = json.dumps(_apply_org_scope(report_name, parsed))
+		if org_keys:
+			# Enforced Company/Branch/Activity must always appear in the
+			# exported file header, not only when the user opts in.
+			form_dict["include_filters"] = 1
 	return _orig_export_query()
