@@ -917,3 +917,68 @@ body.unified-report-active .unified-stats-panel .stats-toggle { font-size: 13px;
 		overflow: visible !important;
 	}
 }
+
+/* ============================================================
+   Read-only Organizational Context bar (Global Header scope)
+   ============================================================ */
+.unified-org-context {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 8px 14px;
+	margin: 10px 0;
+	background: #F8FAFD;
+	border: 1px solid #DCE3EC;
+	border-radius: 7px;
+	font-size: 12px;
+	color: #26364A;
+	user-select: none;
+}
+.unified-org-context .egx-ctx-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+	color: #172B4D;
+	margin-inline-end: 6px;
+}
+.unified-org-context .egx-ctx-title i { color: #2563EB; }
+.unified-org-context .egx-ctx-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: #FFFFFF;
+	border: 1px solid #DCE3EC;
+	border-radius: 5px;
+	padding: 3px 10px;
+	white-space: nowrap;
+}
+.unified-org-context .egx-ctx-chip i { color: #64748B; font-size: 11px; }
+.unified-org-context .egx-ctx-label { color: #64748B; font-weight: 500; }
+.unified-org-context .egx-ctx-value { color: #172B4D; font-weight: 600; }
+
+@media print {
+	.unified-org-context {
+		border: 1px solid #999;
+		background: #fff;
+		padding: 6px 10px;
+	}
+}
+
+/* Statistics panel: collapsed by default, toggled via .open on the panel */
+body.unified-report-active .unified-stats-panel .stats-content {
+	display: none !important;
+}
+body.unified-report-active .unified-stats-panel.open .stats-content {
+	display: block !important;
+}
+
+/* Keep the table toolbar on one row — many action buttons must not wrap */
+body.unified-report-active .unified-table-toolbar {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+}
+body.unified-report-active .unified-table-toolbar .toolbar-right {
+	flex-wrap: nowrap;
+}

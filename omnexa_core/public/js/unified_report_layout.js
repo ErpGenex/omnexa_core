@@ -148,15 +148,21 @@ frappe.provide("omnexa_core.unified_report");
 				'</div>' +
 				'<div class="stats-toggle"><i class="fa fa-chevron-down"></i></div>' +
 				'</div>' +
-				'<div class="stats-content"><div class="unified-kpi-grid"></div></div>';
+				'<div class="stats-content" style="display:none"><div class="unified-kpi-grid"></div></div>';
 			anchor.parentNode.insertBefore(panel, anchor.nextSibling);
 			existing = panel;
+			var content_el = qs(".stats-content", panel);
 			var toggle = qs(".stats-header", panel);
 			toggle.addEventListener("click", function () {
 				var open = panel.classList.toggle("open");
+				if (content_el) content_el.style.display = open ? "block" : "none";
 				var arrow = qs(".stats-toggle i", panel);
 				if (arrow) arrow.className = "fa " + (open ? "fa-chevron-up" : "fa-chevron-down");
 			});
+		}
+		var existing_content = qs(".stats-content", existing);
+		if (existing_content) {
+			existing_content.style.display = existing.classList.contains("open") ? "block" : "none";
 		}
 		qs(".unified-kpi-grid", existing).innerHTML = cards;
 	}

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+
 import frappe
 from frappe import _
 from frappe.utils import cint
@@ -62,12 +64,23 @@ def get_view_context(user: str | None = None) -> dict:
 	if selected_activity and not _activity_allowed_for_scope(selected_activity, company, branch, view_all):
 		selected_activity = None
 
+	branch_label = None
+	if branch and branch != VIEW_ALL_BRANCHES:
+		branch_label = frappe.db.get_value("Branch", branch, "branch_name") or branch
+	selected_activity_label = None
+	if selected_activity:
+		selected_activity_label = (
+			frappe.db.get_value("Activity", selected_activity, "activity_name_en") or selected_activity
+		)
+
 	return {
 		"can_switch": can_switch,
 		"company": company,
 		"branch": branch if branch != VIEW_ALL_BRANCHES else None,
+		"branch_label": branch_label,
 		"view_all_branches": bool(view_all),
 		"selected_activity": selected_activity,
+		"selected_activity_label": selected_activity_label,
 		"label": _context_label(company, branch, view_all),
 		"activity": activity_info.get("activity"),
 		"activity_raw": activity_info.get("activity_raw"),
@@ -352,13 +365,33 @@ def get_activities_for_branch(branch: str | None = None, company: str | None = N
 
 @frappe.whitelist()
 def search_activities_for_link(
-	company: str | None = None, branch: str | None = None, txt: str | None = None
+	doctype: str | None = None,
+	txt: str | None = None,
+	searchfield: str | None = None,
+	start: int = 0,
+	page_length: int = 10,
+	filters: str | dict | list | None = None,
+	as_dict: bool = False,
+	reference_doctype: str | None = None,
+	ignore_user_permissions: bool = False,
 ) -> list[dict]:
 	"""Link-field search for Activity filters, scoped to company/branch.
+
+	Frappe's ``search_widget`` invokes custom search methods positionally as
+	``(doctype, txt, searchfield, start, page_length, filters)`` and only
+	forwards a fixed set of kwargs, so ``company``/``branch`` are read from
+	``frappe.form_dict`` (they are sent by the report's ``get_query``).
 
 	Returns ``[{value, description}]`` so it can be used as a Link control
 	``get_query`` ``query`` method inside reports.
 	"""
+	company = frappe.form_dict.get("company") or None
+	branch = frappe.form_dict.get("branch") or None
+	if isinstance(filters, str):
+		try:
+			filters = json.loads(filters)
+		except ValueError:
+			filters = None
 	if not user_can_access_all_branches():
 		company = get_default_company() or company
 		if branch:

@@ -48,7 +48,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/omnexa-finance-journey.css?v=20261206",
 	"/assets/omnexa_core/css/demo_wizard.css?v=20261206",
 	"/assets/omnexa_core/css/sidebar_categories.css?v=20261206",
-	"/assets/omnexa_core/css/unified_report_layout.css?v=20261212f",
+	"/assets/omnexa_core/css/unified_report_layout.css?v=20261213a",
 	"/assets/omnexa_core/css/omnexa_navbar_scope.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-desk.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
@@ -98,8 +98,8 @@ app_include_js = [
 	"/assets/omnexa_core/js/socketio_site_fix.js?v=20261206",
 	"/assets/omnexa_core/js/retail_product_manager.js?v=20261206",
 	"/assets/omnexa_core/js/portal_loader.js?v=20261206",
-	"/assets/omnexa_core/js/unified_report_layout.js?v=20261212f",
-	"/assets/omnexa_core/js/unified_org_context_filters.js?v=20261212a",
+	"/assets/omnexa_core/js/unified_report_layout.js?v=20261213a",
+	"/assets/omnexa_core/js/report_org_context.js?v=20261213a",
 	"/assets/omnexa_core/js/unified_org_context_filters_test.js?v=20261208",
 ]
 
@@ -357,7 +357,11 @@ before_tests = "omnexa_core.install.before_tests"
 # Overriding Methods
 # ------------------------------
 override_whitelisted_methods = {
-	"frappe.desk.query_report.run": "omnexa_core.omnexa_core.report_link_titles.query_report_run_with_link_titles",
+	# Org-context enforcement wraps the link-titles decorator: report_context.run
+	# sanitizes Company/Branch/Activity filters, then delegates to
+	# query_report_run_with_link_titles which delegates to the stock run.
+	"frappe.desk.query_report.run": "omnexa_core.omnexa_core.report_context.run",
+	"frappe.desk.query_report.export_query": "omnexa_core.omnexa_core.report_context.export_query",
 	"frappe.desk.search.get_link_title": "omnexa_core.omnexa_core.link_titles.get_link_title",
 	"frappe.apps.get_apps": "omnexa_core.omnexa_core.app_visibility.get_apps",
 	# Some deployments ship with `frappe.sessions.get` not registered as whitelisted.
