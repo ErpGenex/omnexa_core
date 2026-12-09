@@ -114,7 +114,7 @@
    "is_query_report": 0,
    "label": "Account Numbering",
    "link_count": 0,
-   "link_to": "CoA Numbering Segment",
+   "link_to": "CoA Settings",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -636,7 +636,7 @@
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Account Numbering",
-   "link_to": "CoA Numbering Segment",
+   "link_to": "CoA Settings",
    "type": "DocType"
   },
   {
