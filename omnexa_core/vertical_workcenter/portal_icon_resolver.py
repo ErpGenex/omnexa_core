@@ -431,7 +431,7 @@ _EXACT_ICONS: dict[str, str] = {
 	"Missing Linen": "🛏️",
 	# Core ERP / finance
 	"Journal Entry": "📒",
-	"GL Account": "🏦",
+	"Chart of Account": "🏦",
 	"Sales Invoice": "🧾",
 	"Purchase Invoice": "🧾",
 	"Payment Entry": "💳",

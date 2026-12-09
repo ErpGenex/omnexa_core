@@ -222,7 +222,7 @@ def validate_activity_coherence(doc, method=None) -> None:
 				_check_warehouse(value, doc, f)
 			elif f in ("account", "income_account", "expense_account", "cogs_account"):
 				effective = row_activity or activity
-				acct_activity = _master_activity("GL Account", value)
+				acct_activity = _master_activity("Chart of Account", value)
 				if acct_activity and frappe.db.get_value("Activity", acct_activity, "is_system"):
 					acct_activity = None
 				if acct_activity and acct_activity != effective:

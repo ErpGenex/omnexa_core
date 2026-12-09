@@ -637,7 +637,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 		"trend_doctypes": ["Journal Entry", "Payment Entry", "Bank Reconciliation"],
 		"status_doctypes": ["Journal Entry", "Bank Reconciliation"],
 		"kpis": [
-			("GL Accounts", "GL Account", []),
+			("GL Accounts", "Chart of Account", []),
 			("Journal Entries", "Journal Entry", []),
 			("Payment Entries", "Payment Entry", []),
 			("Bank Reconciliations", "Bank Reconciliation", []),
@@ -646,7 +646,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 			("Tax Rules", "Tax Rule", []),
 		],
 		"shortcuts": [
-			("GL Account", "DocType", "GL Account"),
+			("Chart of Account", "DocType", "Chart of Account"),
 			("Item (stock↔GL)", "DocType", "Item"),
 			("Budget", "DocType", "Budget"),
 			("Journal Entry", "DocType", "Journal Entry"),
@@ -880,7 +880,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 		"trend_doctypes": ["Journal Entry", "Payment Entry", "Bank Reconciliation"],
 		"status_doctypes": ["Journal Entry", "Bank Reconciliation"],
 		"kpis": [
-			("GL accounts", "GL Account", []),
+			("GL accounts", "Chart of Account", []),
 			("Journal entries", "Journal Entry", []),
 			("Payment entries", "Payment Entry", []),
 			("Bank reconciliations", "Bank Reconciliation", []),
@@ -890,7 +890,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 		],
 		"shortcuts": [
 			("Accounting Settings", "DocType", "Omnexa Accounting Settings"),
-			("GL Account", "DocType", "GL Account"),
+			("Chart of Account", "DocType", "Chart of Account"),
 			("Item (stock↔GL)", "DocType", "Item"),
 			("Budget", "DocType", "Budget"),
 			("Journal Entry", "DocType", "Journal Entry"),

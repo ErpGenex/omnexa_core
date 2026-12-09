@@ -157,8 +157,8 @@ def get_link_title(doctype, docname):
 		row = frappe.db.get_value("Project", docname, ["project_name"], as_dict=True)
 		return _format_code_name("", getattr(row, "project_name", ""), docname)
 
-	if doctype in ("GL Account", "Account"):
-		row = frappe.db.get_value("GL Account", docname, ["account_number", "account_name"], as_dict=True)
+	if doctype in ("Chart of Account", "Account"):
+		row = frappe.db.get_value("Chart of Account", docname, ["account_number", "account_name"], as_dict=True)
 		return _format_code_name(getattr(row, "account_number", ""), getattr(row, "account_name", ""), docname)
 
 	if doctype == "Item":
@@ -198,7 +198,7 @@ def get_link_title(doctype, docname):
 def ensure_link_title_policy_defaults():
 	"""Force human-readable link titles for core doctypes across modules."""
 	policy = {
-		"GL Account": "account_name",
+		"Chart of Account": "account_name",
 		"Customer": "customer_name",
 		"Supplier": "supplier_name",
 		"Employee": "employee_name",

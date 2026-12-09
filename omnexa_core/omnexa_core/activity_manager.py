@@ -366,10 +366,10 @@ def _ensure_activity_gl_accounts(company: str, activity: str, root_coa: str) -> 
 	created = []
 	for suffix, acc_class, purpose in _ACTIVITY_GL_SET:
 		account_number = f"{code}-{suffix}"
-		if frappe.db.exists("GL Account", {"company": company, "account_number": account_number}):
+		if frappe.db.exists("Chart of Account", {"company": company, "account_number": account_number}):
 			continue
 		gl = frappe.get_doc({
-			"doctype": "GL Account",
+			"doctype": "Chart of Account",
 			"account_number": account_number,
 			"account_name": f"{act_en} {purpose}",
 			"account_name_ar": "",
@@ -392,7 +392,7 @@ def isolation_coverage(activity: str, branch: str | None = None) -> dict:
 	if branch:
 		filters["branch"] = branch
 	out = {}
-	for dt in ("Customer", "Supplier", "Employee", "Warehouse", "GL Account", "Cost Center"):
+	for dt in ("Customer", "Supplier", "Employee", "Warehouse", "Chart of Account", "Cost Center"):
 		try:
 			out[dt] = frappe.db.count(dt, filters)
 		except Exception:

@@ -1423,11 +1423,11 @@ def ensure_inventory_enterprise_fields():
 	},
 						{"fieldname": "standard_selling_rate", "label": "Standard Selling Rate", "fieldtype": "Currency", "insert_after": "is_sales_item"
 	},
-						{"fieldname": "default_sales_account", "label": "Default Sales Account", "fieldtype": "Link", "options": "GL Account", "insert_after": "standard_selling_rate"
+						{"fieldname": "default_sales_account", "label": "Default Sales Account", "fieldtype": "Link", "options": "Chart of Account", "insert_after": "standard_selling_rate"
 	},
 						{"fieldname": "standard_purchase_rate", "label": "Standard Purchase Rate", "fieldtype": "Currency", "insert_after": "is_purchase_item"
 	},
-						{"fieldname": "default_purchase_account", "label": "Default Purchase Account", "fieldtype": "Link", "options": "GL Account", "insert_after": "standard_purchase_rate"
+						{"fieldname": "default_purchase_account", "label": "Default Purchase Account", "fieldtype": "Link", "options": "Chart of Account", "insert_after": "standard_purchase_rate"
 	},
 						{"fieldname": "default_warehouse", "label": "Default Warehouse", "fieldtype": "Link", "options": "Warehouse", "insert_after": "current_stock_qty"
 	},
@@ -1447,7 +1447,7 @@ def ensure_inventory_enterprise_fields():
 	},
 						{"fieldname": "tab_break_accounts", "label": "Accounts & Costing", "fieldtype": "Tab Break", "insert_after": "requires_dynamic_composition"
 	},
-						{"fieldname": "default_expense_account", "label": "Default Expense Account", "fieldtype": "Link", "options": "GL Account", "insert_after": "tab_break_accounts"
+						{"fieldname": "default_expense_account", "label": "Default Expense Account", "fieldtype": "Link", "options": "Chart of Account", "insert_after": "tab_break_accounts"
 	},
 						{"fieldname": "item_cost_center", "label": "Cost Center", "fieldtype": "Link", "options": "Cost Center", "insert_after": "default_expense_account"
 	},
@@ -3115,12 +3115,12 @@ def _ensure_gl_account(
 	def _ensure_gl_account_doctype_binding() -> None:
 		"""Ensure GL Account DocType points to omnexa_accounting controller.
 
-		On some restored/misaligned databases, `DocType.module/app` for "GL Account" may incorrectly
+		On some restored/misaligned databases, `DocType.module/app` for "Chart of Account" may incorrectly
 		point to `frappe.core...`, which causes setup wizard to crash when `frappe.get_doc` tries to
 		import the controller.
 		"""
 		try:
-			if not frappe.db.exists("DocType", "GL Account"):
+			if not frappe.db.exists("DocType", "Chart of Account"):
 				return
 			# Frappe v15 has `app` column on DocType; keep backwards-safe access.
 			fields = ["module"]
@@ -3128,7 +3128,7 @@ def _ensure_gl_account(
 				fields.append("app")
 			if frappe.db.has_column("DocType", "custom"):
 				fields.append("custom")
-			row = frappe.db.get_value("DocType", "GL Account", fields, as_dict=True) or {}
+			row = frappe.db.get_value("DocType", "Chart of Account", fields, as_dict=True) or {}
 
 			current_module = (row.get("module") or "").strip()
 			current_app = (row.get("app") or "").strip()
@@ -3143,24 +3143,24 @@ def _ensure_gl_account(
 				needs_fix = True
 
 			if needs_fix:
-				frappe.db.set_value("DocType", "GL Account", "module", desired_module, update_modified=False)
+				frappe.db.set_value("DocType", "Chart of Account", "module", desired_module, update_modified=False)
 				if frappe.db.has_column("DocType", "app"):
-					frappe.db.set_value("DocType", "GL Account", "app", desired_app, update_modified=False)
-				frappe.clear_cache(doctype="GL Account")
+					frappe.db.set_value("DocType", "Chart of Account", "app", desired_app, update_modified=False)
+				frappe.clear_cache(doctype="Chart of Account")
 		except Exception:
 			# Never fail setup wizard due to a repair attempt; original error will surface if still broken.
 			frappe.log_error(frappe.get_traceback(), "Omnexa: ensure GL Account DocType binding")
 
 	_ensure_gl_account_doctype_binding()
 
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		frappe.throw(
 			_("GL Account DocType is missing. Please run bench migrate / install omnexa_accounting."),
 			title=_("Setup Wizard"),
 		)
 
 	existing = frappe.db.get_value(
-		"GL Account",
+		"Chart of Account",
 		{"company": company, "account_number": account_number
 	},
 		"name",
@@ -3168,7 +3168,7 @@ def _ensure_gl_account(
 	if existing:
 		# Legacy wizard runs may have created rows with missing labels.
 		try:
-			existing_doc = frappe.get_doc("GL Account", existing)
+			existing_doc = frappe.get_doc("Chart of Account", existing)
 			if not (existing_doc.account_label or "").strip() or not (existing_doc.tree_label or "").strip():
 				_apply_gl_labels(existing_doc)
 				existing_doc.save(ignore_permissions=True)
@@ -3178,7 +3178,7 @@ def _ensure_gl_account(
 
 	doc = frappe.get_doc(
 		{
-			"doctype": "GL Account",
+			"doctype": "Chart of Account",
 			"company": company,
 			"account_number": account_number,
 			"account_name": account_name,

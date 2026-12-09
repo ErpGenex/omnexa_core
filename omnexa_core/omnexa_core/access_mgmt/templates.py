@@ -42,7 +42,7 @@ SEED_TEMPLATES = [
 		"activity_tags": ["financial_services", "trading"],
 		"permissions": [
 			_perm("Journal Entry", write=1, create=1, submit=1, cancel=1),
-			_perm("GL Account"),
+			_perm("Chart of Account"),
 			_perm("Account Mapping Profile"),
 			_perm("Account Mapping Template"),
 			_perm("Sales Invoice", write=1, create=1, submit=1),
@@ -61,7 +61,7 @@ SEED_TEMPLATES = [
 		"activity_tags": ["financial_services"],
 		"permissions": [
 			_perm("Journal Entry", write=1, create=1, submit=1, cancel=1, delete=1),
-			_perm("GL Account", write=1, create=1),
+			_perm("Chart of Account", write=1, create=1),
 			_perm("Financing Agreement", write=1, create=1, submit=1),
 			_perm("Financing Disbursement", write=1, create=1, submit=1),
 			_perm("Financing Repayment", write=1, create=1, submit=1),
@@ -112,7 +112,7 @@ SEED_TEMPLATES = [
 		"activity_tags": ["statutory_audit"],
 		"permissions": [
 			_perm("Journal Entry"),
-			_perm("GL Account"),
+			_perm("Chart of Account"),
 			_perm("Sales Invoice"),
 			_perm("Purchase Invoice"),
 			_perm("Stock Ledger Entry"),

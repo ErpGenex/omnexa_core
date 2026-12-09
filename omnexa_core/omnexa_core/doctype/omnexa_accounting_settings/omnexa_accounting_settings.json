@@ -44,7 +44,7 @@
       "fieldname": "default_operating_bank_gl",
       "fieldtype": "Link",
       "label": "Default Operating Bank GL",
-      "options": "GL Account"
+      "options": "Chart of Account"
     }
   ],
   "grid_page_length": 50,

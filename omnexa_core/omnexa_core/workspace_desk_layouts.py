@@ -201,7 +201,7 @@ ACCOUNTING_DESK: list[DeskSection] = [
 		"Financial Operations",
 		[
 			("Accounting Settings", "DocType", "Omnexa Accounting Settings", None),
-			("Chart of Accounts", "DocType", "GL Account", None),
+			("Chart of Accounts", "DocType", "Chart of Account", None),
 			("General Ledger", "Report", "General Ledger", "Journal Entry"),
 			("Journal Entries", "DocType", "Journal Entry", None),
 			("Accounts Receivable (AR)", "Report", "Customer Ledger", "Journal Entry"),
@@ -213,16 +213,16 @@ ACCOUNTING_DESK: list[DeskSection] = [
 	(
 		"Global Financial Reports",
 		[
-			("Trial Balance (periodic — primary)", "Report", "Trial Balance", "GL Account"),
-			("Profit & Loss Statement", "Report", "Income Statement", "GL Account"),
-			("Balance Sheet", "Report", "Balance Sheet", "GL Account"),
+			("Trial Balance (periodic — primary)", "Report", "Trial Balance", "Chart of Account"),
+			("Profit & Loss Statement", "Report", "Income Statement", "Chart of Account"),
+			("Balance Sheet", "Report", "Balance Sheet", "Chart of Account"),
 			("Cash Flow Statement", "Report", "Cash Flow Statement (Structured)", "Journal Entry"),
 			("AR Aging Report", "Report", "Receivables Aging", "Sales Invoice"),
 			("AP Aging Report", "Report", "Payables Aging", "Purchase Invoice"),
 			("Budget vs Actual Report", "Report", "Budget vs Actual", "Budget"),
-			("Financial Consolidation Report", "Report", "Consolidated Trial Balance", "GL Account"),
-			("Notes to financial statements", "Report", "Notes to Financial Statements", "GL Account"),
-			("Consolidated financial statements", "Report", "Consolidated Financial Statements", "GL Account"),
+			("Financial Consolidation Report", "Report", "Consolidated Trial Balance", "Chart of Account"),
+			("Notes to financial statements", "Report", "Notes to Financial Statements", "Chart of Account"),
+			("Consolidated financial statements", "Report", "Consolidated Financial Statements", "Chart of Account"),
 		],
 	),
 	(
@@ -246,7 +246,7 @@ ACCOUNTING_DESK: list[DeskSection] = [
 			("Cash Activity Summary", "Report", "Cash Activity Summary", "Payment Entry"),
 			("Cash Flow (simplified)", "Report", "Cash Flow (Simplified)", "Payment Entry"),
 			("Cash Flow (indirect)", "Report", "Cash Flow Statement (Indirect)", "Journal Entry"),
-			("Financial KPI Summary", "Report", "Financial KPI Summary", "GL Account"),
+			("Financial KPI Summary", "Report", "Financial KPI Summary", "Chart of Account"),
 			("Receivables and DSO", "Report", "Receivables and DSO", "Sales Invoice"),
 		],
 	),
@@ -420,7 +420,7 @@ SETTINGS_DESK: list[DeskSection] = [
 		[
 			("CoA Settings", "DocType", "CoA Settings", None),
 			("Account Numbering", "DocType", "COA Numbering Segment", None),
-			("Chart of Accounts", "DocType", "GL Account", None),
+			("Chart of Accounts", "DocType", "Chart of Account", None),
 			("Fiscal Years", "DocType", "Fiscal Year", None),
 		],
 	),
@@ -447,7 +447,7 @@ SETTINGS_DESK: list[DeskSection] = [
 			("Branches", "DocType", "Branch", None),
 			("Taxes (Categories)", "DocType", "Tax Category", None),
 			("Taxes (Rules & Rates)", "DocType", "Tax Rule", None),
-			("Chart of accounts", "DocType", "GL Account", None),
+			("Chart of accounts", "DocType", "Chart of Account", None),
 			("Fiscal years", "DocType", "Fiscal Year", None),
 			("Cost centers", "DocType", "Cost Center", None),
 			("Currency exchange rates", "DocType", "Currency Exchange Rate", None),
@@ -574,7 +574,7 @@ FIXED_ASSETS_DESK: list[DeskSection] = [
 		"Finance",
 		[
 			("Journal Entry", "DocType", "Journal Entry", None),
-			("GL Account", "DocType", "GL Account", None),
+			("Chart of Account", "DocType", "Chart of Account", None),
 			("Cost Center", "DocType", "Cost Center", None),
 		],
 	),
@@ -906,7 +906,7 @@ EDUCATION_DESK: list[DeskSection] = [
 		"Finance",
 		[
 			("Journal Entry", "DocType", "Journal Entry", None),
-			("GL Account", "DocType", "GL Account", None),
+			("Chart of Account", "DocType", "Chart of Account", None),
 		],
 	),
 	(
@@ -1046,7 +1046,7 @@ MANUFACTURING_DESK: list[DeskSection] = [
 		"Costing & finance",
 		[
 			("Journal Entry", "DocType", "Journal Entry", None),
-			("GL Account", "DocType", "GL Account", None),
+			("Chart of Account", "DocType", "Chart of Account", None),
 			("Cost Center", "DocType", "Cost Center", None),
 		],
 	),
@@ -1240,7 +1240,7 @@ TRADING_DESK: list[DeskSection] = [
 			("Sales Invoice", "DocType", "Sales Invoice", None),
 			("Payment Entry", "DocType", "Payment Entry", None),
 			("Journal Entry", "DocType", "Journal Entry", None),
-			("GL Account", "DocType", "GL Account", None),
+			("Chart of Account", "DocType", "Chart of Account", None),
 			("Cost Center", "DocType", "Cost Center", None),
 		],
 	),
@@ -1462,9 +1462,9 @@ AUDIT_DESK: list[DeskSection] = [
 	(
 		"Reports · IFRS statements & ledgers",
 		[
-			("Trial balance", "Report", "Trial Balance", "GL Account"),
-			("Income statement", "Report", "Income Statement", "GL Account"),
-			("Balance sheet", "Report", "Balance Sheet", "GL Account"),
+			("Trial balance", "Report", "Trial Balance", "Chart of Account"),
+			("Income statement", "Report", "Income Statement", "Chart of Account"),
+			("Balance sheet", "Report", "Balance Sheet", "Chart of Account"),
 			("Cash flow (structured)", "Report", "Cash Flow Statement (Structured)", "Journal Entry"),
 			("General Ledger", "Report", "General Ledger", "Journal Entry"),
 			("General Journal", "Report", "General Journal", "Journal Entry"),

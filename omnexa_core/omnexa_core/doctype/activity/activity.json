@@ -176,21 +176,21 @@
    "fieldname": "default_income_account",
    "fieldtype": "Link",
    "label": "Default Income Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "Suggested income account for transactions tagged with this dimension."
   },
   {
    "fieldname": "default_expense_account",
    "fieldtype": "Link",
    "label": "Default Expense Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "Suggested expense account for transactions tagged with this dimension."
   },
   {
    "fieldname": "default_cogs_account",
    "fieldtype": "Link",
    "label": "Default COGS Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "Suggested cost-of-goods account for stock-related transactions."
   },
   {

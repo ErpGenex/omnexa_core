@@ -21,8 +21,8 @@ _HINT_FIELD_TO_DOCTYPE = {
 	"employee": "Employee",
 	"item": "Item",
 	"item_code": "Item",
-	"account": "GL Account",
-	"gl_account": "GL Account"
+	"account": "Chart of Account",
+	"gl_account": "Chart of Account"
 	}
 
 

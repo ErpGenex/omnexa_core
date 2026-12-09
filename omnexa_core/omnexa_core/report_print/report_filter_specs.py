@@ -40,7 +40,7 @@ _ACCOUNT = {
 	"fieldname": "account",
 	"fieldtype": "Link",
 	"label": "Account",
-	"options": "GL Account",
+	"options": "Chart of Account",
 	"width": "180px"
 	}
 _PARTY_CUSTOMER = {

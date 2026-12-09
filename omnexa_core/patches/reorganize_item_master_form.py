@@ -31,11 +31,11 @@ def _reorganize_item_custom_fields():
 	},
 			{"fieldname": "standard_selling_rate", "label": "Standard Selling Rate", "fieldtype": "Currency", "insert_after": "is_sales_item"
 	},
-			{"fieldname": "default_sales_account", "label": "Default Sales Account", "fieldtype": "Link", "options": "GL Account", "insert_after": "standard_selling_rate"
+			{"fieldname": "default_sales_account", "label": "Default Sales Account", "fieldtype": "Link", "options": "Chart of Account", "insert_after": "standard_selling_rate"
 	},
 			{"fieldname": "standard_purchase_rate", "label": "Standard Purchase Rate", "fieldtype": "Currency", "insert_after": "is_purchase_item"
 	},
-			{"fieldname": "default_purchase_account", "label": "Default Purchase Account", "fieldtype": "Link", "options": "GL Account", "insert_after": "standard_purchase_rate"
+			{"fieldname": "default_purchase_account", "label": "Default Purchase Account", "fieldtype": "Link", "options": "Chart of Account", "insert_after": "standard_purchase_rate"
 	},
 			{"fieldname": "default_warehouse", "label": "Default Warehouse", "fieldtype": "Link", "options": "Warehouse", "insert_after": "current_stock_qty"
 	},
@@ -55,7 +55,7 @@ def _reorganize_item_custom_fields():
 	},
 			{"fieldname": "tab_break_accounts", "label": "Accounts & Costing", "fieldtype": "Tab Break", "insert_after": "requires_dynamic_composition"
 	},
-			{"fieldname": "default_expense_account", "label": "Default Expense Account", "fieldtype": "Link", "options": "GL Account", "insert_after": "tab_break_accounts"
+			{"fieldname": "default_expense_account", "label": "Default Expense Account", "fieldtype": "Link", "options": "Chart of Account", "insert_after": "tab_break_accounts"
 	},
 			{"fieldname": "item_cost_center", "label": "Cost Center", "fieldtype": "Link", "options": "Cost Center", "insert_after": "default_expense_account"
 	},

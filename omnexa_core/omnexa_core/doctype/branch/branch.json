@@ -404,28 +404,28 @@
    "fieldname": "branch_default_petty_cash_gl",
    "fieldtype": "Link",
    "label": "Branch petty cash GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
    "fieldname": "branch_default_bank_gl",
    "fieldtype": "Link",
    "label": "Branch bank (operating) GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
    "fieldname": "branch_default_receivable_gl",
    "fieldtype": "Link",
    "label": "Branch trade receivable GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal && !doc.inherit_company_financial_defaults",
    "fieldname": "branch_default_trade_payable_gl",
    "fieldtype": "Link",
    "label": "Branch trade payables GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "branch_manager",

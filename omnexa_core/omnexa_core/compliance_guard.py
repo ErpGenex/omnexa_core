@@ -42,7 +42,7 @@ _CURRENCY_EXEMPT_DOCTYPES = frozenset(
 		"Supplier",
 		"Item",
 		"Warehouse",
-		"GL Account",
+		"Chart of Account",
 		"Cost Center",
 	}
 )
@@ -143,7 +143,7 @@ def _journal_has_lease_accounts(doc) -> tuple[bool, bool]:
 		acc = row.get("account")
 		if not acc:
 			continue
-		acc_no = frappe.db.get_value("GL Account", acc, "account_number") or ""
+		acc_no = frappe.db.get_value("Chart of Account", acc, "account_number") or ""
 		if str(acc_no).startswith("1204"):
 			has_rou = True
 		if str(acc_no).startswith("2106") or str(acc_no).startswith("2202"):

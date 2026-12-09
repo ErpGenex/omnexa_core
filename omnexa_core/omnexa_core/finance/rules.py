@@ -62,7 +62,7 @@ def _doc_amount(doc) -> float:
 def _gl_account_activity(account: str) -> str:
 	if not account:
 		return ""
-	return frappe.db.get_value("GL Account", account, "activity") or ""
+	return frappe.db.get_value("Chart of Account", account, "activity") or ""
 
 
 def _doc_activities(doc) -> set:

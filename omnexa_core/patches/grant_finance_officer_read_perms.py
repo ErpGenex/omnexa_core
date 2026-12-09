@@ -37,7 +37,7 @@ READ_ONLY_DOCTYPES = (
 	"Branch Activity",
 	"Customer",
 	"Supplier",
-	"GL Account",
+	"Chart of Account",
 	"Account Type",
 	"Cost Center",
 	"Project",

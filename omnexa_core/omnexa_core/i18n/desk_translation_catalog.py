@@ -81,7 +81,7 @@ WORKSPACE_GLOBAL_AR: dict[str, str] = {
 	"Purchase Invoice": "فاتورة شراء",
 	"Payment Entry": "سند قبض/صرف",
 	"Journal Entry": "قيد يومية",
-	"GL Account": "حساب GL",
+	"Chart of Account": "حساب GL",
 	"Chart of Accounts": "دليل الحسابات",
 	"Cost Center": "مركز التكلفة",
 	"Company": "الشركة",

@@ -451,7 +451,7 @@
    "fieldname": "default_petty_cash_gl",
    "fieldtype": "Link",
    "label": "Default petty cash GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -459,7 +459,7 @@
    "fieldname": "default_bank_operating_gl",
    "fieldtype": "Link",
    "label": "Default bank (operating) GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -467,7 +467,7 @@
    "fieldname": "default_receivable_gl",
    "fieldtype": "Link",
    "label": "Default trade receivable GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "column_ifrs_gl_1",
@@ -479,7 +479,7 @@
    "fieldname": "default_inventory_gl",
    "fieldtype": "Link",
    "label": "Default inventory GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -487,7 +487,7 @@
    "fieldname": "default_advance_to_supplier_gl",
    "fieldtype": "Link",
    "label": "Default advances to suppliers GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -495,7 +495,7 @@
    "fieldname": "default_input_vat_gl",
    "fieldtype": "Link",
    "label": "Default input VAT / recoverable GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -503,7 +503,7 @@
    "fieldname": "default_other_receivable_gl",
    "fieldtype": "Link",
    "label": "Default other receivables GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "column_ifrs_gl_2",
@@ -515,7 +515,7 @@
    "fieldname": "default_trade_payable_gl",
    "fieldtype": "Link",
    "label": "Default trade payables GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -523,7 +523,7 @@
    "fieldname": "default_output_vat_gl",
    "fieldtype": "Link",
    "label": "Default output VAT / payable GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -531,7 +531,7 @@
    "fieldname": "default_customer_advances_gl",
    "fieldtype": "Link",
    "label": "Default customer advances GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "column_ifrs_gl_3",
@@ -543,7 +543,7 @@
    "fieldname": "default_share_capital_gl",
    "fieldtype": "Link",
    "label": "Default share capital GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -551,7 +551,7 @@
    "fieldname": "default_retained_earnings_gl",
    "fieldtype": "Link",
    "label": "Default retained earnings GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "column_ifrs_gl_4",
@@ -563,7 +563,7 @@
    "fieldname": "default_sales_revenue_gl",
    "fieldtype": "Link",
    "label": "Default sales revenue GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -571,7 +571,7 @@
    "fieldname": "default_service_revenue_gl",
    "fieldtype": "Link",
    "label": "Default service revenue GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -579,7 +579,7 @@
    "fieldname": "default_cogs_gl",
    "fieldtype": "Link",
    "label": "Default cost of goods sold GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -587,7 +587,7 @@
    "fieldname": "default_opex_gl",
    "fieldtype": "Link",
    "label": "Default operating expense (G&A) GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "depends_on": "eval:!doc.__islocal",
@@ -595,7 +595,7 @@
    "fieldname": "default_finance_cost_gl",
    "fieldtype": "Link",
    "label": "Default finance cost GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldtype": "Section Break",
