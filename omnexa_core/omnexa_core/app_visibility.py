@@ -522,14 +522,20 @@ def set_group_desk_visibility(group_key: str, hidden: int = 1) -> dict:
 
 @frappe.whitelist()
 def get_apps():
-	"""Filter Desk /apps launcher — manual hide + company activity scope."""
+	"""Filter Desk /apps launcher — manual hide + company activity scope + official order."""
 	from frappe.apps import get_apps as frappe_get_apps
 
 	apps = frappe_get_apps()
 	hidden = get_desk_hidden_for_user()
-	if not hidden:
-		return apps
-	return [app for app in apps if app.get("name") not in hidden]
+	if hidden:
+		apps = [app for app in apps if app.get("name") not in hidden]
+	try:
+		from omnexa_core.omnexa_core.app_navigation_registry import order_apps
+
+		apps = order_apps(apps)
+	except Exception:
+		pass
+	return apps
 
 
 def _module_app_name(module: str | None) -> str | None:

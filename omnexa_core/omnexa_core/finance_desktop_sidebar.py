@@ -151,6 +151,18 @@ def filter_workspace_sidebar(result: dict) -> dict:
 	if len(filtered) != len(pages):
 		result = {**result, "pages": filtered}
 
+	# Official centralized navigation order (omnexa_core registry).
+	# Installed/permission filtering already happened upstream; this only
+	# assigns the fixed system order — same on every device/site.
+	try:
+		from omnexa_core.omnexa_core.app_navigation_registry import order_sidebar_pages
+
+		ordered = order_sidebar_pages(result.get("pages") or [])
+		if ordered != (result.get("pages") or []):
+			result = {**result, "pages": ordered}
+	except Exception:
+		frappe.log_error(title="Omnexa: navigation ordering failed")
+
 	return result
 
 

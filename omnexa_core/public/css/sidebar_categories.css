@@ -108,3 +108,16 @@
 		padding-left: 20px;
 	}
 }
+
+/* Official navigation: high-contrast black labels (light mode) */
+.standard-sidebar .sidebar-item-label,
+.desk-sidebar .sidebar-item-label,
+.sidebar-item-container .sidebar-item-label {
+	color: #000000 !important;
+}
+
+[data-theme-mode="dark"] .standard-sidebar .sidebar-item-label,
+[data-theme-mode="dark"] .desk-sidebar .sidebar-item-label,
+[data-theme-mode="dark"] .sidebar-item-container .sidebar-item-label {
+	color: #e5edf7 !important;
+}
