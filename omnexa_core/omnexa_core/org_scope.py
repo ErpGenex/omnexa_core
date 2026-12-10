@@ -51,6 +51,7 @@ _SCOPE_EXEMPT_DOCTYPES = {
 	"CoA Settings", "CoA Segment Schema Version", "CoA Reset Audit Log",
 	"Company Partner Legal Setup", "Currency Exchange Rate", "Fiscal Year",
 	"Leave Policy", "Mode of Payment", "POS Profile", "Project Template",
+	"PM Project Template", "PM Template Stage",
 	"Purchase Approval Rule", "Approval Limit", "Tax Rule", "CRM Activity",
 	"Shipment Carrier", "Batch", "Serial Number",
 	"HR Department", "HR Leave Type", "HR Shift Type",
