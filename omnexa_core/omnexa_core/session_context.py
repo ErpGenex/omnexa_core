@@ -382,8 +382,8 @@ def search_activities_for_link(
 	forwards a fixed set of kwargs, so ``company``/``branch`` are read from
 	``frappe.form_dict`` (they are sent by the report's ``get_query``).
 
-	Returns ``[{value, description}]`` so it can be used as a Link control
-	``get_query`` ``query`` method inside reports.
+	Returns ``[(value, description)]`` tuples as required by
+	``frappe.desk.search.search_link`` for Link-field ``get_query`` lookups.
 	"""
 	company = frappe.form_dict.get("company") or None
 	branch = frappe.form_dict.get("branch") or None
@@ -405,7 +405,7 @@ def search_activities_for_link(
 		label = r.get("activity_name_en") or r.get("name")
 		if needle and needle not in (r.get("name") or "").lower() and needle not in (label or "").lower():
 			continue
-		out.append({"value": r["name"], "description": label})
+		out.append((r["name"], label))
 	return out
 
 
