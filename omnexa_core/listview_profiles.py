@@ -103,11 +103,13 @@ DOCTYPES = {
 
     # ===================== SALES =====================
     "Customer": {"module": "Sales", "columns": [
-        "customer_name", "customer_group", "territory", "customer_type",
-        "default_price_list", "mobile_no", "email_id", "disabled"]},
+        "customer_name", "customer_code", "customer_type", "status",
+        "default_currency", "email", "phone", "payment_terms",
+        "credit_rating", "onboarding_date", "company", "branch"]},
     "Supplier": {"module": "Purchasing", "columns": [
-        "supplier_name", "supplier_group", "supplier_type", "country",
-        "default_currency", "mobile_no", "email_id", "disabled"]},
+        "supplier_name", "supplier_name_ar", "supplier_code",
+        "supplier_type", "supplier_category", "status", "default_currency",
+        "email", "phone", "payment_terms", "company", "branch"]},
     "Sales Order": {"module": "Sales", "columns": [
         "customer", "transaction_date", "delivery_date", "grand_total",
         "status", "per_delivered", "per_billed", "company", "branch"]},
@@ -298,8 +300,9 @@ DOCTYPES = {
 
     # ===================== HEALTHCARE =====================
     "Healthcare Patient": {"module": "Healthcare", "columns": [
-        "patient_name", "sex", "blood_group", "dob", "mobile", "email",
-        "disabled"]},
+        "full_name", "gender", "birth_date", "blood_group", "nationality",
+        "marital_status", "registration_status", "managing_facility",
+        "billing_customer", "party", "company", "branch"]},
     "Healthcare Appointment": {"module": "Healthcare", "columns": [
         "patient", "practitioner", "appointment_date", "appointment_time",
         "status", "company", "branch"]},
@@ -336,8 +339,14 @@ DOCTYPES = {
 
     # ===================== EDUCATION =====================
     "Education Student": {"module": "Education", "columns": [
-        "student_name", "student_id", "program", "department",
-        "enrollment_date", "status", "email", "mobile_no"]},
+        "student_name", "student_code", "grade_level", "section",
+        "institution", "campus", "admission_date", "status",
+        "guardian_name", "guardian_phone", "customer", "party",
+        "company", "branch"]},
+    "Nursery Student": {"module": "Education", "columns": [
+        "full_name_en", "full_name_ar", "student_id", "gender",
+        "birth_date", "age_group", "class_room", "joining_date",
+        "status", "blood_group", "customer", "party", "company", "branch"]},
     "Education Student Enrollment": {"module": "Education", "columns": [
         "student", "program", "academic_year", "status", "company",
         "branch"]},
@@ -438,11 +447,32 @@ DOCTYPES = {
     "Web Form": {"module": "Admin", "columns": [
         "title", "doc_type", "published", "login_required"]},
     "Party": {"module": "Admin", "columns": [
-        "party_name", "party_type", "party_group", "email_id",
-        "mobile_no", "disabled"]},
+        "display_name", "party_name_en", "party_name_ar", "status",
+        "party_type", "primary_mobile", "email", "customer", "supplier",
+        "company", "branch", "activity"]},
+    "Company Partner": {"module": "Admin", "columns": [
+        "partner_name", "partner_type", "role", "status", "id_number",
+        "id_expiry", "company", "branch", "activity", "party"]},
     "Address": {"module": "Admin", "columns": [
         "address_title", "address_type", "city", "state", "country",
         "pincode"]},
+
+    # ===================== PARTY INDUSTRY PROFILES =====================
+    "Contractor Profile": {"module": "Projects", "columns": [
+        "party", "contractor_grade", "main_trade", "cr_number",
+        "trade_license_no", "insurance_policy_no", "approval_status",
+        "last_performance_rating", "contact_name", "contact_phone",
+        "company", "branch", "activity"]},
+    "Subcontractor Profile": {"module": "Projects", "columns": [
+        "party", "trade_specialty", "main_trade", "cr_number",
+        "trade_license_no", "insurance_policy_no", "approval_status",
+        "last_performance_rating", "contact_name", "contact_phone",
+        "company", "branch", "activity"]},
+    "Consultant Profile": {"module": "Projects", "columns": [
+        "party", "consultancy_grade", "specialization",
+        "engineering_license_no", "professional_indemnity_no",
+        "approval_status", "status", "last_performance_rating",
+        "contact_name", "contact_phone", "company", "branch", "activity"]},
 }
 
 def get_profile(doctype):
