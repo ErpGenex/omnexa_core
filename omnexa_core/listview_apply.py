@@ -217,7 +217,11 @@ def _build_fields(meta, profile_columns, existing_fields):
     return ordered[:MAX_STORED_FIELDS], max(n_primary, 0)
 
 
-def _apply_one(doctype, use_fallback=True, commit=False):
+def _existing_field_count(existing_fields):
+    return len(existing_fields) if isinstance(existing_fields, list) else 0
+
+
+def _apply_one(doctype, use_fallback=True, commit=False, enrich_only=False):
     """Apply the column profile to a single DocType. Returns a result dict."""
     meta = _meta(doctype)
 
@@ -238,6 +242,12 @@ def _apply_one(doctype, use_fallback=True, commit=False):
             existing_fields = json.loads(existing.fields)
         except Exception:
             existing_fields = []
+
+    # Migrate-time mode: never touch lists that are already information-rich,
+    # so user/admin column tuning is preserved across migrations.
+    if enrich_only and _existing_field_count(existing_fields) >= MIN_VISIBLE_FIELDS:
+        return {"doctype": doctype, "status": "skipped",
+                "reason": "already rich"}
 
     # Auto-detected columns act as a supplement for BOTH explicit profiles and
     # the generic fallback, so a curated profile never yields a sparse list
@@ -298,7 +308,7 @@ def apply_doctype(doctype, use_fallback=True, commit=True):
     return res
 
 
-def apply_all(use_fallback=True, commit=True, limit=None):
+def apply_all(use_fallback=True, commit=True, limit=None, enrich_only=False):
     """Apply profiles to all explicit-profile DocTypes plus (optionally)
     every other column-able DocType via the generic fallback.
 
@@ -310,7 +320,8 @@ def apply_all(use_fallback=True, commit=True, limit=None):
     targets = sorted(all_profile_doctypes())
     for dt in targets:
         try:
-            r = _apply_one(dt, use_fallback=False, commit=False)
+            r = _apply_one(dt, use_fallback=False, commit=False,
+                           enrich_only=enrich_only)
             (results["updated"] if r["status"] == "updated"
              else results["skipped"]).append(r)
         except Exception as e:  # noqa: BLE001
@@ -329,7 +340,8 @@ def apply_all(use_fallback=True, commit=True, limit=None):
             if limit and len(results["updated"]) >= limit:
                 break
             try:
-                r = _apply_one(dt, use_fallback=True, commit=False)
+                r = _apply_one(dt, use_fallback=True, commit=False,
+                               enrich_only=enrich_only)
                 (results["updated"] if r["status"] == "updated"
                  else results["skipped"]).append(r)
             except Exception as e:  # noqa: BLE001
@@ -342,3 +354,13 @@ def apply_all(use_fallback=True, commit=True, limit=None):
         "listview apply: updated=%d skipped=%d errors=%d",
         len(results["updated"]), len(results["skipped"]), len(results["errors"]))
     return results
+
+
+def apply_listview_profiles_after_migrate():
+    """after_migrate hook — enrich only sparse/missing lists so curated and
+    user-tuned columns are never reset by migrations."""
+    try:
+        apply_all(use_fallback=True, commit=True, enrich_only=True)
+    except Exception:  # noqa: BLE001
+        frappe.log_error(
+            frappe.get_traceback(), "listview_profiles_after_migrate")

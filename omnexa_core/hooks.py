@@ -173,6 +173,7 @@ after_install = "omnexa_core.install.after_install"
 before_migrate = "omnexa_core.install.before_migrate"
 after_migrate = [
 	"omnexa_core.install.after_migrate",
+	"omnexa_core.listview_apply.apply_listview_profiles_after_migrate",
 ]
 setup_wizard_requires = ["/assets/omnexa_core/js/omnexa_core_setup_wizard.js"]
 setup_wizard_complete = "omnexa_core.install.setup_wizard_create_core_masters"
