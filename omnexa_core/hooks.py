@@ -53,7 +53,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/omnexa-desk.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
 	"/assets/omnexa_core/css/master_data_screens.css?v=20261210",
-	"/assets/omnexa_core/css/workspace_compact_header.css?v=20261213a",
+	"/assets/omnexa_core/css/workspace_compact_header.css?v=20261214a",
 ]
 app_include_js = [
 	"/assets/omnexa_core/js/route_aliases.js?v=20261209b",
@@ -101,7 +101,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/portal_loader.js?v=20261206",
 	"/assets/omnexa_core/js/unified_report_layout.js?v=20261213e",
 	"/assets/omnexa_core/js/report_org_context.js?v=20261213b",
-	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261213b",
+	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261214a",
 ]
 
 # Fallback logo URL if Navbar Settings has no app_logo value.

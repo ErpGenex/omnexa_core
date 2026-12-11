@@ -72,6 +72,12 @@ body.egx-desk-page .page-head .title-text {
 
 /* ---- unified statistics accordion ---- */
 .egx-statistics {
+	/* the redactor is a flex-wrap row — claim the full row so the
+	   statistics section always spans the whole workspace width */
+	flex: 0 0 100%;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
 	margin: 12px 0;
 	background: #fff;
 	border: 1px solid #DCE3EC;
@@ -112,8 +118,16 @@ body.egx-desk-page .page-head .title-text {
 }
 .egx-statistics-body {
 	padding: 14px 16px;
+	/* mirror .codex-editor__redactor so moved .ce-block children keep
+	   their bootstrap col-* proportions across the full width */
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0 -7px;
 }
-/* keep moved ce-blocks flowing in the original grid */
+/* moved blocks keep their col-* flex-basis; just restore vertical rhythm */
 .egx-statistics-body > .ce-block {
 	margin-bottom: 12px;
+}
+.egx-statistics-body > .ce-block:last-child {
+	margin-bottom: 0;
 }
