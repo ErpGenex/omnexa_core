@@ -874,6 +874,12 @@ def run_site_hardening_after_app_changes():
 		ensure_navbar_scope_fields_hidden()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: hide navbar scope form fields")
+	try:
+		from omnexa_core.omnexa_core.org_scope_fields import ensure_org_scope_fields
+
+		ensure_org_scope_fields()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: ensure org scope fields")
 	ensure_default_workspace_dashboard()
 	ensure_dashboard_compliance_cards()
 	ensure_dashboard_inventory_cards()

@@ -29,6 +29,11 @@ SCOPE_FIELD_PROPS = (
 	("hidden", "1", "Check"),
 	("read_only", "1", "Check"),
 	("in_standard_filter", "0", "Check"),
+	# A hidden field can never be filled manually — keeping it mandatory
+	# makes the DocType fail validation ("hidden and mandatory without
+	# default") on any Custom Field / DocType save. Values are auto-filled
+	# by ``user_context.apply_company_branch_defaults`` instead.
+	("reqd", "0", "Check"),
 )
 
 
