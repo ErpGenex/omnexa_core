@@ -880,6 +880,12 @@ def run_site_hardening_after_app_changes():
 		ensure_org_scope_fields()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa Core: ensure org scope fields")
+	try:
+		from omnexa_core.omnexa_core.universal_print_format import ensure_universal_print_formats
+
+		ensure_universal_print_formats()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: ensure universal print formats")
 	ensure_default_workspace_dashboard()
 	ensure_dashboard_compliance_cards()
 	ensure_dashboard_inventory_cards()
