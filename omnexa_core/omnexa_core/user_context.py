@@ -177,6 +177,15 @@ def _resolve_activity_from_links(doc) -> str | None:
 	return None
 
 
+def _is_system_activity(name: str | None) -> bool:
+	if not name:
+		return False
+	try:
+		return bool(frappe.db.get_value("Activity", name, "is_system"))
+	except Exception:
+		return False
+
+
 def _apply_activity_default(doc, ctx: dict | None = None, navbar_fallback: bool = True) -> None:
 	"""Auto-fill ``activity``: linked project/party masters first, then the
 	activity selected in the top-bar (navbar) scope filter."""
@@ -188,6 +197,10 @@ def _apply_activity_default(doc, ctx: dict | None = None, navbar_fallback: bool 
 		act = _resolve_activity_from_links(doc)
 		if not act and navbar_fallback and ctx:
 			act = (ctx.get("selected_activity") or ctx.get("activity") or "").strip() or None
+			if act and _is_system_activity(act):
+				# Static/system activities belong to Company/Branch settings only —
+				# never auto-assign them to transactional documents.
+				act = None
 			doc.activity = act or ""
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "activity default resolution failed")

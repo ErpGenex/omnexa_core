@@ -11,6 +11,8 @@ import frappe
 def clear_privileged_view_context(user: str = "Administrator") -> None:
 	"""Reset desk company/branch view scope so tests are not polluted by MLAB defaults."""
 	from omnexa_core.omnexa_core.session_context import (
+		_ACTIVITY_KEY,
+		_ADMIN_ACTIVITY_SCOPE_KEY,
 		_BRANCH_KEY,
 		_COMPANY_KEY,
 		_VIEW_ALL_KEY,
@@ -21,6 +23,8 @@ def clear_privileged_view_context(user: str = "Administrator") -> None:
 	_set_user_default(_COMPANY_KEY, None, user)
 	_set_user_default(_BRANCH_KEY, None, user)
 	_set_user_default(_VIEW_ALL_KEY, "0", user)
+	_set_user_default(_ACTIVITY_KEY, None, user)
+	_set_user_default(_ADMIN_ACTIVITY_SCOPE_KEY, None, user)
 	frappe.clear_cache(user=user)
 
 
