@@ -17,6 +17,7 @@ Branch/Company settings — they are never user-managed records.
 from __future__ import annotations
 
 import frappe
+from frappe import _
 
 
 # Only the Branch Activity screen (branch/company settings) may pick a
