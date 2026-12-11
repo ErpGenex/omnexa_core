@@ -200,11 +200,20 @@
 	}
 
 	function find_redactor(page) {
-		return (
-			page.querySelector(".codex-editor__redactor") ||
-			page.querySelector(".ce-block__content") ||
-			null
-		);
+		var redactor = page.querySelector(".codex-editor__redactor");
+		if (redactor) return redactor;
+		// Fallback: some custom desk pages render blocks without the
+		// codex redactor wrapper. Climb from the first .ce-block to the
+		// nearest ancestor that directly parents multiple blocks — never
+		// nest the accordion inside a single (possibly half-width) column.
+		var blocks = page.querySelectorAll(".ce-block");
+		if (!blocks.length) return null;
+		var parent = blocks[0].parentElement;
+		while (parent && parent !== document.body) {
+			if (parent.querySelectorAll(":scope > .ce-block").length > 1) return parent;
+			parent = parent.parentElement;
+		}
+		return blocks[0].parentElement;
 	}
 
 	function build_statistics() {
