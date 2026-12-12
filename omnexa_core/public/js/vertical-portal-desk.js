@@ -554,6 +554,8 @@ frappe.provide("omnexa_core.vertical_portal");
 			document.body.classList.remove("omnexa-role-portal-active", "no-sidebar");
 			document.body.removeAttribute("data-sidebar");
 			$(".page-container").removeClass("omnexa-role-portal-page");
+			// restore sidebars hidden inline by scrubLegacySidebars on portal pages
+			$(".desk-sidebar, .list-sidebar, .layout-side-section").css("display", "");
 		});
 	}
 
