@@ -49,10 +49,11 @@ def log_security_event(event_type, user=None, actor=None, target_doctype=None,
 					   reason=None):
 	"""Append-only security audit record. Never logs secrets."""
 	try:
-		ip = frappe.local.request_ip if getattr(frappe.local, "request", None) else None
-		ua = ""
-		if getattr(frappe.local, "request", None):
-			ua = (frappe.local.request.headers.get("User-Agent") or "")[:500]
+		ip = ua = None
+		req = getattr(frappe.local, "request", None)
+		if req is not None:
+			ip = getattr(frappe.local, "request_ip", None)
+			ua = (req.headers.get("User-Agent") or "")[:500]
 		doc = frappe.new_doc("IAM Security Event")
 		doc.event_type = event_type
 		doc.user = user or frappe.session.user
@@ -400,3 +401,12 @@ def sync_application_registry():
 			doc.is_active = 0
 			doc.save(ignore_permissions=True)
 	return len(installed)
+
+
+# ------------------------------------------------------- cache invalidation
+
+def invalidate_iam_caches(doc=None, method=None, **kwargs):
+	"""Clear per-request IAM caches when policies/exceptions/roles change."""
+	for attr in ("_iam_exc_cache", "_iam_field_cache"):
+		if hasattr(frappe.local, attr):
+			delattr(frappe.local, attr)

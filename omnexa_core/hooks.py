@@ -491,3 +491,17 @@ on_login = ["omnexa_core.omnexa_core.iam.audit_hooks.on_login"]
 on_logout = ["omnexa_core.omnexa_core.iam.audit_hooks.on_logout"]
 
 after_migrate = list(after_migrate) + ["omnexa_core.omnexa_core.iam.install.bootstrap"]
+
+# Invalidate per-request IAM caches whenever policies/exceptions change.
+for _iam_dt in ("IAM Access Exception", "IAM Field Policy", "Role", "Has Role"):
+	doc_events.setdefault(_iam_dt, {})
+	for _ev in ("on_update", "on_trash", "after_insert"):
+		_cur = doc_events[_iam_dt].get(_ev)
+		_inv = "omnexa_core.omnexa_core.iam.engine.invalidate_iam_caches"
+		if _cur is None:
+			doc_events[_iam_dt][_ev] = _inv
+		elif isinstance(_cur, list):
+			if _inv not in _cur:
+				_cur.append(_inv)
+		elif _cur != _inv:
+			doc_events[_iam_dt][_ev] = [_cur, _inv]

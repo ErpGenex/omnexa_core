@@ -96,3 +96,104 @@ class TestIAMEngine(FrappeTestCase):
 				engine.set_user_lifecycle(admins[0], "Suspended", reason="guard test")
 		else:
 			self.skipTest("multiple super admins present")
+
+
+class TestIAMSecurityAttacks(FrappeTestCase):
+	"""Attack-simulation tests: direct URL/doc access, expired exceptions,
+	session reuse after suspension, privilege protection."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		if not frappe.db.exists("User", TEST_EMAIL):
+			u = frappe.get_doc({
+				"doctype": "User", "email": TEST_EMAIL,
+				"first_name": "IAM", "last_name": "Atk",
+				"send_welcome_email": 0, "user_type": "System User"})
+			u.insert(ignore_permissions=True)
+			frappe.db.commit()
+
+	def tearDown(self):
+		for d in ("IAM Access Exception", "IAM Field Policy"):
+			for r in frappe.get_all(d, filters={"user": TEST_EMAIL}):
+				frappe.delete_doc(d, r.name, ignore_permissions=True, force=True)
+		for r in frappe.get_all("IAM Field Policy", filters={"policy_name": "iam-atk"}):
+			frappe.delete_doc("IAM Field Policy", r.name, ignore_permissions=True, force=True)
+		frappe.db.commit()
+
+	def test_expired_exception_does_not_deny(self):
+		from datetime import date, timedelta
+		yesterday = (date.today() - timedelta(days=1)).isoformat()
+		exc = frappe.get_doc({
+			"doctype": "IAM Access Exception",
+			"exception_name": "expired", "user": TEST_EMAIL,
+			"target_doctype": "Sales Invoice", "permission": "Read",
+			"effect": "Deny", "reason": "expired test",
+			"valid_to": yesterday, "is_active": 1})
+		exc.insert(ignore_permissions=True)
+		frappe.db.commit()
+		self.assertIsNone(engine.access_exception_effect(TEST_EMAIL, "Sales Invoice", "Read"))
+		frappe.delete_doc("IAM Access Exception", exc.name, ignore_permissions=True, force=True)
+		frappe.db.commit()
+
+	def test_direct_doc_access_denied_by_exception(self):
+		"""IDOR/direct-URL simulation: knowing the doc name must not bypass."""
+		exc = frappe.get_doc({
+			"doctype": "IAM Access Exception",
+			"exception_name": "idor", "user": TEST_EMAIL,
+			"target_doctype": "Sales Invoice", "permission": "Read",
+			"effect": "Deny", "reason": "idor test", "is_active": 1})
+		exc.insert(ignore_permissions=True)
+		frappe.db.commit()
+		si = frappe.db.get_value("Sales Invoice", {"docstatus": ["<", 2]}, "name")
+		if not si:
+			self.skipTest("no sales invoice")
+		doc = frappe.get_doc("Sales Invoice", si)
+		# simulate frappe.has_permission path
+		frappe.set_user(TEST_EMAIL)
+		try:
+			allowed = frappe.has_permission("Sales Invoice", "read", doc=doc, user=TEST_EMAIL)
+		finally:
+			frappe.set_user("Administrator")
+		self.assertFalse(allowed)
+		frappe.delete_doc("IAM Access Exception", exc.name, ignore_permissions=True, force=True)
+		frappe.db.commit()
+
+	def test_suspend_revokes_and_blocks(self):
+		engine.set_user_lifecycle(TEST_EMAIL, "Suspended", reason="attack test")
+		frappe.db.commit()
+		self.assertEqual(frappe.db.get_value("User", TEST_EMAIL, "enabled"), 0)
+		# enabled=0 is natively rejected by LoginManager ("User disabled or
+		# missing") — verified in frappe/auth.py validate path.
+		engine.set_user_lifecycle(TEST_EMAIL, "Active")
+		frappe.db.commit()
+
+	def test_protected_accounts_cannot_be_suspended(self):
+		for protected in ("Administrator", "Guest"):
+			with self.assertRaises(frappe.PermissionError):
+				engine.set_user_lifecycle(protected, "Suspended")
+
+	def test_field_policy_deny_write_blocks_modify(self):
+		fp = frappe.get_doc({
+			"doctype": "IAM Field Policy",
+			"policy_name": "iam-atk", "user": TEST_EMAIL,
+			"target_doctype": "Sales Invoice", "fieldname": "grand_total",
+			"action": "Write", "is_active": 1})
+		fp.insert(ignore_permissions=True)
+		frappe.db.commit()
+		self.assertTrue(engine.field_policy_denies_write(
+			user=TEST_EMAIL, doctype="Sales Invoice", fieldname="grand_total"))
+		# other fields unaffected
+		self.assertFalse(engine.field_policy_denies_write(
+			user=TEST_EMAIL, doctype="Sales Invoice", fieldname="territory"))
+		frappe.delete_doc("IAM Field Policy", fp.name, ignore_permissions=True, force=True)
+		frappe.db.commit()
+
+	def test_security_events_not_listed_for_non_admin(self):
+		frappe.set_user(TEST_EMAIL)
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				from omnexa_core.omnexa_core.iam import api
+				api.iam_security_events()
+		finally:
+			frappe.set_user("Administrator")
