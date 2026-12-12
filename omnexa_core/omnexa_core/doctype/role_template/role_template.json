@@ -22,7 +22,10 @@
   "notes_section",
   "description",
   "attachments_section",
-  "supporting_attachment"
+  "supporting_attachment",
+  "template_version",
+  "customized",
+  "category"
  ],
  "fields": [
   {
@@ -161,6 +164,26 @@
    "fetch_if_empty": 0,
    "collapsible": 0,
    "permlevel": 0
+  },
+  {
+   "fieldname": "template_version",
+   "fieldtype": "Int",
+   "label": "Template Version",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customized",
+   "fieldtype": "Check",
+   "label": "Customer Customized",
+   "read_only": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category",
+   "in_list_view": 1,
+   "in_standard_filter": 1
   }
  ],
  "index_web_pages_for_search": 1,

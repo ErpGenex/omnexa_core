@@ -1,0 +1,20 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Core",
+ "name": "iam-console",
+ "page_name": "iam-console",
+ "standard": "Yes",
+ "title": "IAM Console",
+ "icon": "lock",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "IAM Administrator"
+  },
+  {
+   "role": "Access Manager"
+  }
+ ]
+}

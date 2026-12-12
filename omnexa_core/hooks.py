@@ -465,3 +465,29 @@ fixtures = [
 # Desk boot: replace legacy product name in Success Action / notes payloads.
 boot_session = "omnexa_core.erpgenex_brand.boot_session"
 
+
+# ---------------------------------------------------------------------------
+# Enterprise IAM layer — additive hooks only, zero Frappe modification.
+# ---------------------------------------------------------------------------
+_IAM_ONLOAD = "omnexa_core.omnexa_core.iam.engine.enforce_field_policies"
+_IAM_VALIDATE = "omnexa_core.omnexa_core.iam.engine.validate_field_policies"
+_IAM_HP = "omnexa_core.omnexa_core.iam.engine.has_permission"
+
+_append_doc_event("onload", _IAM_ONLOAD)
+_append_doc_event("validate", _IAM_VALIDATE)
+
+# has_permission supports a "*" key; IAM Access Exceptions can only deny.
+_hp_star = has_permission.get("*")
+if _hp_star is None:
+	has_permission["*"] = [_IAM_HP]
+elif isinstance(_hp_star, list):
+	if _IAM_HP not in _hp_star:
+		_hp_star.append(_IAM_HP)
+elif _hp_star != _IAM_HP:
+	has_permission["*"] = [_hp_star, _IAM_HP]
+
+# Session/login audit (supported auth hooks).
+on_login = ["omnexa_core.omnexa_core.iam.audit_hooks.on_login"]
+on_logout = ["omnexa_core.omnexa_core.iam.audit_hooks.on_logout"]
+
+after_migrate = list(after_migrate) + ["omnexa_core.omnexa_core.iam.install.bootstrap"]

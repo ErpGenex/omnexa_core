@@ -9,6 +9,11 @@ from frappe.utils import cint
 
 class RoleTemplate(Document):
 	def validate(self):
+		# Any save outside the seed routine marks the template as
+		# customer-customized so future seed upgrades never silently
+		# overwrite administrator edits.
+		if not self.is_new() and not getattr(frappe.flags, "iam_template_seed", False):
+			self.customized = 1
 		if not self.roles:
 			frappe.throw(_("At least one role is required."), title=_("Role Template"))
 		seen = set()

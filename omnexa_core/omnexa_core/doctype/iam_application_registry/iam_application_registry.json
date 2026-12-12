@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 00:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "app_name",
+  "title",
+  "module",
+  "category",
+  "resources",
+  "api_methods",
+  "is_active",
+  "version",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "app_name",
+   "fieldtype": "Data",
+   "label": "App Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "module",
+   "fieldtype": "Data",
+   "label": "Module"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "resources",
+   "fieldtype": "Code",
+   "label": "Resources JSON",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "api_methods",
+   "fieldtype": "Small Text",
+   "label": "Registered API Methods"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Registry Version",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-12 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "IAM Application Registry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "permlevel": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

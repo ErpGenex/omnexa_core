@@ -836,6 +836,12 @@ def after_migrate():
 	apply_default_branding()
 	run_site_hardening_after_app_changes()
 	try:
+		from omnexa_core.omnexa_core.access_mgmt.templates import seed_role_templates
+
+		seed_role_templates()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: role template seed")
+	try:
 		from omnexa_core.omnexa_core.activity_manifest import sync_activity_manifests
 
 		sync_activity_manifests()
