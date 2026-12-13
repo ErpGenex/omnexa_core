@@ -86,6 +86,66 @@ def resolve_pos_profile(company: str, branch: str | None = None) -> str | None:
 	return frappe.db.get_value("POS Profile", filters, "name", order_by="modified desc")
 
 
+def _item_default_warehouses(item_codes: list[str]) -> list[str]:
+	"""Distinct ``Item.default_warehouse`` values for the cart's stock items."""
+	if not item_codes:
+		return []
+	rows = frappe.get_all(
+		"Item",
+		filters={"name": ["in", item_codes], "is_stock_item": 1},
+		fields=["default_warehouse"],
+	)
+	return sorted({r.default_warehouse for r in rows if r.default_warehouse})
+
+
+def resolve_retail_pos_warehouse(
+	company: str,
+	branch: str | None = None,
+	pos_profile: str | None = None,
+	item_codes: list[str] | None = None,
+) -> str:
+	"""Single warehouse every POS invoice posts stock against.
+
+	Precedence:
+	  1. unanimous ``Item.default_warehouse`` across the cart's stock items,
+	  2. ``POS Profile.default_warehouse``,
+	  3. company default warehouse (``inventory.positions.default_warehouse``),
+	  4. first active non-group warehouse of the company.
+	Throws when the company has no usable warehouse at all.
+	"""
+	if item_codes:
+		item_whs = _item_default_warehouses(item_codes)
+		if len(item_whs) == 1:
+			return item_whs[0]
+
+	if pos_profile:
+		wh = frappe.db.get_value("POS Profile", pos_profile, "default_warehouse")
+		if wh:
+			return wh
+
+	try:
+		from omnexa_accounting.inventory.positions import default_warehouse
+
+		wh = default_warehouse(company)
+		if wh:
+			return wh
+	except Exception:
+		pass
+
+	wh = frappe.db.get_value(
+		"Warehouse",
+		{"company": company, "disabled": 0, "is_group": 0},
+		"name",
+		order_by="name asc",
+	)
+	if not wh:
+		frappe.throw(
+			_("No warehouse is available for company {0}. Create a Warehouse before using Retail POS.").format(company),
+			title=_("Retail POS"),
+		)
+	return wh
+
+
 def resolve_retail_pos_eta_billing_type(branch: str) -> str:
 	"""Use E-Receipt or E-Invoice when the branch supports it; otherwise Regular."""
 	if not frappe.get_meta("Sales Invoice").has_field("eta_billing_type"):

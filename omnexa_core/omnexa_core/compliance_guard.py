@@ -100,6 +100,26 @@ def _inventory_controls_enabled() -> bool:
 def _prevent_negative_stock() -> bool:
 	return is_feature_enabled("global_inventory_prevent_negative_stock", default=True)
 
+
+def _stock_available(item: str, warehouse: str | None, company: str | None) -> float | None:
+	"""Authoritative available qty via registered inventory providers.
+
+	Apps (e.g. omnexa_accounting) may register handlers under the
+	``inventory_availability_handlers`` hook returning
+	``available_qty(item, warehouse, company)``. First non-None wins.
+	Returns None when no provider answers so callers can fall back to the
+	Item.current_stock_qty cache.
+	"""
+	for path in frappe.get_hooks("inventory_availability_handlers") or []:
+		try:
+			result = frappe.get_attr(path)(item, warehouse, company)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "inventory_availability_handler")
+			continue
+		if result is not None:
+			return flt(result)
+	return None
+
 def _inventory_adjustment_approval_enabled() -> bool:
 	return is_feature_enabled("global_inventory_adjustment_approval", default=True)
 
@@ -282,12 +302,15 @@ def enforce_global_submit_compliance(doc, method=None):
 				item = row.get("item")
 				if not item:
 					continue
-				current_qty = flt(frappe.db.get_value("Item", item, "current_stock_qty") or 0)
-				if qty - current_qty > 0.0001:
+				warehouse = row.get("s_warehouse") or doc.get("from_warehouse")
+				available = _stock_available(item, warehouse, doc.get("company"))
+				if available is None:
+					available = flt(frappe.db.get_value("Item", item, "current_stock_qty") or 0)
+				if qty - available > 0.0001:
 					_compliance_fail(
 						doc,
 						"NEGATIVE_STOCK_PREVENTED",
-						_("Negative stock prevented for item {0}. Available={1}, Required={2}").format(item, current_qty, qty),
+						_("Negative stock prevented for item {0}. Available={1}, Required={2}").format(item, available, qty),
 					)
 
 		# Stock adjustment requires reason + manager-style approval.
@@ -395,10 +418,22 @@ def enforce_global_enterprise_compliance(doc, method=None):
 		if has_field("conversion_rate") and doc.get("company"):
 			company_currency = frappe.db.get_value("Company", doc.get("company"), "default_currency")
 			if company_currency and currency != company_currency and flt(doc.get("conversion_rate")) <= 0:
-				frappe.throw(
-					_("Conversion Rate must be greater than zero for foreign-currency transactions."),
-					title=_("Compliance"),
+				# Let validate() fill the rate from Currency Exchange Rate first
+				# (same lookup as apply_multi_currency_to_invoice).
+				fx_date = doc.get("posting_date") or frappe.utils.today()
+				has_fx = frappe.db.exists("DocType", "Currency Exchange Rate") and bool(
+					frappe.db.sql(
+						"""select 1 from `tabCurrency Exchange Rate`
+						where company = %s and from_currency = %s and to_currency = %s
+						and exchange_date <= %s limit 1""",
+						(doc.company, currency, company_currency, fx_date),
+					)
 				)
+				if not has_fx:
+					frappe.throw(
+						_("Conversion Rate must be greater than zero for foreign-currency transactions."),
+						title=_("Compliance"),
+					)
 
 	if has_field("posting_date") and has_field("due_date") and doc.get("posting_date") and doc.get("due_date"):
 		if getdate(doc.get("due_date")) < getdate(doc.get("posting_date")):

@@ -862,6 +862,7 @@ def run_site_hardening_after_app_changes():
 	ensure_global_supporting_attachment_fields()
 	ensure_procurement_enterprise_fields()
 	ensure_inventory_enterprise_fields()
+	ensure_retail_item_fields()
 	ensure_finance_enterprise_fields()
 	ensure_finance_borrower_document_bootstrap()
 	ensure_wave6_global_leader_bootstrap()
@@ -1539,6 +1540,43 @@ def ensure_inventory_enterprise_fields():
 			frappe.db.commit()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: ensure_inventory_enterprise_fields")
+
+
+def ensure_retail_item_fields():
+	"""Idempotently ensure Item custom fields used by the retail POS catalog.
+
+	The bulk block in ``ensure_inventory_enterprise_fields`` only runs when
+	``item_name_ar`` is absent, so a site that already has the Arabic field but
+	lacks a retail field would break ``get_retail_items_for_manager`` with
+	"Unknown column" SQL errors. This guard checks each field independently.
+	"""
+	try:
+		if not frappe.db.exists("DocType", "Item"):
+			return
+		meta = frappe.get_meta("Item")
+
+		def _cf(fieldname, label, fieldtype, options=None, insert_after=None, **kw):
+			f = {"fieldname": fieldname, "label": label, "fieldtype": fieldtype}
+			if options:
+				f["options"] = options
+			if insert_after and meta.has_field(insert_after):
+				f["insert_after"] = insert_after
+			f.update(kw)
+			return f
+
+		fields = []
+		if not meta.has_field("default_warehouse"):
+			fields.append(_cf("default_warehouse", "Default Warehouse", "Link", options="Warehouse", insert_after="current_stock_qty"))
+		if not meta.has_field("default_sales_account"):
+			fields.append(_cf("default_sales_account", "Default Sales Account", "Link", options="Chart of Account", insert_after="standard_selling_rate"))
+		if not meta.has_field("show_in_retail_pos"):
+			fields.append(_cf("show_in_retail_pos", "Show in Retail POS", "Check", default="0"))
+		if fields:
+			create_custom_fields({"Item": fields}, update=True)
+			frappe.db.commit()
+			frappe.clear_cache(doctype="Item")
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa: ensure_retail_item_fields")
 
 
 def ensure_finance_enterprise_fields():

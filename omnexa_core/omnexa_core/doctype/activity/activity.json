@@ -300,5 +300,8 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "title_field": "activity_name_en",
+ "show_title_field_in_link": 1,
+ "search_fields": "activity_name_en,activity_name_ar,activity_code"
 }

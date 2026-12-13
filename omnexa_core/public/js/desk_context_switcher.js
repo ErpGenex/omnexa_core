@@ -133,6 +133,35 @@
 			});
 		}
 
+		// §8 — never silently drop unsaved form work when the scope changes.
+		function with_unsaved_guard(action) {
+			const frm = window.cur_frm;
+			if (!frm || !frm.is_dirty || !frm.is_dirty()) {
+				action();
+				return;
+			}
+			const d = new frappe.ui.Dialog({
+				title: __("Unsaved Changes"),
+				fields: [{
+					fieldtype: "HTML",
+					options: '<p class="text-muted">' + frappe.utils.escape_html(
+						__("The open document has unsaved changes. Save them or discard before changing the organizational context.")
+					) + "</p>",
+				}],
+				primary_action_label: __("Save & Continue"),
+				primary_action() {
+					frm.save(null, function () { d.hide(); action(); });
+				},
+				secondary_action_label: __("Discard & Continue"),
+				secondary_action() {
+					// The scope change reloads the desk — unsaved edits are dropped.
+					d.hide();
+					action();
+				},
+			});
+			d.show();
+		}
+
 		function apply() {
 			if (!switcher) return;
 			const company = $company.val() || null;
@@ -140,6 +169,12 @@
 			const view_all = !company ? 0 : branchVal === "__ALL__" ? 1 : 0;
 			const branch = view_all ? null : branchVal;
 
+			with_unsaved_guard(function () {
+			_do_apply(company, branch, view_all);
+			});
+		}
+
+		function _do_apply(company, branch, view_all) {
 			frappe.call({
 				method: "omnexa_core.omnexa_core.session_context.set_desk_view_context",
 				type: "POST",
@@ -187,21 +222,23 @@
 			$branch.on("change", apply);
 			$activity.on("change", function () {
 				const activity = $(this).val() || "";
-				frappe.call({
-					method: "omnexa_core.omnexa_core.session_context.set_desk_activity",
-					type: "POST",
-					args: { activity },
-					freeze: true,
-					freeze_message: __("Updating activity filter…"),
-					callback(res) {
-						if (!res.exc && res.message) {
-							frappe.boot.omnexa_view_context = {
-								...(frappe.boot.omnexa_view_context || {}),
-								...res.message,
-							};
-							window.location.reload();
-						}
-					},
+				with_unsaved_guard(function () {
+					frappe.call({
+						method: "omnexa_core.omnexa_core.session_context.set_desk_activity",
+						type: "POST",
+						args: { activity },
+						freeze: true,
+						freeze_message: __("Updating activity filter…"),
+						callback(res) {
+							if (!res.exc && res.message) {
+								frappe.boot.omnexa_view_context = {
+									...(frappe.boot.omnexa_view_context || {}),
+									...res.message,
+								};
+								window.location.reload();
+							}
+						},
+					});
 				});
 			});
 		}

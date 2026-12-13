@@ -71,7 +71,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/sell_pos_quick_action.js?v=20261206",
 	"/assets/omnexa_core/js/company_branch_link_filters.js?v=20261206",
 	"/assets/omnexa_core/js/omnexa_view_scope.js?v=20261209b",
-	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261213",
+	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261214d",
 	"/assets/omnexa_core/js/activity_field_visibility.js?v=20261208",
 	"/assets/omnexa_core/js/query_report_date_range_defaults.js?v=20261206",
 	"/assets/omnexa_core/js/query_report_ux_enhancements.js?v=20261206",
@@ -80,7 +80,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/branch_eta_signing.js?v=20261206",
 	"/assets/omnexa_core/js/desk_navbar_lang_activity.js?v=20261210",
 	"/assets/omnexa_core/js/desk_route_aliases.js?v=20261212c",
-	"/assets/omnexa_core/js/desk_context_switcher.js?v=20261213a",
+	"/assets/omnexa_core/js/desk_context_switcher.js?v=20261214a",
 	"/assets/omnexa_core/js/omnexa-desk.js?v=20261206",
 	"/assets/omnexa_core/js/desk_clear_cache_logout.js?v=20261206",
 	"/assets/omnexa_core/js/sidebar_categories.js?v=20261212b",
@@ -101,7 +101,8 @@ app_include_js = [
 	"/assets/omnexa_core/js/portal_loader.js?v=20261206",
 	"/assets/omnexa_core/js/unified_report_layout.js?v=20261213e",
 	"/assets/omnexa_core/js/report_org_context.js?v=20261213b",
-	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261214b",
+	"/assets/omnexa_core/js/workspace_page_titles.js?v=20261214a",
+	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261214c",
 ]
 
 # Fallback logo URL if Navbar Settings has no app_logo value.
@@ -282,6 +283,28 @@ elif isinstance(doc_events["*"]["validate"], list):
 		doc_events["*"]["validate"].append(_ACTIVITY_VALIDATE)
 elif doc_events["*"]["validate"] != _ACTIVITY_VALIDATE:
 	doc_events["*"]["validate"] = [doc_events["*"]["validate"], _ACTIVITY_VALIDATE]
+
+# Top-bar org scope: pin company/branch/activity from the navbar context on
+# interactive form saves, and enforce that every ``activity`` value is
+# dynamically assigned to the document's branch/company scope.
+_APPEND_PIN = "omnexa_core.omnexa_core.user_context.pin_org_dimensions_from_context"
+_APPEND_SCOPE_VALIDATE = "omnexa_core.omnexa_core.user_context.validate_activity_scope"
+_append_doc_event("before_validate", _APPEND_PIN)
+_append_doc_event("validate", _APPEND_SCOPE_VALIDATE)
+
+# Workspace → screen title map cache invalidation (Workspace / Page titles).
+_ws_title_events = doc_events.setdefault("Workspace", {})
+for _evt in ("on_update", "on_trash"):
+	_handler = "omnexa_core.omnexa_core.workspace_titles.clear_workspace_title_cache"
+	_cur = _ws_title_events.get(_evt)
+	if isinstance(_cur, list):
+		if _handler not in _cur:
+			_cur.append(_handler)
+	elif _cur:
+		if _cur != _handler:
+			_ws_title_events[_evt] = [_cur, _handler]
+	else:
+		_ws_title_events[_evt] = _handler
 
 permission_query_conditions = {
 	"*": "omnexa_core.omnexa_core.permissions.global_branch_permission_query_conditions",

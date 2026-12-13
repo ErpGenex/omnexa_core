@@ -38,8 +38,14 @@ _DIMENSION_FIELDS = {
 	"cost_center": "cost_center",
 }
 
+# Party/item masters are company-shared reference data: transaction screens
+# must be able to pick any Customer/Supplier/Item regardless of the
+# branch/activity/company tags stored on the master record itself.
+ORG_UNSCOPED_MASTERS = frozenset({"Customer", "Supplier", "Item"})
+
 # Doctypes that must never be scope-filtered (security/config masters).
 _SCOPE_EXEMPT_DOCTYPES = {
+	"Customer", "Supplier", "Item",
 	"User", "Role", "Has Role", "User Permission", "User Branch Access",
 	"Branch", "Company", "Activity", "Branch Activity", "Activity Manifest",
 	"DocType", "DocField", "Module Def", "Workspace", "Page", "Report",

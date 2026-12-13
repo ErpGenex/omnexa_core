@@ -48,15 +48,18 @@ ITEM_FIELDS = [
 
 
 def _get_item_selling_rate(item_code: str) -> float:
-	"""Get selling price from Item Price (standard selling price list)."""
+	"""Selling rate: Item Price list when present, else Item.standard_selling_rate."""
 	if not item_code:
 		return 0.0
-	rate = frappe.db.get_value(
-		"Item Price",
-		{"item_code": item_code, "price_list": "Standard Selling"},
-		"price_list_rate"
-	)
-	return flt(rate) if rate else 0.0
+	if frappe.db.exists("DocType", "Item Price"):
+		rate = frappe.db.get_value(
+			"Item Price",
+			{"item_code": item_code, "price_list": "Standard Selling"},
+			"price_list_rate"
+		)
+		if rate:
+			return flt(rate)
+	return flt(frappe.db.get_value("Item", item_code, "standard_selling_rate") or 0.0)
 
 
 def _item_row(doc) -> dict[str, Any]:

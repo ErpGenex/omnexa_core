@@ -2,12 +2,14 @@
  * ERPGenEx Compact Workspace Header & Unified Statistics
  *
  * For desk/workspace pages (codex-editor pages, module hubs):
- *   1. Compact page-head with read-only Company/Branch/Activity chips
- *      beside the workspace title (values come from the global header
- *      context — never editable here).
- *   2. All KPI number widgets and chart/dashboard widgets moved into a
+ *   1. All KPI number widgets and chart/dashboard widgets moved into a
  *      single "Statistics" accordion, collapsed by default.
- *   3. Global back button on every desk screen.
+ *   2. Context-aware back button on internal pages only — never on a
+ *      workspace homepage (the homepage is the workspace root).
+ *
+ * Company / Branch / Activity are displayed ONLY in the global navbar
+ * context switcher (desk_context_switcher.js). This module intentionally
+ * does not render organizational context chips in page headers.
  *
  * Report pages are handled by report_org_context.js / unified_report_layout.js.
  */
@@ -17,16 +19,6 @@
 	var applied_attr = "data-egx-wshdr";
 	var observer = null;
 	var timer = null;
-
-	function esc(s) {
-		return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-			return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-		});
-	}
-
-	function context() {
-		return (window.frappe && frappe.boot && frappe.boot.omnexa_view_context) || {};
-	}
 
 	function is_report_route() {
 		var p = location.pathname || "";
@@ -53,76 +45,55 @@
 		return !!(page && page.querySelector(".page-head"));
 	}
 
-	/* ── 1. Compact header + org chips ──────────────────────────── */
-	function chip(icon, label, value) {
-		return (
-			'<span class="egx-ctx-chip egx-ws-chip">' +
-			'<i class="fa ' + icon + '"></i>' +
-			'<span class="egx-ctx-label">' + esc(__(label)) + ':</span>' +
-			'<span class="egx-ctx-value">' + esc(value) + "</span>" +
-			"</span>"
-		);
+	/* ── 1. Workspace homepage detection ────────────────────────── */
+	// Workspace homepages route as ["Workspaces", <title>] (see
+	// frappe/router.js). Everything else is an internal page.
+	function is_workspace_home() {
+		try {
+			var r = frappe.get_route() || [];
+			return r[0] === "Workspaces";
+		} catch (e) {
+			return false;
+		}
 	}
 
-	function context_signature() {
-		var ctx = context();
-		return [
-			ctx.company || "",
-			ctx.view_all_branches ? "*" : ctx.branch || "",
-			ctx.selected_activity || "",
-		].join("|");
-	}
-
-	function build_chips() {
-		var ctx = context();
-		var company = ctx.company || "";
-		var branch = ctx.view_all_branches
-			? __("All Branches")
-			: ctx.branch_label || ctx.branch || "";
-		var activity = ctx.selected_activity
-			? ctx.selected_activity_label || ctx.selected_activity
-			: __("All Authorized Activities");
-		var bar = document.createElement("div");
-		bar.className = "egx-ws-context";
-		bar.setAttribute("dir", "auto");
-		bar.innerHTML =
-			chip("fa-building", "Company", company || __("All Companies")) +
-			chip("fa-code-fork", "Branch", branch || "—") +
-			chip("fa-bolt", "Activity", activity || "—");
-		return bar;
-	}
-
-	function ensure_chips(page) {
-		var head = page.querySelector(".page-head");
-		if (!head) return;
-		var row = head.querySelector(".page-head-content") || head.querySelector(".container") || head;
-		var existing = row.querySelector(".egx-ws-context");
-		var sig = context_signature();
-		if (existing) {
-			if (existing.getAttribute("data-egx-sig") !== sig) {
-				var fresh = build_chips();
-				fresh.setAttribute("data-egx-sig", sig);
-				existing.replaceWith(fresh);
+	/* ── 2. Context-aware back navigation ───────────────────────── */
+	function origin_workspace_route() {
+		// Last workspace the user came from (stored by workspace_page_titles.js)
+		var origin = null;
+		try {
+			origin = JSON.parse(sessionStorage.getItem("egx.workspace_origin") || "null");
+		} catch (e) { /* ignore */ }
+		var label = origin && origin.label;
+		if (!label || !frappe.workspaces) return null;
+		for (var slug in frappe.workspaces) {
+			var w = frappe.workspaces[slug];
+			if (w && (w.title === label || w.name === label)) {
+				return ["Workspaces", w.title || w.name];
 			}
-			return;
 		}
-		// insert right after the title column so chips sit beside the title
-		var titleCol = row.querySelector(".page-title") || row.querySelector(".title-area");
-		var bar = build_chips();
-		bar.setAttribute("data-egx-sig", sig);
-		if (titleCol && titleCol.parentNode === row) {
-			row.insertBefore(bar, titleCol.nextSibling);
-		} else if (titleCol) {
-			titleCol.parentNode.insertBefore(bar, titleCol.nextSibling);
+		return null;
+	}
+
+	function back_fallback() {
+		var ws = origin_workspace_route();
+		if (ws) {
+			frappe.set_route(ws[0], ws[1]);
 		} else {
-			row.appendChild(bar);
+			frappe.set_route("private");
 		}
 	}
 
-	/* ── 2. Global back button ──────────────────────────────────── */
 	function ensure_back_button(page) {
 		var head = page.querySelector(".page-head");
-		if (!head || head.querySelector(".egx-back-btn")) return;
+		if (!head) return;
+		var existing = head.querySelector(".egx-back-btn");
+		if (is_workspace_home()) {
+			// Workspace homepage is the root — never show a back action.
+			if (existing) existing.remove();
+			return;
+		}
+		if (existing) return;
 		var btn = document.createElement("button");
 		btn.type = "button";
 		btn.className = "btn-reset egx-back-btn";
@@ -133,7 +104,7 @@
 			if (window.history.length > 1) {
 				window.history.back();
 			} else {
-				frappe.set_route("private");
+				back_fallback();
 			}
 		});
 		var row = head.querySelector(".page-head-content") || head.querySelector(".container") || head;
@@ -274,16 +245,18 @@
 	function apply() {
 		var page = page_container();
 		if (!page) return;
-		// Back button is global — every desk screen gets it.
+		// Back button on every desk screen EXCEPT workspace homepages.
 		if (has_page_head(page)) {
 			ensure_back_button(page);
 		}
+		// Org context lives only in the global navbar — strip any stale
+		// context chips rendered by older versions of this module.
+		page.querySelectorAll(".egx-ws-context").forEach(function (n) { n.remove(); });
 		if (!is_desk_page(page)) {
 			document.body.classList.remove("egx-desk-page");
 			return;
 		}
 		document.body.classList.add("egx-desk-page");
-		ensure_chips(page);
 		ensure_statistics(page);
 	}
 

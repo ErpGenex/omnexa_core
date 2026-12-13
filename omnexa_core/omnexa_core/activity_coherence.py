@@ -33,7 +33,9 @@ from frappe import _
 from omnexa_core.omnexa_core.org_scope import _SCOPE_EXEMPT_DOCTYPES
 
 # Header link fields whose target master may carry an ``activity`` tag.
-_PARTY_FIELDS = ("customer", "supplier", "party")
+# Customers/Suppliers/Items are shared masters — they are NOT activity-scoped
+# on transactions (see ORG_UNSCOPED_MASTERS in omnexa_core.org_scope).
+_PARTY_FIELDS: tuple = ()
 # Child-table columns that reference activity-tagged masters.
 _CHILD_MASTER_FIELDS = ("warehouse", "s_warehouse", "t_warehouse", "cost_center", "account", "income_account", "expense_account", "cogs_account", "employee")
 # Doctypes where a warehouse column is a *destination* (must match activity).

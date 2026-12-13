@@ -8,12 +8,16 @@ from frappe.utils import get_table_name
 
 from omnexa_core.omnexa_core.activity_pqc import activity_permission_query_conditions
 from omnexa_core.omnexa_core.branch_access import permission_query_conditions_for_branch_field
-from omnexa_core.omnexa_core.org_scope import scope_pqc
+from omnexa_core.omnexa_core.org_scope import ORG_UNSCOPED_MASTERS, scope_pqc
 
 
 def global_branch_permission_query_conditions(user=None, doctype=None):
 	"""Hook on '*' — branch/company + activity list filters for scoped DocTypes."""
 	if not doctype:
+		return ""
+
+	if doctype in ORG_UNSCOPED_MASTERS:
+		# Customer/Supplier/Item are shared masters — never org-scope them.
 		return ""
 
 	if doctype == "Activity":

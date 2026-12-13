@@ -263,3 +263,190 @@ def get_allowed_branches_for_current_doc(doc) -> list[str] | None:
 		allowed = get_effective_branch_list(company=company)
 		return allowed
 	return get_allowed_branches(company=company)
+
+
+# ---------------------------------------------------------------------------
+# Top-bar org scope pinning + activity scope enforcement
+# ---------------------------------------------------------------------------
+
+
+def _scope_exempt_doctypes() -> frozenset:
+	"""Doctypes exempt from scope pinning/validation — shared reference data,
+	configuration screens and activity-administration DocTypes."""
+	try:
+		from omnexa_core.omnexa_core.org_scope import _SCOPE_EXEMPT_DOCTYPES
+		exempt = set(_SCOPE_EXEMPT_DOCTYPES)
+	except Exception:
+		exempt = set()
+	exempt.update({
+		"Global Defaults", "System Settings", "Navbar Settings",
+		"Activity Template", "Activity Field Visibility", "Role Template Activity",
+		"Workflow Template",
+	})
+	return frozenset(exempt)
+
+
+def _is_interactive_form_save() -> bool:
+	"""True for desk form saves — ``frappe.client.*``/``savedocs`` send the
+	document JSON under ``doc`` in form_data. REST API writes, data imports
+	and background jobs don't, so they keep their explicit values."""
+	form_dict = getattr(frappe.local, "form_dict", None) or {}
+	return "doc" in form_dict or "docs" in form_dict
+
+
+def pin_org_dimensions_from_context(doc, method=None):
+	"""Pin ``company``/``branch``/``activity`` to the top-bar scope.
+
+	replaces whatever the form sent — the top bar is the single source of
+	truth for these dimensions on interactive saves. Skipped for child
+	rows, submitted/cancelled documents, exempt configuration DocTypes and
+	non-interactive writes (API/import/jobs).
+	"""
+	if (
+		getattr(frappe.flags, "in_install", False)
+		or getattr(frappe.flags, "in_migrate", False)
+		or getattr(frappe.flags, "in_patch", False)
+		or getattr(frappe.flags, "in_import", False)
+	):
+		return
+	if not getattr(frappe.local, "session", None) or frappe.session.user == "Guest":
+		return
+	doctype = getattr(doc, "doctype", None)
+	if not doctype or doctype in _scope_exempt_doctypes():
+		return
+	try:
+		meta = doc.meta
+		if meta is None or getattr(meta, "istable", False):
+			return
+		if doc.docstatus != 0:
+			return
+	except Exception:
+		return
+	if not _is_interactive_form_save():
+		return
+	try:
+		from omnexa_core.omnexa_core.session_context import get_view_context
+		ctx = get_view_context()
+	except Exception:
+		return
+
+	company = (ctx.get("company") or "").strip()
+	branch = (ctx.get("branch") or "").strip()
+	view_all = bool(ctx.get("view_all_branches"))
+	activity = (ctx.get("selected_activity") or "").strip()
+
+	try:
+		if company and meta.has_field("company"):
+			doc.company = company
+		if branch and not view_all and meta.has_field("branch"):
+			doc.branch = branch
+		if activity and meta.has_field("activity"):
+			doc.activity = activity
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "pin_org_dimensions_from_context")
+		return
+
+	# Consistency: a pinned company must never keep a branch that belongs to a
+	# different company (e.g. stale form value under "All branches" view).
+	# Reset to the company's default branch instead of failing validation.
+	try:
+		if (
+			meta.has_field("branch")
+			and meta.has_field("company")
+			and doc.get("branch")
+			and doc.get("company")
+			and not _branch_belongs_to_company(doc.branch, doc.company)
+		):
+			doc.branch = get_default_branch(doc.company) or ""
+	except Exception:
+		pass
+
+
+def _activity_assigned_to_doc_scope(activity: str, branch: str | None, company: str | None) -> bool:
+	"""True when ``activity`` may be used on a document of this scope.
+
+	Delegates to ``activity_coherence._activity_on_branch`` for branched
+	documents (unmanaged branches pass, managed branches require an Active
+	``Branch Activity`` row). Documents without a branch fall back to a
+	company-level check: the activity must be assigned to at least one
+	branch of the company.
+	"""
+	from omnexa_core.omnexa_core.activity_coherence import _activity_on_branch
+
+	if not activity:
+		return True
+	if branch:
+		return _activity_on_branch(activity, branch, company)
+	if company:
+		filters = {"activity": activity, "company": company, "status": "Active"}
+		return bool(frappe.db.exists("Branch Activity", filters))
+	return True
+
+
+def validate_activity_scope(doc, method=None) -> None:
+	"""``validate`` — every ``activity`` value (header + child rows) must be
+	dynamically assigned to the document's branch/company scope.
+
+	Complements ``activity_coherence`` (which only covers the curated
+	compliance DocTypes) by enforcing the same rule on *all* DocTypes that
+	carry an ``activity`` field.
+	"""
+	if (
+		getattr(frappe.flags, "in_install", False)
+		or getattr(frappe.flags, "in_migrate", False)
+		or getattr(frappe.flags, "in_patch", False)
+		or getattr(frappe.flags, "in_import", False)
+	):
+		return
+	if doc is None or frappe.session.user == "Guest":
+		return
+	doctype = getattr(doc, "doctype", None)
+	if not doctype or doctype in _scope_exempt_doctypes():
+		return
+	try:
+		meta = doc.meta
+		if meta is None or getattr(meta, "istable", False):
+			return
+		if doc.docstatus == 2:
+			return  # never block cancellation of legacy documents
+		if not (meta.has_field("activity") or meta.get_table_fields()):
+			return
+	except Exception:
+		return
+
+	branch = (doc.get("branch") or "").strip() or None
+	company = (doc.get("company") or "").strip() or None
+	if not branch and not company:
+		return
+
+	def _check(activity: str | None, owner: str) -> None:
+		activity = (activity or "").strip()
+		if not activity:
+			return
+		try:
+			if frappe.db.get_value("Activity", activity, "is_system"):
+				return  # static_activity_guard owns is_system=1
+		except Exception:
+			pass
+		if not _activity_assigned_to_doc_scope(activity, branch, company):
+			frappe.throw(
+				_("Activity {0} is not assigned to {1}.").format(
+					activity, branch or company or _("(no scope)")
+				),
+				title=_("Activity Scope"),
+			)
+
+	if meta.has_field("activity"):
+		_check(doc.get("activity"), doctype)
+
+	for table_df in meta.get_table_fields():
+		try:
+			child_meta = frappe.get_meta(table_df.options)
+		except Exception:
+			continue
+		if not child_meta.has_field("activity"):
+			continue
+		for row in doc.get(table_df.fieldname) or []:
+			if getattr(row, "doctype", None) in _scope_exempt_doctypes():
+				continue
+			_check(row.get("activity"), row.doctype)

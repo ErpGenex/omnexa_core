@@ -21,6 +21,7 @@ from omnexa_core.omnexa_core.retail_pos_invoicing import (
 	resolve_pos_profile,
 	resolve_retail_pos_company_branch,
 	resolve_retail_pos_eta_billing_type,
+	resolve_retail_pos_warehouse,
 )
 
 CATEGORY_LABELS: dict[str, str] = {
@@ -395,6 +396,9 @@ def create_retail_pos_invoice(customer: str | None = None):
 	inv.is_pos = 1
 	if profile:
 		inv.pos_profile = profile
+	# POS always posts stock against one fixed warehouse.
+	inv.set_warehouse = resolve_retail_pos_warehouse(company, branch, profile)
+	inv.update_stock = 1
 	if inv.meta.has_field("eta_billing_type"):
 		inv.eta_billing_type = resolve_retail_pos_eta_billing_type(branch)
 	inv.flags.ignore_permissions = True
@@ -525,6 +529,19 @@ def complete_retail_pos_sale(invoice_name: str):
 			row.rate = flt(row.rate) * ratio
 		invoice.flags.ignore_permissions = True
 		invoice.save()
+	# Re-resolve the POS warehouse now that the cart is final — a unanimous
+	# Item.default_warehouse across stock items wins over profile/company.
+	try:
+		invoice.set_warehouse = resolve_retail_pos_warehouse(
+			invoice.company,
+			invoice.branch,
+			invoice.pos_profile,
+			[row.item for row in invoice.items if row.item],
+		)
+		invoice.flags.ignore_permissions = True
+		invoice.save()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Retail POS warehouse resolve")
 	invoice.flags.ignore_permissions = True
 	invoice.submit()
 	einvoice = dispatch_einvoice_for_sales_invoice(invoice.name)
