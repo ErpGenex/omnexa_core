@@ -8,12 +8,20 @@
 		"Profit and Loss Statement",
 		"Balance Sheet",
 		"Statement of Changes in Equity",
+		"Statement of Other Comprehensive Income",
+		"Notes to Financial Statements",
+		"Consolidated Financial Statements",
 		"VAT Position",
 		"General Ledger",
 		"General Journal",
 		"Income Statement",
 		"Cash Flow Statement (Indirect)",
 		"Cash Flow Statement Structured",
+		"Related Party Transactions IAS 24",
+		"Income Tax Reconciliation IAS 12",
+		"Fair Value Measurements IFRS 13",
+		"Lease Disclosures IFRS 16",
+		"IFRS 18 Statement of Profit or Loss",
 	]);
 
 	function report_rows(report) {
