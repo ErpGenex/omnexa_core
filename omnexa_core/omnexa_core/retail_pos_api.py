@@ -174,14 +174,12 @@ def _pos_discount_key(invoice_name: str) -> str:
 
 
 def _item_selling_rate(item_code: str) -> float:
-	"""Get selling price from Item Price (standard selling price list)."""
+	"""Get selling price: Item Price list → Item.standard_selling_rate → last invoice rate."""
 	if not item_code:
 		return 0.0
-	rate = frappe.db.get_value(
-		"Item Price",
-		{"item_code": item_code, "price_list": "Standard Selling"},
-		"price_list_rate"
-	)
+	from omnexa_core.omnexa_core.retail_item_manager import _get_item_selling_rate
+
+	rate = _get_item_selling_rate(item_code)
 	if rate and flt(rate) > 0:
 		return flt(rate)
 	# Fallback to last used rate from Sales Invoice

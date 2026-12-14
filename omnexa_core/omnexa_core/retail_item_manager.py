@@ -48,17 +48,43 @@ ITEM_FIELDS = [
 
 
 def _get_item_selling_rate(item_code: str) -> float:
-	"""Selling rate: Item Price list when present, else Item.standard_selling_rate."""
+	"""Selling rate: Item Price list when present, else Item.standard_selling_rate.
+
+	The omnexa_accounting ``Item Price`` DocType uses ``item`` / ``price_rate``
+	(not ERPNext's ``item_code`` / ``price_list_rate``). Resolve the item field
+	and rate field from DocType meta so the lookup works on any schema.
+	"""
 	if not item_code:
 		return 0.0
-	if frappe.db.exists("DocType", "Item Price"):
-		rate = frappe.db.get_value(
-			"Item Price",
-			{"item_code": item_code, "price_list": "Standard Selling"},
-			"price_list_rate"
-		)
-		if rate:
-			return flt(rate)
+	try:
+		if frappe.db.exists("DocType", "Item Price"):
+			meta = frappe.get_meta("Item Price")
+			item_field = "item_code" if meta.has_field("item_code") else ("item" if meta.has_field("item") else None)
+			rate_field = (
+				"price_list_rate"
+				if meta.has_field("price_list_rate")
+				else ("price_rate" if meta.has_field("price_rate") else None)
+			)
+			if item_field and rate_field:
+				price_lists = frappe.get_all(
+					"Item Price",
+					filters={item_field: item_code, "disabled": 0},
+					fields=["name", "price_list", "valid_from"],
+					order_by="valid_from desc",
+					limit_page_length=20,
+				)
+				if price_lists:
+					def _is_selling(pl):
+						pl = (pl or "").lower()
+						return "sell" in pl or "retail" in pl or pl in ("standard", "standard price")
+
+					selling = [p for p in price_lists if _is_selling(p.price_list)]
+					chosen = (selling or price_lists)[0]
+					rate = frappe.db.get_value("Item Price", chosen.name, rate_field)
+					if rate:
+						return flt(rate)
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa: retail item selling rate lookup")
 	return flt(frappe.db.get_value("Item", item_code, "standard_selling_rate") or 0.0)
 
 
