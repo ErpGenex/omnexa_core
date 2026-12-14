@@ -1427,6 +1427,7 @@ CRM_DESK: list[DeskSection] = [
 		"Customer 360",
 		[
 			("Customer Profile", "DocType", "Customer Profile", None),
+			("Customer Follow Up", "DocType", "Customer Follow Up", None),
 			("CRM Interaction Log", "DocType", "CRM Interaction Log", None),
 		],
 	),
@@ -1441,6 +1442,8 @@ CRM_DESK: list[DeskSection] = [
 		"Service & marketing",
 		[
 			("CRM Case Ticket", "DocType", "CRM Case Ticket", None),
+			("Customer Feedback", "DocType", "Customer Feedback", None),
+			("CRM Survey", "DocType", "CRM Survey", None),
 			("CRM Campaign", "DocType", "CRM Campaign", None),
 		],
 	),
