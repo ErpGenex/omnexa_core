@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Construction & Engineering\", \"col\": 12}}, {\"id\": \"sector-construction_engineering-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Construction & Engineering</b></span><br><span class=\\\"text-muted\\\">Construction, engineering consulting and platform tools</span>\", \"col\": 12}}]",
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Construction & Engineering\", \"col\": 12}}, {\"id\": \"construction---engineeri-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Construction & Engineering</b></span>\", \"col\": 12}}, {\"id\": \"construction---engineeri-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"construction---engineeri-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"construction---engineeri-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity\", \"col\": 4}}, {\"id\": \"construction---engineeri-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Manifest\", \"col\": 4}}, {\"id\": \"construction---engineeri-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branch\", \"col\": 4}}, {\"id\": \"construction---engineeri-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"construction---engineeri-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branch Register\", \"col\": 4}}, {\"id\": \"construction---engineeri-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cap Table Validation\", \"col\": 4}}, {\"id\": \"construction---engineeri-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Company Register\", \"col\": 4}}, {\"id\": \"construction---engineeri-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"construction---engineeri-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity Field Visibility\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity Manifest\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Branch\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Branch Activity\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Company\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Company Partner\", \"col\": 4}}, {\"id\": \"construction---engineeri-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Demo Execution Log\", \"col\": 4}}, {\"id\": \"construction---engineeri-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
  "creation": "2026-07-21 19:32:06.899504",
  "custom_blocks": [],
  "docstatus": 0,
@@ -12,17 +12,126 @@
  "is_hidden": 1,
  "label": "Construction & Engineering",
  "links": [],
- "modified": "2026-12-04 23:21:12.768644",
+ "modified": "2026-12-14 08:12:18.964263",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Construction & Engineering",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Access Change Log",
+   "number_card_name": "Access Change Log"
+  },
+  {
+   "label": "Activity",
+   "number_card_name": "Activity"
+  },
+  {
+   "label": "Activity Field Visibility",
+   "number_card_name": "Activity Field Visibility"
+  },
+  {
+   "label": "Activity Manifest",
+   "number_card_name": "Activity Manifest"
+  },
+  {
+   "label": "Branch",
+   "number_card_name": "Branch"
+  },
+  {
+   "label": "Branch Activity",
+   "number_card_name": "Branch Activity"
+  },
+  {
+   "label": "Company",
+   "number_card_name": "Company"
+  },
+  {
+   "label": "Company Partner",
+   "number_card_name": "Company Partner"
+  },
+  {
+   "label": "Demo Execution Log",
+   "number_card_name": "Demo Execution Log"
+  },
+  {
+   "label": "Dynamic Dashboard",
+   "number_card_name": "Dynamic Dashboard"
+  },
+  {
+   "label": "E-Document Submission",
+   "number_card_name": "E-Document Submission"
+  },
+  {
+   "label": "Event Audit Log",
+   "number_card_name": "Event Audit Log"
+  }
+ ],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
  "quick_lists": [],
  "roles": [],
  "sequence_id": 27.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Access Change Log",
+   "link_to": "Access Change Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activity",
+   "link_to": "Activity",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activity Manifest",
+   "link_to": "Activity Manifest",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Branch",
+   "link_to": "Branch",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Branch Register",
+   "link_to": "Branch Register",
+   "report_ref_doctype": "Branch",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Cap Table Validation",
+   "link_to": "Cap Table Validation",
+   "report_ref_doctype": "Company Partner",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Company Register",
+   "link_to": "Company Register",
+   "report_ref_doctype": "Company",
+   "type": "Report"
+  }
+ ],
  "title": "Construction & Engineering"
 }

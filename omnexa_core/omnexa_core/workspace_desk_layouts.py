@@ -36,6 +36,16 @@ SELL_DESK: list[DeskSection] = [
 			("Invoices", "DocType", "Sales Invoice", None),
 			("Credit Notes", "Page", "sell-credit-notes", None),
 			("Customer Management", "DocType", "Customer", None),
+			("Customer Groups", "DocType", "Customer Group", None),
+			("Sales Partners", "DocType", "Sales Partner", None),
+		],
+	),
+	(
+		"Pricing & promotions",
+		[
+			("Price Lists", "DocType", "Price List", None),
+			("Item Prices", "DocType", "Item Price", None),
+			("Pricing Rules", "DocType", "Pricing Rule", None),
 		],
 	),
 	(
@@ -109,6 +119,7 @@ BUY_DESK: list[DeskSection] = [
 		[
 			("Purchase Settings", "DocType", "Omnexa Purchase Settings", None),
 			("Supplier quotations (RFQ)", "DocType", "Purchase Quotation", None),
+			("Request for Quotation", "DocType", "Request for Quotation", None),
 			("Purchase Requests", "DocType", "Purchase Request", None),
 			("Supplier Management", "DocType", "Supplier", None),
 			("Purchase Orders", "DocType", "Purchase Order", None),
@@ -139,6 +150,8 @@ BUY_DESK: list[DeskSection] = [
 		"Supporting (approvals · landed cost)",
 		[
 			("Purchase Approval Rule", "DocType", "Purchase Approval Rule", None),
+			("Supplier Scorecards", "DocType", "Supplier Scorecard", None),
+			("Supplier Categories", "DocType", "Supplier Category", None),
 			("Landed Cost Voucher", "DocType", "Landed Cost Voucher", None),
 			("Internal stock requests", "DocType", "Stock Transfer Request", None),
 		],
@@ -157,6 +170,16 @@ STOCK_DESK: list[DeskSection] = [
 			("Stock Movements", "DocType", "Stock Entry", None),
 			("Stock Adjustments", "DocType", "Stock Reconciliation", None),
 			("Batch / serial (via Item)", "DocType", "Item", None),
+			("Item Groups", "DocType", "Item Group", None),
+			("Item Variants", "DocType", "Item Variant", None),
+			("UOM Conversions", "DocType", "UOM Conversion", None),
+		],
+	),
+	(
+		"Quality & picking",
+		[
+			("Quality Inspections", "DocType", "Quality Inspection", None),
+			("Pick Lists", "DocType", "Pick List", None),
 		],
 	),
 	(

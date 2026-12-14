@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Industry Solutions\", \"col\": 12}}, {\"id\": \"is-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Industry Solutions</b></span><br><span class=\\\"text-muted\\\">Use the sidebar to open each industry portal. Each vertical has its own workcenter and role-based access.</span>\", \"col\": 12}}]",
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Industry Solutions\", \"col\": 12}}, {\"id\": \"is-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Industry Solutions</b></span><br><span class=\\\"text-muted\\\">Use the sidebar to open each industry portal. Each vertical has its own workcenter and role-based access.</span>\", \"col\": 12}}, {\"id\": \"is-shortcut-omnexa_education\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Education\", \"col\": 3}}, {\"id\": \"is-shortcut-omnexa_nursery\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Nursery\", \"col\": 3}}, {\"id\": \"is-shortcut-omnexa_car_rental\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Car Rental\", \"col\": 3}}, {\"id\": \"is-shortcut-omnexa_agriculture\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Agriculture\", \"col\": 3}}, {\"id\": \"is-shortcut-omnexa_healthcare\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Healthcare\", \"col\": 3}}, {\"id\": \"is-shortcut-omnexa_restaurant\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Restaurant\", \"col\": 3}}, {\"id\": \"is-shortcut-omnexa_tourism\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tourism\", \"col\": 3}}]",
  "creation": "2026-07-21 19:32:06.975368",
  "custom_blocks": [],
  "docstatus": 0,
@@ -14,9 +14,19 @@
  "links": [
   {
    "hidden": 0,
-   "icon": "es-line-certificates",
+   "icon": "star",
    "is_query_report": 0,
-   "label": "التعليم",
+   "label": "\ud83c\udfe2 Industry Portals",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "graduation-cap",
+   "is_query_report": 0,
+   "label": "\u0627\u0644\u062a\u0639\u0644\u064a\u0645",
    "link_count": 0,
    "link_to": "education-workcenter",
    "link_type": "Page",
@@ -25,9 +35,9 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-people",
+   "icon": "child",
    "is_query_report": 0,
-   "label": "الحضانة",
+   "label": "\u0627\u0644\u062d\u0636\u0627\u0646\u0629",
    "link_count": 0,
    "link_to": "nursery-workcenter",
    "link_type": "Page",
@@ -36,9 +46,20 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-activity",
+   "icon": "car",
    "is_query_report": 0,
-   "label": "الزراعة",
+   "label": "\u062a\u0623\u062c\u064a\u0631 \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a",
+   "link_count": 0,
+   "link_to": "car-rental-workcenter",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "plant",
+   "is_query_report": 0,
+   "label": "\u0627\u0644\u0632\u0631\u0627\u0639\u0629",
    "link_count": 0,
    "link_to": "agriculture-workcenter",
    "link_type": "Page",
@@ -47,20 +68,9 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-globe",
+   "icon": "hospital",
    "is_query_report": 0,
-   "label": "السياحة",
-   "link_count": 0,
-   "link_to": "tourism-workcenter",
-   "link_type": "Page",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "icon": "es-line-security",
-   "is_query_report": 0,
-   "label": "الصحة",
+   "label": "\u0627\u0644\u0635\u062d\u0629",
    "link_count": 0,
    "link_to": "healthcare-workcenter",
    "link_type": "Page",
@@ -69,9 +79,9 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-activity",
+   "icon": "utensils",
    "is_query_report": 0,
-   "label": "المطاعم",
+   "label": "\u0627\u0644\u0645\u0637\u0627\u0639\u0645",
    "link_count": 0,
    "link_to": "restaurant-workcenter",
    "link_type": "Page",
@@ -80,27 +90,126 @@
   },
   {
    "hidden": 0,
-   "icon": "es-line-filetype",
+   "icon": "plane",
    "is_query_report": 0,
-   "label": "تأجير السيارات",
+   "label": "\u0627\u0644\u0633\u064a\u0627\u062d\u0629",
    "link_count": 0,
-   "link_to": "car-rental-workcenter",
+   "link_to": "tourism-workcenter",
    "link_type": "Page",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2026-12-04 23:21:15.470127",
+ "modified": "2026-12-14 08:12:39.573441",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Industry Solutions",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Access Change Log",
+   "number_card_name": "Access Change Log"
+  },
+  {
+   "label": "Activity",
+   "number_card_name": "Activity"
+  },
+  {
+   "label": "Activity Field Visibility",
+   "number_card_name": "Activity Field Visibility"
+  },
+  {
+   "label": "Activity Manifest",
+   "number_card_name": "Activity Manifest"
+  },
+  {
+   "label": "Branch",
+   "number_card_name": "Branch"
+  },
+  {
+   "label": "Branch Activity",
+   "number_card_name": "Branch Activity"
+  },
+  {
+   "label": "Company",
+   "number_card_name": "Company"
+  },
+  {
+   "label": "Company Partner",
+   "number_card_name": "Company Partner"
+  },
+  {
+   "label": "Demo Execution Log",
+   "number_card_name": "Demo Execution Log"
+  },
+  {
+   "label": "Dynamic Dashboard",
+   "number_card_name": "Dynamic Dashboard"
+  },
+  {
+   "label": "E-Document Submission",
+   "number_card_name": "E-Document Submission"
+  },
+  {
+   "label": "Event Audit Log",
+   "number_card_name": "Event Audit Log"
+  }
+ ],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
  "quick_lists": [],
  "roles": [],
  "sequence_id": 22.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Education",
+   "link_to": "education-workcenter",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Nursery",
+   "link_to": "nursery-workcenter",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Car Rental",
+   "link_to": "car-rental-workcenter",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Agriculture",
+   "link_to": "agriculture-workcenter",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Healthcare",
+   "link_to": "healthcare-workcenter",
+   "type": "Page"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Restaurant",
+   "link_to": "restaurant-workcenter",
+   "type": "Page"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Tourism",
+   "link_to": "tourism-workcenter",
+   "type": "Page"
+  }
+ ],
  "title": "Industry Solutions"
 }

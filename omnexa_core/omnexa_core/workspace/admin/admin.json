@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Admin\", \"col\": 12}}, {\"id\": \"admin-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Admin</b></span>\", \"col\": 12}}, {\"id\": \"admin-ops\", \"type\": \"header\", \"data\": {\"text\": \"<b>Quick Actions</b>\", \"col\": 12}}, {\"id\": \"admin-sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workspace\", \"col\": 3}}, {\"id\": \"admin-sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DocType\", \"col\": 3}}, {\"id\": \"admin-sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Report\", \"col\": 3}}, {\"id\": \"admin-sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Import\", \"col\": 3}}, {\"id\": \"admin-sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Module Def\", \"col\": 3}}]",
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Admin\", \"col\": 12}}, {\"id\": \"admin-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Admin</b></span>\", \"col\": 12}}, {\"id\": \"admin-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"admin-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workspace\", \"col\": 4}}, {\"id\": \"admin-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DocType\", \"col\": 4}}, {\"id\": \"admin-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Report\", \"col\": 4}}, {\"id\": \"admin-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Data Import\", \"col\": 4}}, {\"id\": \"admin-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Module Def\", \"col\": 4}}, {\"id\": \"admin-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Manager\", \"col\": 4}}, {\"id\": \"admin-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Matrix\", \"col\": 4}}, {\"id\": \"admin-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dashboard Designer\", \"col\": 4}}, {\"id\": \"admin-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Dashboard\", \"col\": 4}}, {\"id\": \"admin-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Role Templates\", \"col\": 4}}, {\"id\": \"admin-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dynamic Dashboards\", \"col\": 4}}, {\"id\": \"admin-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"admin-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"admin-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Branch Register\", \"col\": 4}}, {\"id\": \"admin-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cap Table Validation\", \"col\": 4}}, {\"id\": \"admin-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"admin-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Role Templates\", \"col\": 4}}, {\"id\": \"admin-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Dynamic Dashboards\", \"col\": 4}}, {\"id\": \"admin-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"admin-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Workspace\", \"col\": 4}}, {\"id\": \"admin-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DocType\", \"col\": 4}}, {\"id\": \"admin-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Report\", \"col\": 4}}, {\"id\": \"admin-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Data Import\", \"col\": 4}}, {\"id\": \"admin-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Module Def\", \"col\": 4}}, {\"id\": \"admin-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity\", \"col\": 4}}, {\"id\": \"admin-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
  "creation": "2026-04-15 00:03:16.370173",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,7 +16,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "📁 Users & roles",
+   "label": "\ud83d\udcc1 Users & roles",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -47,7 +47,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "📜 System design",
+   "label": "\ud83d\udcdc System design",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -89,7 +89,7 @@
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "⚙️ Data & setup",
+   "label": "\u2699\ufe0f Data & setup",
    "link_count": 0,
    "onboard": 0,
    "type": "Card Break"
@@ -187,23 +187,72 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-05 20:33:27.109915",
+ "modified": "2026-12-14 08:12:06.308859",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Admin",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Role Templates",
+   "number_card_name": "Role Templates"
+  },
+  {
+   "label": "Dynamic Dashboards",
+   "number_card_name": "Dynamic Dashboards"
+  },
+  {
+   "label": "Access Change Log",
+   "number_card_name": "Access Change Log"
+  },
+  {
+   "label": "Workspace",
+   "number_card_name": "Workspace"
+  },
+  {
+   "label": "DocType",
+   "number_card_name": "DocType"
+  },
+  {
+   "label": "Report",
+   "number_card_name": "Report"
+  },
+  {
+   "label": "Data Import",
+   "number_card_name": "Data Import"
+  },
+  {
+   "label": "Module Def",
+   "number_card_name": "Module Def"
+  },
+  {
+   "label": "Activity",
+   "number_card_name": "Activity"
+  },
+  {
+   "label": "Activity Field Visibility",
+   "number_card_name": "Activity Field Visibility"
+  },
+  {
+   "label": "Activity Manifest",
+   "number_card_name": "Activity Manifest"
+  },
+  {
+   "label": "Branch",
+   "number_card_name": "Branch"
+  }
+ ],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 63.0,
+ "sequence_id": 54.0,
  "shortcuts": [
   {
    "color": "Cyan",
    "doc_view": "List",
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "label": "Workspace",
    "link_to": "Workspace",
    "type": "DocType"
@@ -211,7 +260,7 @@
   {
    "color": "Blue",
    "doc_view": "List",
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "label": "DocType",
    "link_to": "DocType",
    "type": "DocType"
@@ -219,7 +268,7 @@
   {
    "color": "Purple",
    "doc_view": "List",
-   "icon": "es-line-chart",
+   "icon": "es-line-filetype",
    "label": "Report",
    "link_to": "Report",
    "type": "DocType"
@@ -227,7 +276,7 @@
   {
    "color": "Orange",
    "doc_view": "List",
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "label": "Data Import",
    "link_to": "Data Import",
    "type": "DocType"
@@ -235,10 +284,84 @@
   {
    "color": "Green",
    "doc_view": "List",
-   "icon": "es-line-table-view",
+   "icon": "es-line-filetype",
    "label": "Module Def",
    "link_to": "Module Def",
    "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "lock",
+   "label": "Access Manager",
+   "link_to": "access-manager",
+   "type": "Page"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "lock",
+   "label": "Access Matrix",
+   "link_to": "access-matrix",
+   "type": "Page"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "icon": "dashboard",
+   "label": "Dashboard Designer",
+   "link_to": "dashboard-designer",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "icon": "dashboard",
+   "label": "My Dashboard",
+   "link_to": "my-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Role Templates",
+   "link_to": "Role Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Dynamic Dashboards",
+   "link_to": "Dynamic Dashboard",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Access Change Log",
+   "link_to": "Access Change Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Branch Register",
+   "link_to": "Branch Register",
+   "report_ref_doctype": "Branch",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Cap Table Validation",
+   "link_to": "Cap Table Validation",
+   "report_ref_doctype": "Company Partner",
+   "type": "Report"
   }
  ],
  "title": "Admin"

@@ -749,10 +749,15 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 			("Tax Rule", "DocType", "Tax Rule"),
 			("Currency Exchange Rate", "DocType", "Currency Exchange Rate"),
 			("Customer", "DocType", "Customer"),
+			("Customer Group", "DocType", "Customer Group"),
 			("Sales Quotation", "DocType", "Sales Quotation"),
 			("Sales Order", "DocType", "Sales Order"),
 			("Delivery Note", "DocType", "Delivery Note"),
 			("Sales Invoice", "DocType", "Sales Invoice"),
+			("Price List", "DocType", "Price List"),
+			("Item Price", "DocType", "Item Price"),
+			("Pricing Rule", "DocType", "Pricing Rule"),
+			("Sales Partner", "DocType", "Sales Partner"),
 			("Payment Entry", "DocType", "Payment Entry"),
 			("Sales Register", "Report", "Sales Register"),
 			("Sales by Customer", "Report", "Sales by Customer"),
@@ -808,6 +813,8 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 			("Currency Exchange Rate", "DocType", "Currency Exchange Rate"),
 			("Supplier", "DocType", "Supplier"),
 			("Purchase Request", "DocType", "Purchase Request"),
+			("Request for Quotation", "DocType", "Request for Quotation"),
+			("Supplier Scorecard", "DocType", "Supplier Scorecard"),
 			("Purchase Order", "DocType", "Purchase Order"),
 			("Purchase Receipt", "DocType", "Purchase Receipt"),
 			("Purchase Invoice", "DocType", "Purchase Invoice"),
@@ -850,6 +857,11 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 			("Stock Settings", "DocType", "Omnexa Stock Settings"),
 			("Warehouse", "DocType", "Warehouse"),
 			("Item", "DocType", "Item"),
+			("Item Group", "DocType", "Item Group"),
+			("Item Variant", "DocType", "Item Variant"),
+			("UOM Conversion", "DocType", "UOM Conversion"),
+			("Quality Inspection", "DocType", "Quality Inspection"),
+			("Pick List", "DocType", "Pick List"),
 			("Stock Entry", "DocType", "Stock Entry"),
 			("Stock Reconciliation", "DocType", "Stock Reconciliation"),
 			("Item Stock Balance", "Report", "Item Stock Balance"),
@@ -3161,6 +3173,19 @@ def _apply_kpi_to_workspace(ws, spec: dict[str, Any], prefix: str) -> None:
 		else:
 			expanded.append(sc)
 	shortcut_seed = expanded
+	# Deduplicate seed by navigation target — merged desk/catalog sources can
+	# surface the same screen twice (identical or re-labelled tiles).
+	_seen_seed: set[tuple[str, str]] = set()
+	_deduped_seed: list[Any] = []
+	for _sc in shortcut_seed:
+		_key = _shortcut_seed_key(_sc)
+		if _key is None:
+			continue
+		if _key in _seen_seed:
+			continue
+		_seen_seed.add(_key)
+		_deduped_seed.append(_sc)
+	shortcut_seed = _deduped_seed
 	# No auto-padding: workspaces render only their curated desk layout and
 	# declared shortcuts — foreign module doctypes/reports are not injected.
 
