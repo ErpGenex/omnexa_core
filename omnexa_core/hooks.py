@@ -108,6 +108,12 @@ app_include_js = [
 # Fallback logo URL if Navbar Settings has no app_logo value.
 app_logo_url = "/assets/omnexa_core/images/erpgenex-logo.svg"
 
+# ERPGenex is a desk application — the site root must land on the desk
+# automatically instead of rendering the (nonexistent) website 404 page.
+website_redirects = [
+	{"source": r"^$", "target": "/app", "redirect_http_status": 302},
+]
+
 # include js, css files in header of web template
 # web_include_css = "/assets/omnexa_core/css/omnexa_core.css"
 # web_include_js = "/assets/omnexa_core/js/omnexa_core.js"
