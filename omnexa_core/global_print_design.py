@@ -414,5 +414,13 @@ def ensure_global_print_design_system() -> None:
 	settings.font_size = 9
 	# Enforce global letter head/footer visibility on all prints.
 	ensure_default_letter_head()
+	# Corporate identity engine: point the letter head at per-company
+	# identity (logo/brand/tax) — idempotent, safe on every migrate.
+	try:
+		from omnexa_core.omnexa_core.corporate_identity import ensure_corporate_letter_head
+
+		ensure_corporate_letter_head()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa: corporate letter head")
 	settings.save(ignore_permissions=True)
 	ensure_default_print_formats()

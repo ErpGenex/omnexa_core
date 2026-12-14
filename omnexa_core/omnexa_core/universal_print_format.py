@@ -42,13 +42,24 @@ _SKIP_FIELD_TYPES = (
 )
 
 _UNIVERSAL_HTML = r"""{% set _lang = frappe.lang or 'en' %}
+{% set _id = corporate_identity(doc) %}
 {% set _rtl = _lang in ['ar', 'he', 'fa', 'ur'] %}
 {% set _co = frappe.db.get_value('Company', doc.company, ['company_name', 'abbr', 'default_currency'], as_dict=True) if doc.company else none %}
-{% set _bn = frappe.db.get_value('Branch', doc.branch, 'branch_name') if doc.branch and frappe.db.exists('DocType', 'Branch') and frappe.db.exists('Branch', doc.branch) else (doc.branch or '') %}
+{% set _bn = _id.branch_display or (frappe.db.get_value('Branch', doc.branch, 'branch_name') if doc.branch and frappe.db.exists('DocType', 'Branch') and frappe.db.exists('Branch', doc.branch) else (doc.branch or '')) %}
 {% set _has_act = doc.activity and frappe.db.exists('DocType', 'Activity') and frappe.db.exists('Activity', doc.activity) %}
 {% set _act = frappe.db.get_value('Activity', doc.activity, ['activity_name_ar', 'activity_name_en'], as_dict=True) if _has_act else none %}
 {% set _an = (_act.activity_name_ar if _lang == 'ar' and _act.activity_name_ar else _act.activity_name_en) or (doc.activity or '') %}
 {% set _ds = doc.docstatus if doc.docstatus is not none else 0 %}
+{% set _brand = _id.brand_primary or '#1e5aa8' %}
+{% set _brand2 = _id.brand_secondary or '#1a5a9e' %}
+<style>
+.upf-head { border-bottom-color: {{ _brand }} !important; }
+.upf-co-name, .upf-dn, .upf-table-title { color: {{ _brand }} !important; }
+.upf-table th { background: {{ _brand }} !important; }
+.upf-money { background: #F0F6FC !important; border-color: #D7E3F4 !important; }
+.upf-money .upf-value { color: {{ _brand }} !important; }
+.upf-status.st1 { background: #E8F0FB !important; color: {{ _brand }} !important; }
+</style>
 {% macro link_value(df, source) -%}
 {%- set _v = source.get(df.fieldname) -%}
 {%- if df.fieldtype == 'Link' and df.options and _v -%}
@@ -84,12 +95,20 @@ _UNIVERSAL_HTML = r"""{% set _lang = frappe.lang or 'en' %}
 <div class="upf" dir="{{ 'rtl' if _rtl else 'ltr' }}" lang="{{ _lang }}">
 	<div class="upf-head">
 		<div class="upf-co">
-			<div class="upf-co-name">{{ _co.company_name or doc.company or '' }}</div>
+			{%- if _id.logo_url %}<img class="upf-logo" src="{{ _id.logo_url }}" alt="" />{% endif -%}
+			<div class="upf-co-name">{{ _id.display_name or _co.company_name or doc.company or '' }}</div>
 			<div class="upf-co-sub">
 				{%- if _co.abbr %}{{ _co.abbr }}{% endif -%}
 				{%- if _bn %} · {{ _bn }}{% endif -%}
 				{%- if _an %} · {{ _an }}{% endif -%}
 			</div>
+			{%- if _id.tax_id or _id.cr_number %}
+			<div class="upf-co-sub upf-co-tax">
+				{%- if _id.tax_id %}{{ _('Tax ID') }}: {{ _id.tax_id }}{% endif -%}
+				{%- if _id.tax_id and _id.cr_number %} · {% endif -%}
+				{%- if _id.cr_number %}{{ _('CR') }}: {{ _id.cr_number }}{% endif -%}
+			</div>
+			{%- endif -%}
 		</div>
 		<div class="upf-doc">
 			<div class="upf-dt">{{ _(doc.doctype) }}</div>
@@ -175,13 +194,27 @@ _UNIVERSAL_HTML = r"""{% set _lang = frappe.lang or 'en' %}
 	</div>
 
 	<div class="upf-foot">
-		<span>{{ _co.company_name or doc.company or '' }}</span>
+		<span>
+			{%- if _id.name %}{{ _id.name }}{% endif -%}
+			{%- if _id.address %} · {{ _id.address }}{% endif -%}
+			{%- if _id.currency %} · {{ _id.currency }}{% endif -%}
+		</span>
 		<span>{{ _('Printed on') }} {{ frappe.utils.nowdate() }} · {{ doc.doctype }} · {{ doc.name }}</span>
 	</div>
 </div>
+{% if print_settings is defined and print_settings.repeat_header_footer %}
+<div id="footer-html" class="visible-pdf">
+	<div style="width:100%; border-top:1px solid #e5e7eb; padding-top:6px; font-size:8px; color:#9ca3af; display:flex; justify-content:space-between;">
+		<span>{{ _id.name or '' }}{% if _id.tax_id %} · {{ _('Tax ID') }}: {{ _id.tax_id }}{% endif %}</span>
+		<span>{{ _('Page') }} <span class="page"></span> {{ _('of') }} <span class="topage"></span></span>
+	</div>
+</div>
+{% endif %}
 """
 
 _UNIVERSAL_CSS = r"""
+.upf-logo { max-height: 48px; max-width: 140px; object-fit: contain; margin-bottom: 4px; display: block; }
+.upf-co-tax { font-size: 8px; color: #9ca3af; }
 .upf { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #1f2937; font-size: 12px; direction: inherit; }
 .upf-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1e5aa8; padding-bottom: 10px; margin-bottom: 14px; }
 .upf-co-name { font-size: 20px; font-weight: 700; color: #1e5aa8; }

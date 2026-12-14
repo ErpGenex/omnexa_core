@@ -161,10 +161,9 @@ doctype_js = {
 # ----------
 
 # add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "omnexa_core.utils.jinja_methods",
-# 	"filters": "omnexa_core.utils.jinja_filters"
-# }
+jinja = {
+	"methods": "omnexa_core.omnexa_core.corporate_identity",
+}
 
 # Installation
 # ------------
@@ -341,6 +340,9 @@ for _bpe_dt in VERTICAL_BPE_DOCTYPES:
 # Party-master activity scoping: Patient → Healthcare only, Student → Education
 # only, everything else resolves to Customer (see omnexa_core.party_scope).
 has_permission = {
+	# Global single-document org-scope guard (IDOR): PQC covers lists only —
+	# this '*' hook denies direct get/read/write on out-of-scope documents.
+	"*": "omnexa_core.omnexa_core.org_doc_permission.has_permission_org_scope",
 	"Activity": "omnexa_core.omnexa_core.static_activity_guard.has_permission",
 	"Healthcare Patient": "omnexa_core.omnexa_core.party_scope.has_permission",
 	"Education Student": "omnexa_core.omnexa_core.party_scope.has_permission",
