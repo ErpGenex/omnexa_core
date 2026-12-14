@@ -45,13 +45,19 @@
 		return !!(page && page.querySelector(".page-head"));
 	}
 
-	/* ── 1. Workspace homepage detection ────────────────────────── */
-	// Workspace homepages route as ["Workspaces", <title>] (see
-	// frappe/router.js). Everything else is an internal page.
-	function is_workspace_home() {
+	/* ── 1. Home / workspace homepage detection ──────────────────── */
+	// Home surfaces are navigation roots — they never show a back action:
+	//   - workspace homepages:      ["Workspaces", title]
+	//   - desk home / private:      ["private"] or empty route
+	//   - top-level single-segment custom pages (module hubs, POS, ...)
+	// Everything deeper (List/Form/Report sub-screens) keeps its back button.
+	function is_home_route() {
 		try {
 			var r = frappe.get_route() || [];
-			return r[0] === "Workspaces";
+			if (!r.length) return true;
+			if (r[0] === "Workspaces") return true;
+			if (r[0] === "private" || r[0] === "modules") return true;
+			return r.length <= 1;
 		} catch (e) {
 			return false;
 		}
@@ -88,8 +94,8 @@
 		var head = page.querySelector(".page-head");
 		if (!head) return;
 		var existing = head.querySelector(".egx-back-btn");
-		if (is_workspace_home()) {
-			// Workspace homepage is the root — never show a back action.
+		if (is_home_route()) {
+			// Home/root pages have no parent — never show a back action.
 			if (existing) existing.remove();
 			return;
 		}

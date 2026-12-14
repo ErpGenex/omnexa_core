@@ -71,7 +71,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/sell_pos_quick_action.js?v=20261206",
 	"/assets/omnexa_core/js/company_branch_link_filters.js?v=20261206",
 	"/assets/omnexa_core/js/omnexa_view_scope.js?v=20261209b",
-	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261214d",
+	"/assets/omnexa_core/js/desk_navbar_form_scope.js?v=20261215a",
 	"/assets/omnexa_core/js/activity_field_visibility.js?v=20261208",
 	"/assets/omnexa_core/js/query_report_date_range_defaults.js?v=20261206",
 	"/assets/omnexa_core/js/query_report_ux_enhancements.js?v=20261206",
@@ -100,9 +100,9 @@ app_include_js = [
 	"/assets/omnexa_core/js/retail_product_manager.js?v=20261206",
 	"/assets/omnexa_core/js/portal_loader.js?v=20261206",
 	"/assets/omnexa_core/js/unified_report_layout.js?v=20261213e",
-	"/assets/omnexa_core/js/report_org_context.js?v=20261213b",
-	"/assets/omnexa_core/js/workspace_page_titles.js?v=20261214a",
-	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261214c",
+	"/assets/omnexa_core/js/report_org_context.js?v=20261215a",
+	"/assets/omnexa_core/js/workspace_page_titles.js?v=20261215a",
+	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261215a",
 ]
 
 # Fallback logo URL if Navbar Settings has no app_logo value.

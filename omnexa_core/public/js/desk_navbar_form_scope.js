@@ -185,58 +185,12 @@
 		return form_has_scope_fields(frm);
 	}
 
-	// ── Read-only organizational context strip (§3) ────────────────
-	// Company stays hidden as a field; Branch & Activity are surfaced as
-	// compact read-only chips so the scope is visible without taking space.
+	// Organizational context is shown ONLY in the global navbar switcher
+	// (desk_context_switcher.js). No per-page context strip is rendered.
 
-	function _ctx_chip(icon, label, value) {
-		return (
-			'<span class="egx-ctx-chip">' +
-			'<i class="fa ' + icon + '"></i>' +
-			'<span class="egx-ctx-label">' + frappe.utils.escape_html(__(label)) + ":</span>" +
-			'<span class="egx-ctx-value">' + frappe.utils.escape_html(value || "—") + "</span>" +
-			"</span>"
-		);
-	}
-
-	function _form_context_signature(values) {
-		return [values.company || "", values.branch || "", values.activity || ""].join("|");
-	}
-
-	function ensure_form_context_bar(frm, values) {
+	function strip_stale_context_bars(frm) {
 		if (!frm || !frm.page || !frm.page.wrapper) return;
-		var $page = $(frm.page.wrapper);
-		var sig = _form_context_signature(values);
-		var $existing = $page.find(".unified-org-context").first();
-		if ($existing.length && $existing.attr("data-egx-sig") === sig) return;
-		$existing.remove();
-
-		var bootCtx = (frappe.boot && frappe.boot.omnexa_view_context) || {};
-		var company = values.company || bootCtx.company || "";
-		var branch = values.view_all_branches
-			? __("All Branches")
-			: (bootCtx.branch_label || values.branch || "");
-		var activity = values.activity
-			? (bootCtx.selected_activity_label || values.activity)
-			: __("All Authorized Activities");
-
-		var bar = $(
-			'<div class="unified-org-context egx-form-org-context" data-egx-sig="' +
-				frappe.utils.escape_html(sig) + '" dir="auto">' +
-				'<span class="egx-ctx-title"><i class="fa fa-sitemap"></i> ' +
-				frappe.utils.escape_html(__("Organizational Context")) + "</span>" +
-				_ctx_chip("fa-building", "Company", company || __("All Companies")) +
-				_ctx_chip("fa-code-fork", "Branch", branch) +
-				_ctx_chip("fa-bolt", "Activity", activity) +
-				"</div>"
-		);
-
-		var $head = $page.find(".page-head").first();
-		if ($head.length) {
-			$head.after(bar);
-		} else {
-			$page.find(".layout-main-section, .form-layout").first().before(bar);
-		}
+		$(frm.page.wrapper).find(".unified-org-context").remove();
 	}
 
 	function apply_navbar_scope_to_form(frm) {
@@ -249,7 +203,7 @@
 			if (!values.company && !values.activity) return;
 			set_scope_values(frm, values);
 			hide_all_scope_fields(frm);
-			ensure_form_context_bar(frm, values);
+			strip_stale_context_bars(frm);
 			if (form_has_activity_link(frm)) warm_activity_picker_cache(scope);
 		};
 

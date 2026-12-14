@@ -121,6 +121,15 @@
 				return;
 			}
 			var prefix = esc(label) + " / ";
+			// Single-title rule: if the page title already carries the
+			// workspace label, do not stack a second prefix on top.
+			var $clone = $el.clone();
+			$clone.children(".egx-ws-title-prefix").remove();
+			var plain = ($clone.text() || "").trim();
+			if (plain === label || plain.indexOf(label + " /") === 0 || plain.indexOf(label + " -") === 0) {
+				$old.remove();
+				return;
+			}
 			if ($old.length) {
 				if ($old.text() !== prefix) $old.text(prefix);
 				return;
