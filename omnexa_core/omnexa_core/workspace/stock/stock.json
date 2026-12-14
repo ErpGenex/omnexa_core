@@ -128,16 +128,6 @@
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
-   "label": "Quality Inspections",
-   "link_count": 0,
-   "link_to": "Quality Inspection",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
    "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Stock Summary Report",
@@ -146,16 +136,6 @@
    "link_type": "Report",
    "onboard": 0,
    "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Pick Lists",
-   "link_count": 0,
-   "link_to": "Pick List",
-   "link_type": "DocType",
-   "onboard": 0,
    "type": "Link"
   },
   {
@@ -241,6 +221,16 @@
   },
   {
    "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item Variants",
+   "link_count": 0,
+   "link_to": "Item Variant",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
    "icon": "es-line-reports",
    "is_query_report": 0,
    "label": "\ud83d\udcc8 Additional inventory reports",
@@ -275,16 +265,6 @@
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
-   "label": "UOM Conversions",
-   "link_count": 0,
-   "link_to": "UOM Conversion",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
    "icon": "es-line-reports",
    "is_query_report": 1,
    "label": "Item Stock Balance",
@@ -293,16 +273,6 @@
    "link_type": "Report",
    "onboard": 0,
    "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Item Groups",
-   "link_count": 0,
-   "link_to": "Item Group",
-   "link_type": "DocType",
-   "onboard": 0,
    "type": "Link"
   },
   {
@@ -364,7 +334,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-14 00:56:26.847997",
+ "modified": "2026-12-14 08:03:28.107389",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Stock",
