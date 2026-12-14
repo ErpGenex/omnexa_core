@@ -238,3 +238,8 @@ def validate_activity_coherence(doc, method=None) -> None:
 
 def activity_coherence_self_test() -> dict:
 	return {"passed": 1, "total": 1, "results": {"import": {"pass": True}}}
+
+
+def clear_branch_activity_cache(doc=None, method=None) -> None:
+	"""doc_events handler — Branch Activity writes invalidate the scope cache."""
+	_branch_activity_cache.clear()

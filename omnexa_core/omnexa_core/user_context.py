@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import frappe
+from frappe import _
 
 from omnexa_core.omnexa_core.branch_access import (
 	get_allowed_branches,

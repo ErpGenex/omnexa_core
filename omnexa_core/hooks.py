@@ -528,3 +528,17 @@ for _iam_dt in ("IAM Access Exception", "IAM Field Policy", "Role", "Has Role"):
 				_cur.append(_inv)
 		elif _cur != _inv:
 			doc_events[_iam_dt][_ev] = [_cur, _inv]
+
+# Branch Activity assignment changes must invalidate the activity-scope cache
+# used by validate_activity_scope / _activity_on_branch.
+for _ev in ("after_insert", "on_update", "on_trash"):
+	doc_events.setdefault("Branch Activity", {})
+	_cur = doc_events["Branch Activity"].get(_ev)
+	_inv = "omnexa_core.omnexa_core.activity_coherence.clear_branch_activity_cache"
+	if _cur is None:
+		doc_events["Branch Activity"][_ev] = _inv
+	elif isinstance(_cur, list):
+		if _inv not in _cur:
+			_cur.append(_inv)
+	elif _cur != _inv:
+		doc_events["Branch Activity"][_ev] = [_cur, _inv]
