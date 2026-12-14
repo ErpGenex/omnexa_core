@@ -22,7 +22,7 @@ GLOBAL_PRINT_CSS = """
 }
 
 html, body {
-	font-family: "Inter", "Cairo", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+	font-family: "Inter", "Cairo", "Amiri", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 	font-size: 11px;
 	line-height: 1.45;
 	color: #1E293B;
@@ -100,7 +100,7 @@ html, body {
 /* ERPGENEX financial & inventory report print (v3) */
 .erpg-fin-print, .erpg-inv-print {
 	direction: rtl;
-	font-family: "Cairo", "Inter", "Noto Sans Arabic", Arial, sans-serif;
+	font-family: "Cairo", "Amiri", "Inter", "Noto Sans Arabic", Arial, sans-serif;
 	color: #1E293B;
 }
 .erpg-fin-print__banner, .erpg-inv-print__banner {

@@ -216,6 +216,10 @@ _UNIVERSAL_CSS = r"""
 .upf-logo { max-height: 48px; max-width: 140px; object-fit: contain; margin-bottom: 4px; display: block; }
 .upf-co-tax { font-size: 8px; color: #9ca3af; }
 .upf { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #1f2937; font-size: 12px; direction: inherit; }
+/* wkhtmltopdf picks the first installed family per text run — Arabic docs
+   need an Arabic face first or glyphs render as tofu. Cairo/Amiri are
+   installed server-side by ensure_pdf_arabic_fonts() (omnexa_core install). */
+.upf[dir="rtl"] { font-family: 'Cairo', 'Amiri', 'Segoe UI', Tahoma, Arial, sans-serif; }
 .upf-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1e5aa8; padding-bottom: 10px; margin-bottom: 14px; }
 .upf-co-name { font-size: 20px; font-weight: 700; color: #1e5aa8; }
 .upf-co-sub { font-size: 11px; color: #6b7280; margin-top: 2px; }

@@ -938,7 +938,66 @@ def run_site_hardening_after_app_changes():
 	ensure_w4_inferred_report_json_filters()
 	ensure_link_title_policy_defaults()
 	ensure_company_activity_select_options()
+	ensure_pdf_arabic_fonts()
 	ensure_site_runtime_ready()
+
+
+# Fonts required for Arabic PDF output via wkhtmltopdf/fontconfig.
+# Cairo is the primary Arabic print face used by the print design system;
+# Amiri is kept as a fallback. Static per-subset TTFs from fontsource so
+# wkhtmltopdf (old WebKit) can embed them — variable fonts are avoided.
+PDF_ARABIC_FONT_FILES = {
+	"Cairo-arabic-400.ttf": "https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-400-normal.ttf",
+	"Cairo-arabic-700.ttf": "https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/arabic-700-normal.ttf",
+	"Cairo-latin-400.ttf": "https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/latin-400-normal.ttf",
+	"Cairo-latin-700.ttf": "https://cdn.jsdelivr.net/fontsource/fonts/cairo@latest/latin-700-normal.ttf",
+	"Amiri-Regular.ttf": "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf",
+	"Amiri-Bold.ttf": "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Bold.ttf",
+}
+
+
+def ensure_pdf_arabic_fonts():
+	"""Install Arabic-capable fonts for server-side PDF rendering.
+
+	wkhtmltopdf resolves fonts through fontconfig; stock Linux images ship
+	only DejaVu, which lacks proper Arabic glyphs — Arabic PDF text renders
+	as tofu boxes. Downloads Cairo (primary, matches print CSS stacks) and
+	Amiri (fallback) into the frappe user's font dir. No sudo required and
+	fully portable: runs on every install/migrate on any server.
+	"""
+	try:
+		font_dir = Path(os.path.expanduser("~/.local/share/fonts"))
+		if (font_dir / "Cairo-arabic-400.ttf").exists():
+			return
+		# Skip download entirely if a proper Arabic font is already present.
+		try:
+			out = subprocess.run(
+				["fc-list", ":lang=ar", "family"],
+				capture_output=True,
+				text=True,
+				timeout=15,
+			).stdout or ""
+			if out and "Amiri" in out or "Cairo" in out or "Noto" in out or "Scheherazade" in out:
+				return
+		except Exception:
+			pass
+		font_dir.mkdir(parents=True, exist_ok=True)
+		for fname, url in PDF_ARABIC_FONT_FILES.items():
+			dest = font_dir / fname
+			if dest.exists():
+				continue
+			try:
+				req = Request(url, headers={"User-Agent": "erpgenex-font-bootstrap"})
+				with urlopen(req, timeout=30) as resp:
+					dest.write_bytes(resp.read())
+			except Exception:
+				frappe.log_error(frappe.get_traceback(), f"Omnexa Core: pdf font {fname}")
+		try:
+			subprocess.run(["fc-cache", "-f", str(font_dir)], timeout=60, check=False)
+		except Exception:
+			pass
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: pdf arabic fonts")
 
 
 def ensure_global_print_design_system():
