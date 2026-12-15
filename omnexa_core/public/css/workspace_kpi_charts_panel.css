@@ -1,0 +1,76 @@
+/* ERPGenex — unified collapsible "KPIs & Charts" panel for every workspace.
+   Default state: collapsed (max-height 0). Expanded state keeps full width so
+   Frappe chart widgets keep a real width and render correctly. */
+
+.egx-kpi-charts-panel {
+	width: 100%;
+	margin: 0 0 12px 0;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	overflow: hidden;
+}
+
+.egx-kpi-charts-panel .egx-kpi-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 10px 16px;
+	background: #f8fafc;
+	border: none;
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0f172a;
+	text-align: start;
+}
+
+.egx-kpi-charts-panel .egx-kpi-head:hover {
+	background: #f1f5f9;
+}
+
+.egx-kpi-charts-panel .egx-kpi-head .egx-kpi-icon {
+	color: #2563eb;
+	font-size: 14px;
+}
+
+.egx-kpi-charts-panel .egx-kpi-head .egx-kpi-count {
+	margin-inline-start: auto;
+	font-size: 11px;
+	font-weight: 500;
+	color: #64748b;
+	background: #e2e8f0;
+	border-radius: 10px;
+	padding: 1px 8px;
+}
+
+.egx-kpi-charts-panel .egx-kpi-head .egx-kpi-chevron {
+	color: #64748b;
+	font-size: 12px;
+	transition: transform 0.15s ease;
+}
+
+.egx-kpi-charts-panel.egx-open .egx-kpi-head .egx-kpi-chevron {
+	transform: rotate(180deg);
+}
+
+.egx-kpi-charts-panel .egx-kpi-body {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.2s ease;
+}
+
+.egx-kpi-charts-panel.egx-open .egx-kpi-body {
+	max-height: 4000px;
+}
+
+.egx-kpi-charts-panel .egx-kpi-body > .ce-block {
+	padding: 0 8px 8px 8px;
+}
+
+/* keep moved blocks visually identical inside the panel */
+.egx-kpi-charts-panel .ce-block .widget {
+	margin-bottom: 8px;
+}
