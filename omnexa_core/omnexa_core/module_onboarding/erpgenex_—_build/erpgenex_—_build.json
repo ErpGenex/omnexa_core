@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-07-20 01:45:25.347884",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-15 13:09:28.763754",
+ "modified_by": "Administrator",
+ "module": "Core",
+ "name": "ERPGENEX \u2014 Build",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-build-01-page-print_format_builder"
+  },
+  {
+   "step": "ERPGENEX-WS-build-02-system_settings"
+  },
+  {
+   "step": "ERPGENEX-WS-build-03-client_script"
+  },
+  {
+   "step": "ERPGENEX-WS-build-04-doctype"
+  },
+  {
+   "step": "ERPGENEX-WS-build-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Build.",
+ "title": "Build"
+}

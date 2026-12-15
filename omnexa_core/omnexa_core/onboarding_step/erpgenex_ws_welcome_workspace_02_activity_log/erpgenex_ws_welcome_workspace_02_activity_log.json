@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-05 23:48:44.027192",
+ "description": "Create or review your first **Activity Log** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-15 13:09:41.376288",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-welcome_workspace-02-activity_log",
+ "owner": "Administrator",
+ "reference_document": "Activity Log",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Activity Log",
+ "validate_action": 1
+}

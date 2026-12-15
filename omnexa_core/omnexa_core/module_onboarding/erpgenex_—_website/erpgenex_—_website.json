@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-07-20 01:45:31.785702",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-15 13:09:41.275134",
+ "modified_by": "Administrator",
+ "module": "Website",
+ "name": "ERPGENEX \u2014 Website",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-website-01-blog_post"
+  },
+  {
+   "step": "ERPGENEX-WS-website-02-blogger"
+  },
+  {
+   "step": "ERPGENEX-WS-website-03-web_page"
+  },
+  {
+   "step": "ERPGENEX-WS-website-04-web_form"
+  },
+  {
+   "step": "ERPGENEX-WS-website-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Website.",
+ "title": "Website"
+}

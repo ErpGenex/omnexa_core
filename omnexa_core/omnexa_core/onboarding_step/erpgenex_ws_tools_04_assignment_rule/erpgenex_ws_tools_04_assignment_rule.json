@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-07-20 01:45:30.904948",
+ "description": "Create or review your first **Assignment Rule** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-15 13:09:40.010679",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-tools-04-assignment_rule",
+ "owner": "Administrator",
+ "reference_document": "Assignment Rule",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Assignment Rule",
+ "validate_action": 1
+}

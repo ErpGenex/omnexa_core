@@ -56,3 +56,4 @@ omnexa_core.patches.fix_company_branch_language_values
 omnexa_core.patches.hide_duplicate_group_workspaces
 omnexa_core.patches.hide_duplicate_rich_workspaces
 omnexa_core.patches.flag_app_bound_activities_as_system
+omnexa_core.patches.create_frappe_meta_property_setters

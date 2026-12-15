@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-07-20 01:45:31.824699",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-15 13:09:41.411599",
+ "modified_by": "Administrator",
+ "module": "Core",
+ "name": "ERPGENEX \u2014 Welcome Workspace",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-welcome_workspace-01-access_log"
+  },
+  {
+   "step": "ERPGENEX-WS-welcome_workspace-02-activity_log"
+  },
+  {
+   "step": "ERPGENEX-WS-welcome_workspace-03-communication"
+  },
+  {
+   "step": "ERPGENEX-WS-welcome_workspace-04-custom_docperm"
+  },
+  {
+   "step": "ERPGENEX-WS-welcome_workspace-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Welcome Workspace.",
+ "title": "Welcome Workspace"
+}

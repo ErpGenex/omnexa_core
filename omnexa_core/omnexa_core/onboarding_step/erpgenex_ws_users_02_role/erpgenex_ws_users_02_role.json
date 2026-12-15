@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-07-20 01:45:31.479204",
+ "description": "Create or review your first **Role** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-15 13:09:40.870309",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-users-02-role",
+ "owner": "Administrator",
+ "reference_document": "Role",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Role",
+ "validate_action": 1
+}

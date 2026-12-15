@@ -1,0 +1,41 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-07-20 01:45:31.540454",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-15 13:09:40.905433",
+ "modified_by": "Administrator",
+ "module": "Core",
+ "name": "ERPGENEX \u2014 Users",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-users-01-user"
+  },
+  {
+   "step": "ERPGENEX-WS-users-02-role"
+  },
+  {
+   "step": "ERPGENEX-WS-users-03-page-permission_manager"
+  },
+  {
+   "step": "ERPGENEX-WS-users-04-page-user_profile"
+  },
+  {
+   "step": "ERPGENEX-WS-users-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Users.",
+ "title": "Users"
+}

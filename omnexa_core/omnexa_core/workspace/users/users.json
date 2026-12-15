@@ -1,0 +1,355 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Users\", \"col\": 12}}, {\"id\": \"users-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Users</b></span>\", \"col\": 12}}, {\"id\": \"users-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"users-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User\", \"col\": 4}}, {\"id\": \"users-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Role\", \"col\": 4}}, {\"id\": \"users-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Permission Manager\", \"col\": 4}}, {\"id\": \"users-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Profile\", \"col\": 4}}, {\"id\": \"users-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Type\", \"col\": 4}}, {\"id\": \"users-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Log\", \"col\": 4}}, {\"id\": \"users-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Log\", \"col\": 4}}, {\"id\": \"users-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Permissions\", \"col\": 4}}, {\"id\": \"users-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Role Permission for Page and Report\", \"col\": 4}}, {\"id\": \"users-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Role Profile\", \"col\": 4}}, {\"id\": \"users-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Module Profile\", \"col\": 4}}, {\"id\": \"users-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"users-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Permitted Documents For User\", \"col\": 4}}, {\"id\": \"users-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Document Share Report\", \"col\": 4}}, {\"id\": \"users-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Database Storage Usage By Tables\", \"col\": 4}}, {\"id\": \"users-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"users-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity Log\", \"col\": 4}}, {\"id\": \"users-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Log\", \"col\": 4}}, {\"id\": \"users-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"User Permissions\", \"col\": 4}}, {\"id\": \"users-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Role Profile\", \"col\": 4}}, {\"id\": \"users-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Module Profile\", \"col\": 4}}, {\"id\": \"users-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Communication\", \"col\": 4}}, {\"id\": \"users-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Custom DocPerm\", \"col\": 4}}, {\"id\": \"users-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Custom Role\", \"col\": 4}}, {\"id\": \"users-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Data Import\", \"col\": 4}}, {\"id\": \"users-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
+ "creation": "2020-03-02 15:12:16.754449",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Users",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcdc Logs",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Activity Log",
+   "link_count": 0,
+   "link_to": "Activity Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Access Log",
+   "link_count": 0,
+   "link_to": "Access Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Permissions",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-people",
+   "is_query_report": 0,
+   "label": "Role Permissions Manager",
+   "link_count": 0,
+   "link_to": "permission-manager",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-people",
+   "is_query_report": 0,
+   "label": "User Permissions",
+   "link_count": 0,
+   "link_to": "User Permission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-chart",
+   "is_query_report": 0,
+   "label": "Role Permission for Page and Report",
+   "link_count": 0,
+   "link_to": "Role Permission for Page and Report",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "User",
+   "hidden": 0,
+   "icon": "es-line-attachment",
+   "is_query_report": 1,
+   "label": "Permitted Documents For User",
+   "link_count": 0,
+   "link_to": "Permitted Documents For User",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "DocShare",
+   "hidden": 0,
+   "icon": "es-line-attachment",
+   "is_query_report": 0,
+   "label": "Document Share Report",
+   "link_count": 0,
+   "link_to": "Document Share Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "DocShare",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Users",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-people",
+   "is_query_report": 0,
+   "label": "User",
+   "link_count": 0,
+   "link_to": "User",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-tag",
+   "is_query_report": 0,
+   "label": "Role",
+   "link_count": 0,
+   "link_to": "Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-people",
+   "is_query_report": 0,
+   "label": "Role Profile",
+   "link_count": 0,
+   "link_to": "Role Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Module Profile",
+   "link_count": 0,
+   "link_to": "Module Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-14 08:13:07.795132",
+ "modified_by": "Administrator",
+ "module": "Core",
+ "name": "Users",
+ "number_cards": [
+  {
+   "label": "Activity Log",
+   "number_card_name": "Activity Log"
+  },
+  {
+   "label": "Access Log",
+   "number_card_name": "Access Log"
+  },
+  {
+   "label": "User Permissions",
+   "number_card_name": "User Permissions"
+  },
+  {
+   "label": "Role Profile",
+   "number_card_name": "Role Profile"
+  },
+  {
+   "label": "Module Profile",
+   "number_card_name": "Module Profile"
+  },
+  {
+   "label": "Communication",
+   "number_card_name": "Communication"
+  },
+  {
+   "label": "Custom DocPerm",
+   "number_card_name": "Custom DocPerm"
+  },
+  {
+   "label": "Custom Role",
+   "number_card_name": "Custom Role"
+  },
+  {
+   "label": "Data Import",
+   "number_card_name": "Data Import"
+  },
+  {
+   "label": "Data Import Log",
+   "number_card_name": "Data Import Log"
+  },
+  {
+   "label": "Deleted Document",
+   "number_card_name": "Deleted Document"
+  },
+  {
+   "label": "DocShare",
+   "number_card_name": "DocShare"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "Admin",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 56.0,
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "User",
+   "link_to": "User",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Role",
+   "link_to": "Role",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "icon": "es-line-filetype",
+   "label": "Permission Manager",
+   "link_to": "permission-manager",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "icon": "es-line-filetype",
+   "label": "User Profile",
+   "link_to": "user-profile",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "User Type",
+   "link_to": "User Type",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activity Log",
+   "link_to": "Activity Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Access Log",
+   "link_to": "Access Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "User Permissions",
+   "link_to": "User Permission",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Role Permission for Page and Report",
+   "link_to": "Role Permission for Page and Report",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Role Profile",
+   "link_to": "Role Profile",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Module Profile",
+   "link_to": "Module Profile",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Permitted Documents For User",
+   "link_to": "Permitted Documents For User",
+   "report_ref_doctype": "User",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Document Share Report",
+   "link_to": "Document Share Report",
+   "report_ref_doctype": "DocShare",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Database Storage Usage By Tables",
+   "link_to": "Database Storage Usage By Tables",
+   "report_ref_doctype": "Error Log",
+   "type": "Report"
+  }
+ ],
+ "title": "Users"
+}

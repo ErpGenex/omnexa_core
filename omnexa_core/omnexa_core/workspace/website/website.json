@@ -1,0 +1,429 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Website\", \"col\": 12}}, {\"id\": \"website-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Website</b></span>\", \"col\": 12}}, {\"id\": \"website-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"website-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Blog Post\", \"col\": 4}}, {\"id\": \"website-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Blogger\", \"col\": 4}}, {\"id\": \"website-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Web Page\", \"col\": 4}}, {\"id\": \"website-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Web Form\", \"col\": 4}}, {\"id\": \"website-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Settings\", \"col\": 4}}, {\"id\": \"website-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Theme\", \"col\": 4}}, {\"id\": \"website-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Script\", \"col\": 4}}, {\"id\": \"website-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"About Us Settings\", \"col\": 4}}, {\"id\": \"website-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Contact Us Settings\", \"col\": 4}}, {\"id\": \"website-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Blog Category\", \"col\": 4}}, {\"id\": \"website-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Sidebar\", \"col\": 4}}, {\"id\": \"website-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Slideshow\", \"col\": 4}}, {\"id\": \"website-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Route Meta\", \"col\": 4}}, {\"id\": \"website-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Portal Settings\", \"col\": 4}}, {\"id\": \"website-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"website-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"website-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Website Theme\", \"col\": 4}}, {\"id\": \"website-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Blog Post\", \"col\": 4}}, {\"id\": \"website-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Blogger\", \"col\": 4}}, {\"id\": \"website-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Blog Category\", \"col\": 4}}, {\"id\": \"website-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Web Page\", \"col\": 4}}, {\"id\": \"website-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Web Form\", \"col\": 4}}, {\"id\": \"website-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Website Sidebar\", \"col\": 4}}, {\"id\": \"website-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Website Slideshow\", \"col\": 4}}, {\"id\": \"website-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Color\", \"col\": 4}}, {\"id\": \"website-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
+ "creation": "2020-03-02 14:13:51.089373",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "website",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Website",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\u2699\ufe0f Setup",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "Website Settings",
+   "link_count": 0,
+   "link_to": "Website Settings",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Website Theme",
+   "link_count": 0,
+   "link_to": "Website Theme",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Website Script",
+   "link_count": 0,
+   "link_to": "Website Script",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "About Us Settings",
+   "link_count": 0,
+   "link_to": "About Us Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "Contact Us Settings",
+   "link_count": 0,
+   "link_to": "Contact Us Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcdc Blog",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Blog Post",
+   "link_count": 0,
+   "link_to": "Blog Post",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Blogger",
+   "link_count": 0,
+   "link_to": "Blogger",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Blog Category",
+   "link_count": 0,
+   "link_to": "Blog Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Web Site",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Web Page",
+   "link_count": 0,
+   "link_to": "Web Page",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Web Form",
+   "link_count": 0,
+   "link_to": "Web Form",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Website Sidebar",
+   "link_count": 0,
+   "link_to": "Website Sidebar",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Website Slideshow",
+   "link_count": 0,
+   "link_to": "Website Slideshow",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Website Route Meta",
+   "link_count": 0,
+   "link_to": "Website Route Meta",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcf1 Portal",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "Portal Settings",
+   "link_count": 0,
+   "link_to": "Portal Settings",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Knowledge Base",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Help Category",
+   "link_count": 0,
+   "link_to": "Help Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Help Article",
+   "link_count": 0,
+   "link_to": "Help Article",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-14 08:13:08.470268",
+ "modified_by": "Administrator",
+ "module": "Website",
+ "name": "Website",
+ "number_cards": [
+  {
+   "label": "Website Theme",
+   "number_card_name": "Website Theme"
+  },
+  {
+   "label": "Blog Post",
+   "number_card_name": "Blog Post"
+  },
+  {
+   "label": "Blogger",
+   "number_card_name": "Blogger"
+  },
+  {
+   "label": "Blog Category",
+   "number_card_name": "Blog Category"
+  },
+  {
+   "label": "Web Page",
+   "number_card_name": "Web Page"
+  },
+  {
+   "label": "Web Form",
+   "number_card_name": "Web Form"
+  },
+  {
+   "label": "Website Sidebar",
+   "number_card_name": "Website Sidebar"
+  },
+  {
+   "label": "Website Slideshow",
+   "number_card_name": "Website Slideshow"
+  },
+  {
+   "label": "Color",
+   "number_card_name": "Color"
+  },
+  {
+   "label": "Discussion Reply",
+   "number_card_name": "Discussion Reply"
+  },
+  {
+   "label": "Discussion Topic",
+   "number_card_name": "Discussion Topic"
+  },
+  {
+   "label": "Help Article",
+   "number_card_name": "Help Article"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "Settings",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 46.0,
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Blog Post",
+   "link_to": "Blog Post",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Blogger",
+   "link_to": "Blogger",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Web Page",
+   "link_to": "Web Page",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "icon-edit",
+   "label": "Web Form",
+   "link_to": "Web Form",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Website Settings",
+   "link_to": "Website Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Website Theme",
+   "link_to": "Website Theme",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Website Script",
+   "link_to": "Website Script",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "About Us Settings",
+   "link_to": "About Us Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Contact Us Settings",
+   "link_to": "Contact Us Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Blog Category",
+   "link_to": "Blog Category",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Website Sidebar",
+   "link_to": "Website Sidebar",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Website Slideshow",
+   "link_to": "Website Slideshow",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Website Route Meta",
+   "link_to": "Website Route Meta",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Portal Settings",
+   "link_to": "Portal Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "Website"
+}

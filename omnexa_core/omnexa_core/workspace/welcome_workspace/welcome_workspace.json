@@ -1,0 +1,137 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Welcome Workspace\", \"col\": 12}}, {\"id\": \"welcome-workspace-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Welcome Workspace</b></span>\", \"col\": 12}}, {\"id\": \"welcome-workspace-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"welcome-workspace-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Log\", \"col\": 4}}, {\"id\": \"welcome-workspace-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Log\", \"col\": 4}}, {\"id\": \"welcome-workspace-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Communication\", \"col\": 4}}, {\"id\": \"welcome-workspace-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Custom DocPerm\", \"col\": 4}}, {\"id\": \"welcome-workspace-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"welcome-workspace-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Database Storage Usage By Tables\", \"col\": 4}}, {\"id\": \"welcome-workspace-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Document Share Report\", \"col\": 4}}, {\"id\": \"welcome-workspace-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Permitted Documents For User\", \"col\": 4}}, {\"id\": \"welcome-workspace-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"welcome-workspace-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Log\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity Log\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Communication\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Custom DocPerm\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Custom Role\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Data Import\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Data Import Log\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Deleted Document\", \"col\": 4}}, {\"id\": \"welcome-workspace-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DocShare\", \"col\": 4}}, {\"id\": \"welcome-workspace-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
+ "creation": "2023-07-28 17:14:28.608321",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "image-view",
+ "idx": 1,
+ "is_hidden": 0,
+ "label": "Welcome Workspace",
+ "links": [],
+ "modified": "2026-12-14 08:13:08.752120",
+ "modified_by": "Administrator",
+ "module": "Core",
+ "name": "Welcome Workspace",
+ "number_cards": [
+  {
+   "label": "Access Log",
+   "number_card_name": "Access Log"
+  },
+  {
+   "label": "Activity Log",
+   "number_card_name": "Activity Log"
+  },
+  {
+   "label": "Communication",
+   "number_card_name": "Communication"
+  },
+  {
+   "label": "Custom DocPerm",
+   "number_card_name": "Custom DocPerm"
+  },
+  {
+   "label": "Custom Role",
+   "number_card_name": "Custom Role"
+  },
+  {
+   "label": "Data Import",
+   "number_card_name": "Data Import"
+  },
+  {
+   "label": "Data Import Log",
+   "number_card_name": "Data Import Log"
+  },
+  {
+   "label": "Deleted Document",
+   "number_card_name": "Deleted Document"
+  },
+  {
+   "label": "DocShare",
+   "number_card_name": "DocShare"
+  },
+  {
+   "label": "DocType",
+   "number_card_name": "DocType"
+  },
+  {
+   "label": "Document Naming Rule",
+   "number_card_name": "Document Naming Rule"
+  },
+  {
+   "label": "Document Share Key",
+   "number_card_name": "Document Share Key"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 71.0,
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Access Log",
+   "link_to": "Access Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activity Log",
+   "link_to": "Activity Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Communication",
+   "link_to": "Communication",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Custom DocPerm",
+   "link_to": "Custom DocPerm",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Database Storage Usage By Tables",
+   "link_to": "Database Storage Usage By Tables",
+   "report_ref_doctype": "Error Log",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Document Share Report",
+   "link_to": "Document Share Report",
+   "report_ref_doctype": "DocShare",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "es-line-reports",
+   "label": "Permitted Documents For User",
+   "link_to": "Permitted Documents For User",
+   "report_ref_doctype": "User",
+   "type": "Report"
+  }
+ ],
+ "title": "Welcome Workspace"
+}

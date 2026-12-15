@@ -1,0 +1,522 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Tools\", \"col\": 12}}, {\"id\": \"tools-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Tools</b></span>\", \"col\": 12}}, {\"id\": \"tools-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"tools-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Import Data\", \"col\": 4}}, {\"id\": \"tools-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ToDo\", \"col\": 4}}, {\"id\": \"tools-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"File\", \"col\": 4}}, {\"id\": \"tools-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assignment Rule\", \"col\": 4}}, {\"id\": \"tools-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Templates\", \"col\": 4}}, {\"id\": \"tools-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workflow Templates\", \"col\": 4}}, {\"id\": \"tools-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activities\", \"col\": 4}}, {\"id\": \"tools-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Role Templates\", \"col\": 4}}, {\"id\": \"tools-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dynamic Dashboards\", \"col\": 4}}, {\"id\": \"tools-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"tools-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Dashboard\", \"col\": 4}}, {\"id\": \"tools-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dashboard Designer\", \"col\": 4}}, {\"id\": \"tools-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Manager\", \"col\": 4}}, {\"id\": \"tools-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Access Matrix\", \"col\": 4}}, {\"id\": \"tools-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"tools-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"tools-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Assignment Rule\", \"col\": 4}}, {\"id\": \"tools-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Milestone\", \"col\": 4}}, {\"id\": \"tools-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Auto Repeat\", \"col\": 4}}, {\"id\": \"tools-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"To Do\", \"col\": 4}}, {\"id\": \"tools-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Calendar\", \"col\": 4}}, {\"id\": \"tools-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Note\", \"col\": 4}}, {\"id\": \"tools-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Import Data\", \"col\": 4}}, {\"id\": \"tools-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Deleted Documents\", \"col\": 4}}, {\"id\": \"tools-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Milestone Tracker\", \"col\": 4}}, {\"id\": \"tools-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
+ "creation": "2020-03-02 14:53:24.980279",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Tools",
+ "links": [
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Automation",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Assignment Rule",
+   "link_count": 0,
+   "link_to": "Assignment Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Milestone",
+   "link_count": 0,
+   "link_to": "Milestone",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Auto Repeat",
+   "link_count": 0,
+   "link_to": "Auto Repeat",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Tools",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "To Do",
+   "link_count": 0,
+   "link_to": "ToDo",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Calendar",
+   "link_count": 0,
+   "link_to": "Event",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Note",
+   "link_count": 0,
+   "link_to": "Note",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Files",
+   "link_count": 0,
+   "link_to": "File",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Data",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Import Data",
+   "link_count": 0,
+   "link_to": "Data Import",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Export Data",
+   "link_count": 0,
+   "link_to": "Data Export",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Bulk Update",
+   "link_count": 0,
+   "link_to": "Bulk Update",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-web",
+   "is_query_report": 0,
+   "label": "Download Backups",
+   "link_count": 0,
+   "link_to": "backups",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-attachment",
+   "is_query_report": 0,
+   "label": "Deleted Documents",
+   "link_count": 0,
+   "link_to": "Deleted Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Email",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Email Account",
+   "link_count": 0,
+   "link_to": "Email Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Email Domain",
+   "link_count": 0,
+   "link_to": "Email Domain",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Email Template",
+   "link_count": 0,
+   "link_to": "Email Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Newsletter",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Newsletter",
+   "link_count": 0,
+   "link_to": "Newsletter",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Email Group",
+   "link_count": 0,
+   "link_to": "Email Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Printing",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-web",
+   "is_query_report": 0,
+   "label": "Print Format Builder",
+   "link_count": 0,
+   "link_to": "print-format-builder",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-web",
+   "is_query_report": 0,
+   "label": "Print Format Builder (New)",
+   "link_count": 0,
+   "link_to": "print-format-builder-beta",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "Print Settings",
+   "link_count": 0,
+   "link_to": "Print Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Print Heading",
+   "link_count": 0,
+   "link_to": "Print Heading",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcc1 Alerts and Notifications",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Notification",
+   "link_count": 0,
+   "link_to": "Notification",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-chart",
+   "is_query_report": 0,
+   "label": "Auto Email Report",
+   "link_count": 0,
+   "link_to": "Auto Email Report",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "Notification Settings",
+   "link_count": 0,
+   "link_to": "Notification Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-14 08:13:03.950854",
+ "modified_by": "Administrator",
+ "module": "Automation",
+ "name": "Tools",
+ "number_cards": [
+  {
+   "label": "Assignment Rule",
+   "number_card_name": "Assignment Rule"
+  },
+  {
+   "label": "Milestone",
+   "number_card_name": "Milestone"
+  },
+  {
+   "label": "Auto Repeat",
+   "number_card_name": "Auto Repeat"
+  },
+  {
+   "label": "To Do",
+   "number_card_name": "To Do"
+  },
+  {
+   "label": "Calendar",
+   "number_card_name": "Calendar"
+  },
+  {
+   "label": "Note",
+   "number_card_name": "Note"
+  },
+  {
+   "label": "Import Data",
+   "number_card_name": "Import Data"
+  },
+  {
+   "label": "Deleted Documents",
+   "number_card_name": "Deleted Documents"
+  },
+  {
+   "label": "Milestone Tracker",
+   "number_card_name": "Milestone Tracker"
+  },
+  {
+   "label": "Reminder",
+   "number_card_name": "Reminder"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "Admin",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 55.0,
+ "shortcuts": [
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Import Data",
+   "link_to": "Data Import",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "ToDo",
+   "link_to": "ToDo",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "File",
+   "link_to": "File",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Assignment Rule",
+   "link_to": "Assignment Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activity Templates",
+   "link_to": "Activity Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Workflow Templates",
+   "link_to": "Workflow Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Activities",
+   "link_to": "Activity",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Role Templates",
+   "link_to": "Role Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Dynamic Dashboards",
+   "link_to": "Dynamic Dashboard",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Access Change Log",
+   "link_to": "Access Change Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "icon": "dashboard",
+   "label": "My Dashboard",
+   "link_to": "my-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "icon": "dashboard",
+   "label": "Dashboard Designer",
+   "link_to": "dashboard-designer",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "icon": "lock",
+   "label": "Access Manager",
+   "link_to": "access-manager",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "icon": "lock",
+   "label": "Access Matrix",
+   "link_to": "access-matrix",
+   "type": "Page"
+  }
+ ],
+ "title": "Tools"
+}
