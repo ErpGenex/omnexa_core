@@ -15,6 +15,7 @@ from __future__ import annotations
 import frappe
 
 _CACHE_KEY = "omnexa_workspace_title_map"
+_INDEX_CACHE_KEY = "omnexa_workspace_key_index"
 
 
 def _workspace_rows() -> list[dict]:
@@ -137,13 +138,49 @@ def get_workspace_title_map() -> dict:
 	return mapping
 
 
+def build_workspace_key_index() -> dict:
+	"""Return ``{key: [workspace_name, ...]}`` listing EVERY public workspace
+	that links a DocType / Report / Page — the reverse of the canonical map.
+	Used by the desk breadcrumb resolver to test whether the workspace the
+	user navigated from actually contains the current screen."""
+	workspaces = _workspace_rows()
+	if not workspaces:
+		return {}
+	links = _links_for([w.name for w in workspaces])
+
+	out: dict[str, list[str]] = {}
+	for ws in workspaces:
+		for link_type, link_to in links.get(ws.name, []):
+			key = _key_for(link_type, link_to)
+			if key:
+				out.setdefault(key, [])
+				if ws.name not in out[key]:
+					out[key].append(ws.name)
+	return out
+
+
+def get_workspace_key_index() -> dict:
+	cached = frappe.cache().get_value(_INDEX_CACHE_KEY)
+	if cached:
+		return cached
+	index = build_workspace_key_index()
+	frappe.cache().set_value(_INDEX_CACHE_KEY, index)
+	return index
+
+
 @frappe.whitelist()
 def get_workspace_title_map_api() -> dict:
 	return get_workspace_title_map()
 
 
+@frappe.whitelist()
+def get_workspace_key_index_api() -> dict:
+	return get_workspace_key_index()
+
+
 def clear_workspace_title_cache(doc=None, method=None) -> None:
 	try:
 		frappe.cache().delete_value(_CACHE_KEY)
+		frappe.cache().delete_value(_INDEX_CACHE_KEY)
 	except Exception:
 		pass

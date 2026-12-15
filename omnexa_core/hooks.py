@@ -103,6 +103,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/unified_report_layout.js?v=20261213e",
 	"/assets/omnexa_core/js/report_org_context.js?v=20261215a",
 	"/assets/omnexa_core/js/workspace_page_titles.js?v=20261215a",
+	"/assets/omnexa_core/js/workspace_breadcrumb_context.js?v=20261215a",
 	"/assets/omnexa_core/js/workspace_compact_header.js?v=20261215a",
 	"/assets/omnexa_core/js/workspace_kpi_charts_panel.js?v=20261215c",
 ]
