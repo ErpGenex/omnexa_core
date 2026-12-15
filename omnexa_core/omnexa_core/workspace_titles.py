@@ -23,7 +23,7 @@ def _workspace_rows() -> list[dict]:
 	workspaces = frappe.get_all(
 		"Workspace",
 		filters={"public": 1},
-		fields=["name", "title"],
+		fields=["name", "title", "module"],
 	)
 	workspaces.sort(key=lambda w: (len(w.title or w.name), w.name))
 	return workspaces
@@ -55,29 +55,75 @@ def _links_for(workspace_names: list[str]) -> dict[str, list[tuple[str, str]]]:
 	return out
 
 
+def _module_index(link_rows: dict[str, list[tuple[str, str]]]) -> dict[tuple[str, str], str]:
+	"""``{(link_type, link_to): module}`` for every linked DocType / Report /
+	Page so the canonical workspace can be matched by owning module."""
+	by_type: dict[str, set[str]] = {}
+	for rows in link_rows.values():
+		for link_type, link_to in rows:
+			if link_type in ("DocType", "Report", "Page"):
+				by_type.setdefault(link_type, set()).add(link_to)
+
+	modules: dict[tuple[str, str], str] = {}
+	for link_type, names in by_type.items():
+		if not names:
+			continue
+		for row in frappe.get_all(
+			link_type, filters={"name": ["in", list(names)]}, fields=["name", "module"]
+		):
+			if row.module:
+				modules[(link_type, row.name)] = row.module
+	return modules
+
+
+def _key_for(link_type: str, link_to: str) -> str | None:
+	if link_type == "DocType":
+		return link_to
+	if link_type == "Report":
+		return f"Report:{link_to}"
+	if link_type == "Page":
+		return f"Page:{link_to}"
+	return None
+
+
 def build_workspace_title_map() -> dict:
 	"""Return ``{key: {"workspace": name, "label": title}}`` where key is
-	the DocType name, ``Report:<name>`` or ``Page:<name>``. The first
-	(most specific) workspace linking a screen wins."""
+	the DocType name, ``Report:<name>`` or ``Page:<name>``.
+
+	Resolution order per screen:
+	1. Workspaces whose ``module`` matches the screen's owning module
+	   (e.g. Journal Entry → the "Omnexa Accounting" workspace, never a
+	   vertical workspace that merely links the shared DocType).
+	2. Fallback: the first (most specific / shortest-title) workspace
+	   linking the screen."""
 	workspaces = _workspace_rows()
 	if not workspaces:
 		return {}
 	ws_title = {w.name: (w.title or w.name) for w in workspaces}
 	links = _links_for([w.name for w in workspaces])
+	modules = _module_index(links)
 
 	out: dict[str, dict] = {}
+
+	def claim(ws: dict, link_type: str, link_to: str) -> None:
+		key = _key_for(link_type, link_to)
+		if key and key not in out:
+			out[key] = {"workspace": ws["name"], "label": ws_title[ws["name"]]}
+
+	# Pass 1 — owning-module match only.
+	for ws in workspaces:
+		ws_module = ws.get("module")
+		if not ws_module:
+			continue
+		for link_type, link_to in links.get(ws.name, []):
+			if modules.get((link_type, link_to)) == ws_module:
+				claim(ws, link_type, link_to)
+
+	# Pass 2 — any workspace (existing shortest-title heuristic).
 	for ws in workspaces:
 		for link_type, link_to in links.get(ws.name, []):
-			if link_type == "DocType":
-				key = link_to
-			elif link_type == "Report":
-				key = f"Report:{link_to}"
-			elif link_type == "Page":
-				key = f"Page:{link_to}"
-			else:
-				continue
-			if key not in out:
-				out[key] = {"workspace": ws.name, "label": ws_title[ws.name]}
+			claim(ws, link_type, link_to)
+
 	return out
 
 
