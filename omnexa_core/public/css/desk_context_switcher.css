@@ -1,17 +1,18 @@
 .omnexa-desk-context-switcher .omnexa-ctx-wrap {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	margin-inline: 8px 4px;
+	gap: 4px;
+	margin-inline: 4px 2px;
 }
 
 .omnexa-desk-context-switcher .omnexa-ctx-company,
-.omnexa-desk-context-switcher .omnexa-ctx-branch {
-	min-width: 120px;
-	max-width: 180px;
-	height: 28px;
-	padding: 2px 8px;
-	font-size: 12px;
+.omnexa-desk-context-switcher .omnexa-ctx-branch,
+.omnexa-desk-context-switcher .omnexa-ctx-activity {
+	min-width: 76px;
+	max-width: 132px;
+	height: 24px;
+	padding: 1px 6px;
+	font-size: 11px;
 	background: var(--fg-color);
 	border: 1px solid var(--border-color);
 	border-radius: var(--border-radius);
@@ -34,9 +35,9 @@
 .omnexa-activity-pill {
 	display: inline-flex;
 	align-items: center;
-	max-width: 200px;
-	padding: 4px 10px;
-	font-size: 12px;
+	max-width: 140px;
+	padding: 3px 8px;
+	font-size: 11px;
 	font-weight: 600;
 	line-height: 1.2;
 	color: var(--text-color);
