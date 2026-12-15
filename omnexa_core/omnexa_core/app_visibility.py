@@ -186,7 +186,7 @@ def _activity_always_visible_workspace_keys() -> frozenset[str]:
 	for label in (
 		"Marketplace",
 		"Home",
-		"Dashboard Home",
+		"Dashboard",
 		"Settings",
 		"Build",
 		"Tools",
