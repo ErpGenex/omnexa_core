@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Dashboard\", \"col\": 12}}, {\"id\": \"5nnLaQeoFa\", \"type\": \"header\", \"data\": {\"text\": \"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>Get started</b><br></span>\", \"col\": 12}}, {\"id\": \"HXRmktXYHy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DocType\", \"col\": 3}}, {\"id\": \"pYALX3MwBW\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customize Form\", \"col\": 3}}, {\"id\": \"XC78DuYB65\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Report\", \"col\": 3}}, {\"id\": \"XPm50Ppq3J\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Client Script\", \"col\": 3}}, {\"id\": \"yoU6nWiT83\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Server Script\", \"col\": 3}}, {\"id\": \"5UgFESBY0N\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Print Format Builder\", \"col\": 3}}, {\"id\": \"0gE0s-S70E\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"System Settings\", \"col\": 3}}, {\"id\": \"62hseENHbd\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"tOCrOgLW1G\", \"type\": \"header\", \"data\": {\"text\": \"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>Components to build your app</b></span>\", \"col\": 12}}, {\"id\": \"cJ6CVsa8qW\", \"type\": \"card\", \"data\": {\"card_name\": \"Models\", \"col\": 4}}, {\"id\": \"MmEJpjEdGR\", \"type\": \"card\", \"data\": {\"card_name\": \"Views\", \"col\": 4}}, {\"id\": \"2ZdtgxQZqq\", \"type\": \"card\", \"data\": {\"card_name\": \"Customization\", \"col\": 4}}, {\"id\": \"NPFolijIcb\", \"type\": \"card\", \"data\": {\"card_name\": \"Scripting\", \"col\": 4}}, {\"id\": \"BIHjudL0T_\", \"type\": \"card\", \"data\": {\"card_name\": \"Modules\", \"col\": 4}}, {\"id\": \"iK3JQ9RXJE\", \"type\": \"card\", \"data\": {\"card_name\": \"Packages\", \"col\": 4}}, {\"id\": \"TiO9FCUUeC\", \"type\": \"card\", \"data\": {\"card_name\": \"System Logs\", \"col\": 4}}]",
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Dashboard Home\", \"col\": 12}}, {\"id\": \"5nnLaQeoFa\", \"type\": \"header\", \"data\": {\"text\": \"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>Get started</b><br></span>\", \"col\": 12}}, {\"id\": \"HXRmktXYHy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"DocType\", \"col\": 3}}, {\"id\": \"pYALX3MwBW\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customize Form\", \"col\": 3}}, {\"id\": \"XC78DuYB65\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Report\", \"col\": 3}}, {\"id\": \"XPm50Ppq3J\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Client Script\", \"col\": 3}}, {\"id\": \"yoU6nWiT83\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Server Script\", \"col\": 3}}, {\"id\": \"5UgFESBY0N\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Print Format Builder\", \"col\": 3}}, {\"id\": \"0gE0s-S70E\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"System Settings\", \"col\": 3}}, {\"id\": \"62hseENHbd\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"tOCrOgLW1G\", \"type\": \"header\", \"data\": {\"text\": \"<span style=\\\"font-size: 18px; letter-spacing: 0.18px;\\\"><b>Components to build your app</b></span>\", \"col\": 12}}, {\"id\": \"cJ6CVsa8qW\", \"type\": \"card\", \"data\": {\"card_name\": \"Models\", \"col\": 4}}, {\"id\": \"MmEJpjEdGR\", \"type\": \"card\", \"data\": {\"card_name\": \"Views\", \"col\": 4}}, {\"id\": \"2ZdtgxQZqq\", \"type\": \"card\", \"data\": {\"card_name\": \"Customization\", \"col\": 4}}, {\"id\": \"NPFolijIcb\", \"type\": \"card\", \"data\": {\"card_name\": \"Scripting\", \"col\": 4}}, {\"id\": \"BIHjudL0T_\", \"type\": \"card\", \"data\": {\"card_name\": \"Modules\", \"col\": 4}}, {\"id\": \"iK3JQ9RXJE\", \"type\": \"card\", \"data\": {\"card_name\": \"Packages\", \"col\": 4}}, {\"id\": \"TiO9FCUUeC\", \"type\": \"card\", \"data\": {\"card_name\": \"System Logs\", \"col\": 4}}]",
  "creation": "2026-07-20 03:54:13.355069",
  "custom_blocks": [],
  "docstatus": 0,
@@ -10,7 +10,7 @@
  "icon": "es-line-dashboard",
  "idx": 1,
  "is_hidden": 0,
- "label": "Dashboard",
+ "label": "Dashboard Home",
  "links": [
   {
    "description": "Customize properties, naming, fields and more for standard doctypes",
@@ -298,18 +298,6 @@
    "hidden": 0,
    "icon": "es-line-chart",
    "is_query_report": 0,
-   "label": "Dashboard",
-   "link_count": 0,
-   "link_to": "Dashboard",
-   "link_type": "DocType",
-   "onboard": 0,
-   "only_for": "",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "icon": "es-line-chart",
-   "is_query_report": 0,
    "label": "Dashboard Chart",
    "link_count": 0,
    "link_to": "Dashboard Chart",
@@ -356,7 +344,7 @@
  "modified": "2026-12-15 21:27:37.406138",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
- "name": "Dashboard",
+ "name": "Dashboard Home",
  "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",

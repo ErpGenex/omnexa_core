@@ -1,0 +1,21 @@
+{
+ "action": "Go to Page",
+ "action_label": "Open workspace",
+ "creation": "2026-12-15 22:06:42.581198",
+ "description": "Return here for shortcuts, charts, and lists for **Dashboard**.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-15 22:06:42.581198",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-dashboard_home-home",
+ "owner": "Administrator",
+ "path": "Workspaces/Dashboard",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Explore this workspace",
+ "validate_action": 1
+}
