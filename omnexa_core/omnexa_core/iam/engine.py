@@ -68,6 +68,15 @@ def log_security_event(event_type, user=None, actor=None, target_doctype=None,
 		doc.reason = reason
 		doc.event_time = now_datetime()
 		doc.flags.ignore_permissions = True
+		# Warm the workflow modules: Document._validate lazily imports
+		# frappe.model.workflow, and a concurrent lazy import of
+		# workflow_action.workflow_action can hit a partially-initialized
+		# module (circular import) during migrate — seen once on Frappe 15.130.
+		try:
+			import frappe.model.workflow  # noqa: F401
+			import frappe.workflow.doctype.workflow_action.workflow_action  # noqa: F401
+		except Exception:
+			pass
 		doc.insert(ignore_permissions=True)
 		return doc.name
 	except Exception:
