@@ -21,6 +21,35 @@ from frappe import _
 from frappe.installer import install_app as install_site_app
 from frappe.installer import update_site_config
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+
+def _drop_standard_field_collisions(custom_fields):
+	"""Drop custom-field definitions whose fieldname already exists as a
+	STANDARD (non-Custom-Field) field on the target DocType — inserting them
+	fails validation with 'field already exists'. Existing Custom Fields are
+	kept so update=True can still refresh them."""
+	out = {}
+	for doctype, fields in (custom_fields or {}).items():
+		if isinstance(fields, dict):
+			fields = [fields]
+		meta = frappe.get_meta(doctype)
+		kept = []
+		for df in fields:
+			fn = df.get("fieldname")
+			if (
+				fn
+				and meta.get_field(fn)
+				and not frappe.db.exists("Custom Field", {"dt": doctype, "fieldname": fn})
+			):
+				continue
+			kept.append(df)
+		if kept:
+			out[doctype] = kept
+	return out
+
+
+def _create_custom_fields(custom_fields, update=True, **kwargs):
+	return create_custom_fields(_drop_standard_field_collisions(custom_fields), update=update, **kwargs)
 from frappe.utils import cint, flt
 from frappe.utils import get_bench_path
 from frappe.utils.file_manager import save_file
@@ -1318,6 +1347,9 @@ def ensure_dashboard_finance_cards():
 						"label": "Bank Unmatched Statement Lines",
 						"type": "Document Type",
 						"document_type": "Bank Statement Line",
+						# Bank Statement Line is a child table — Number Card
+						# validation requires its parent DocType.
+						"parent_document_type": "Bank Statement Import",
 						"function": "Count",
 						"filters_json": fj_bank,
 						"module": "Omnexa Core",
@@ -1477,7 +1509,7 @@ def ensure_procurement_enterprise_fields():
 				)
 
 		if custom_fields_map:
-			create_custom_fields(custom_fields_map, update=True)
+			_create_custom_fields(custom_fields_map, update=True)
 			frappe.db.commit()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: ensure_procurement_enterprise_fields")
@@ -1595,7 +1627,7 @@ def ensure_inventory_enterprise_fields():
 				)
 
 		if custom_fields_map:
-			create_custom_fields(custom_fields_map, update=True)
+			_create_custom_fields(custom_fields_map, update=True)
 			frappe.db.commit()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: ensure_inventory_enterprise_fields")
@@ -1631,7 +1663,7 @@ def ensure_retail_item_fields():
 		if not meta.has_field("show_in_retail_pos"):
 			fields.append(_cf("show_in_retail_pos", "Show in Retail POS", "Check", default="0"))
 		if fields:
-			create_custom_fields({"Item": fields}, update=True)
+			_create_custom_fields({"Item": fields}, update=True)
 			frappe.db.commit()
 			frappe.clear_cache(doctype="Item")
 	except Exception:
@@ -1697,7 +1729,7 @@ def ensure_finance_enterprise_fields():
 				)
 
 		if custom_fields_map:
-			create_custom_fields(custom_fields_map, update=True)
+			_create_custom_fields(custom_fields_map, update=True)
 			frappe.db.commit()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: ensure_finance_enterprise_fields")
@@ -2838,8 +2870,10 @@ def apply_default_branding():
 	try:
 		frappe.db.set_single_value("Navbar Settings", "app_logo", target_logo_url)
 		# Login page uses Website Settings.app_logo with higher priority than Navbar Settings.
-		# Keep them in sync so /login shows the same logo everywhere.
-		if frappe.db.has_column("Website Settings", "app_logo"):
+		# Keep them in sync so /login shows the same logo everywhere. Guard the
+		# DocType check — has_column() raises TableMissingError when the doctype
+		# is absent (e.g. website module not synced on this site).
+		if frappe.db.exists("DocType", "Website Settings") and frappe.get_meta("Website Settings").has_field("app_logo"):
 			frappe.db.set_single_value("Website Settings", "app_logo", target_logo_url, update_modified=False)
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: set navbar app_logo")
@@ -3349,7 +3383,7 @@ def ensure_company_branding_fields():
 		if not anchor:
 			return
 
-		create_custom_fields(
+		_create_custom_fields(
 			{
 				"Company": [
 					{
@@ -3413,7 +3447,7 @@ def ensure_global_supporting_attachment_fields():
 		if not custom_fields_map:
 			return
 
-		create_custom_fields(custom_fields_map, update=True)
+		_create_custom_fields(custom_fields_map, update=True)
 		for dt in custom_fields_map:
 			_sync_doctype_database_schema(dt)
 	except Exception:
