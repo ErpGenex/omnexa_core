@@ -840,5 +840,6 @@
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1,
- "search_fields": "company_name,abbr,company_name_ar,cr_number"
+ "search_fields": "company_name,abbr,company_name_ar,cr_number",
+ "title_field": "company_name"
 }
