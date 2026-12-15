@@ -16,23 +16,23 @@
  "modified": "2026-12-15 13:09:28.763754",
  "modified_by": "Administrator",
  "module": "Core",
- "name": "ERPGENEX \u2014 Build",
+ "name": "ERPGENEX — Build",
  "owner": "Administrator",
  "steps": [
   {
-   "step": "ERPGENEX-WS-build-01-page-print_format_builder"
+   "step": "ERPGENEX-WS-dashboard-01-workspace"
   },
   {
-   "step": "ERPGENEX-WS-build-02-system_settings"
+   "step": "ERPGENEX-WS-dashboard-02-todo"
   },
   {
-   "step": "ERPGENEX-WS-build-03-client_script"
+   "step": "ERPGENEX-WS-dashboard-03-event"
   },
   {
-   "step": "ERPGENEX-WS-build-04-doctype"
+   "step": "ERPGENEX-WS-dashboard-04-report"
   },
   {
-   "step": "ERPGENEX-WS-build-home"
+   "step": "ERPGENEX-WS-dashboard-home"
   }
  ],
  "subtitle": "Guided setup for this workspace.",

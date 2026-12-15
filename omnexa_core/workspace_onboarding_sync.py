@@ -224,13 +224,14 @@ def _upsert_module_onboarding(ws, specs: list[dict[str, Any]]) -> str:
 
 def _save_module_onboarding(mo) -> None:
 	"""Save Module Onboarding without letting frappe core export JSON files
-	into the frappe app. ``Module Onboarding.on_update`` auto-exports to the
-	module's app when ``developer_mode`` is on; for frappe-owned modules that
-	writes untracked files into ``apps/frappe`` on every migrate. Suppress the
-	export only for frappe-owned modules — omnexa/erpgenex modules keep their
-	file exports."""
-	module_app = (getattr(frappe.local, "module_app", None) or {}).get(mo.module)
-	if module_app != "frappe":
+	into the frappe app. ``Module Onboarding.on_update`` auto-exports the doc
+	and all its Onboarding Steps to the module's app when ``developer_mode``
+	is on; for frappe-owned modules that writes untracked files into
+	``apps/frappe`` on every migrate. Suppress the export only for
+	frappe-owned modules — omnexa/erpgenex modules keep their file exports."""
+	from omnexa_core.omnexa_core.utils.safe_workspace_save import module_owned_by_frappe
+
+	if not module_owned_by_frappe(mo.module):
 		mo.save(ignore_permissions=True, ignore_version=True)
 		return
 	prev = frappe.conf.get("developer_mode")

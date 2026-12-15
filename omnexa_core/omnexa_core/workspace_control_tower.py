@@ -2169,38 +2169,40 @@ def _build_content(
 	}", "type": "shortcut", "data": {"shortcut_name": sc, "col": 4}
 	})
 
-	blocks.append(
-		{
-			"id": f"{slug
-	}-kpi",
-			"type": "header",
-			"data": {"text": "<span class=\"h5\"><b>KPIs</b></span>", "col": 12}
-	}
-	)
-	# Desk EditorJS passes this value into ``Shortcut.make`` / number-card lookup as ``block_name`` and
-	# Frappe matches ``__(block_name)`` to ``page_data.number_cards.items[].label`` (translated row
-	# label), **not** to the Number Card document ``name``. Using the doc id here yields no match →
-	# empty KPI tiles and a blank-looking workspace body.
-	for i, nm in enumerate(number_card_match_labels[:9]):
+	if number_card_match_labels:
 		blocks.append(
 			{
-				"id": f"{slug}-nc{i
-	}",
-				"type": "number_card",
-				"data": {"number_card_name": nm, "col": 4}
+				"id": f"{slug
+	}-kpi",
+				"type": "header",
+				"data": {"text": "<span class=\"h5\"><b>KPIs</b></span>", "col": 12}
 	}
 		)
-
-	blocks.append(
-		{
-			"id": f"{slug
-	}-chr",
-			"type": "header",
-			"data": {"text": "<span class=\"h5\"><b>Charts</b></span>", "col": 12}
+		# Desk EditorJS passes this value into ``Shortcut.make`` / number-card lookup as ``block_name`` and
+		# Frappe matches ``__(block_name)`` to ``page_data.number_cards.items[].label`` (translated row
+		# label), **not** to the Number Card document ``name``. Using the doc id here yields no match →
+		# empty KPI tiles and a blank-looking workspace body.
+		for i, nm in enumerate(number_card_match_labels[:9]):
+			blocks.append(
+				{
+					"id": f"{slug}-nc{i
+	}",
+					"type": "number_card",
+					"data": {"number_card_name": nm, "col": 4}
 	}
-	)
-	for i, ch_name in enumerate(chart_full_names):
-		blocks.append({"id": f"{slug}-ch{i
+			)
+
+	if chart_full_names:
+		blocks.append(
+			{
+				"id": f"{slug
+	}-chr",
+				"type": "header",
+				"data": {"text": "<span class=\"h5\"><b>Charts</b></span>", "col": 12}
+	}
+		)
+		for i, ch_name in enumerate(chart_full_names):
+			blocks.append({"id": f"{slug}-ch{i
 	}", "type": "chart", "data": {"chart_name": ch_name, "col": 4}
 	})
 	return json.dumps(blocks, separators=(",", ":"))
@@ -3124,6 +3126,11 @@ def _apply_vertical_workspace_kpis_only(ws, spec: dict[str, Any], prefix: str) -
 	})
 
 
+# Workspaces that must not get auto-generated KPI/chart sections — their
+# number-card tiles render empty and the user asked for them removed.
+_WORKSPACES_WITHOUT_KPI_SECTIONS = frozenset({"Dashboard", "Dashboard Home"})
+
+
 def _apply_kpi_to_workspace(ws, spec: dict[str, Any], prefix: str) -> None:
 	_ws_name = (ws.name or "").strip()
 	if _vertical_app_owns_workspace(_ws_name):
@@ -3150,6 +3157,11 @@ def _apply_kpi_to_workspace(ws, spec: dict[str, Any], prefix: str) -> None:
 		if nm:
 			number_card_ids.append(nm)
 			number_card_labels.append(label)
+
+	if _ws_name in _WORKSPACES_WITHOUT_KPI_SECTIONS:
+		chart_names = []
+		number_card_ids = []
+		number_card_labels = []
 
 	shortcut_seed: list[Any] = list(spec.get("shortcuts") or [])
 	if desk:
