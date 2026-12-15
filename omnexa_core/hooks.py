@@ -80,7 +80,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/query_report_period_presets.js?v=20261206",
 	"/assets/omnexa_core/js/branch_eta_signing.js?v=20261206",
 	"/assets/omnexa_core/js/desk_navbar_lang_activity.js?v=20261210",
-	"/assets/omnexa_core/js/desk_route_aliases.js?v=20261215c",
+	"/assets/omnexa_core/js/desk_route_aliases.js?v=20261215d",
 	"/assets/omnexa_core/js/desk_context_switcher.js?v=20261214a",
 	"/assets/omnexa_core/js/omnexa-desk.js?v=20261206",
 	"/assets/omnexa_core/js/desk_clear_cache_logout.js?v=20261206",
@@ -234,6 +234,10 @@ after_app_uninstall = "omnexa_core.orphan_reference_cleanup.after_any_app_uninst
 # override_doctype_class = {
 # 	"ToDo": "custom_app.overrides.CustomToDo"
 # }
+
+override_doctype_class = {
+	"Workspace": "omnexa_core.overrides.workspace.ERPGenexWorkspace",
+}
 
 # Document Events
 # ---------------

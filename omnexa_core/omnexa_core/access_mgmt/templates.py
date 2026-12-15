@@ -183,7 +183,7 @@ SEED_TEMPLATES = [
 		"icon": "executive",
 		"description": "Cross-functional executive oversight with broad read access.",
 		"roles": ["All"],
-		"workspaces": ["Reports", "Dashboard Home"],
+		"workspaces": ["Reports", "Dashboard"],
 		"activity_tags": [],
 		"permissions": [
 			_perm("Journal Entry"), _perm("Sales Invoice"), _perm("Purchase Invoice"),

@@ -17,9 +17,8 @@
 		"maintenance": "maintenance-core",
 		"real-estate-development": "re-development",
 		"real-estate-sales": "re-marketing",
-		// /app/dashboard is claimed by the unused core DocType "Dashboard";
-		// the main desk workspace titled "Dashboard" lives at Dashboard Home.
-		"dashboard": "dashboard-home",
+		// "Dashboard" is now a real workspace slug, so /app/dashboard resolves
+		// natively — no alias needed.
 	};
 
 	function apply() {

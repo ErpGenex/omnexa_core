@@ -1,7 +1,7 @@
 {
  "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Build\", \"col\": 12}}, {\"id\": \"dashboard-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Dashboard</b></span>\", \"col\": 12}}, {\"id\": \"dashboard-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"dashboard-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workspace\", \"col\": 4}}, {\"id\": \"dashboard-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ToDo\", \"col\": 4}}, {\"id\": \"dashboard-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Event\", \"col\": 4}}, {\"id\": \"dashboard-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Report\", \"col\": 4}}, {\"id\": \"dashboard-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"dashboard-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Compliance Exceptions Dashboard\", \"col\": 4}}, {\"id\": \"dashboard-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inventory KPI Dashboard\", \"col\": 4}}, {\"id\": \"dashboard-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Finance Control Exceptions\", \"col\": 4}}, {\"id\": \"dashboard-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"dashboard-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Workspace\", \"col\": 4}}, {\"id\": \"dashboard-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"ToDo\", \"col\": 4}}, {\"id\": \"dashboard-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Event\", \"col\": 4}}, {\"id\": \"dashboard-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Report\", \"col\": 4}}, {\"id\": \"dashboard-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"dashboard-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity\", \"col\": 4}}, {\"id\": \"dashboard-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity Field Visibility\", \"col\": 4}}, {\"id\": \"dashboard-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity Manifest\", \"col\": 4}}, {\"id\": \"dashboard-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Branch\", \"col\": 4}}, {\"id\": \"dashboard-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
- "creation": "2021-01-02 10:51:16.579957",
+ "content": "[{\"id\":\"erpgenex-onboarding\",\"type\":\"onboarding\",\"data\":{\"onboarding_name\":\"ERPGENEX \\u2014 Build\",\"col\":12}},{\"id\":\"dashboard-home-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Dashboard</b></span>\",\"col\":12}},{\"id\":\"dashboard-home-ops\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>Operations</b></span>\",\"col\":12}},{\"id\":\"dashboard-home-op0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Print Format Builder\",\"col\":4}},{\"id\":\"dashboard-home-op1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"System Settings\",\"col\":4}},{\"id\":\"dashboard-home-op2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Client Script\",\"col\":4}},{\"id\":\"dashboard-home-op3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"DocType\",\"col\":4}},{\"id\":\"dashboard-home-op4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customize Form\",\"col\":4}},{\"id\":\"dashboard-home-op5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Server Script\",\"col\":4}},{\"id\":\"dashboard-home-op6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Report\",\"col\":4}},{\"id\":\"dashboard-home-op7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Custom Field\",\"col\":4}},{\"id\":\"dashboard-home-op8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Custom Translation\",\"col\":4}},{\"id\":\"dashboard-home-op9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Navbar Settings\",\"col\":4}},{\"id\":\"dashboard-home-op10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Module Def\",\"col\":4}},{\"id\":\"dashboard-home-op11\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Module Onboarding\",\"col\":4}},{\"id\":\"dashboard-home-op12\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Background Jobs\",\"col\":4}},{\"id\":\"dashboard-home-op13\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Scheduled Jobs Logs\",\"col\":4}},{\"id\":\"dashboard-home-rpt\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>Reports</b></span>\",\"col\":12}}]",
+ "creation": "2026-07-20 03:54:13.355069",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -13,11 +13,13 @@
  "label": "Build",
  "links": [
   {
+   "description": "Customize properties, naming, fields and more for standard doctypes",
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "📁 Home",
-   "link_count": 0,
+   "label": "\u2699\ufe0f Customization",
+   "link_count": 4,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
@@ -25,19 +27,54 @@
    "hidden": 0,
    "icon": "es-line-table-view",
    "is_query_report": 0,
-   "label": "Workspace",
+   "label": "Customize Form",
    "link_count": 0,
-   "link_to": "Workspace",
+   "link_to": "Customize Form",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   },
   {
    "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Custom Field",
+   "link_count": 0,
+   "link_to": "Custom Field",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Custom Translation",
+   "link_count": 0,
+   "link_to": "Translation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-settings",
+   "is_query_report": 0,
+   "label": "Navbar Settings",
+   "link_count": 0,
+   "link_to": "Navbar Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "description": "Group your custom doctypes under modules",
+   "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "📁 My work",
-   "link_count": 0,
+   "label": "\ud83d\udccb Modules",
+   "link_count": 2,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
@@ -45,9 +82,44 @@
    "hidden": 0,
    "icon": "es-line-table-view",
    "is_query_report": 0,
-   "label": "ToDo",
+   "label": "Module Def",
    "link_count": 0,
-   "link_to": "ToDo",
+   "link_to": "Module Def",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Module Onboarding",
+   "link_count": 0,
+   "link_to": "Module Onboarding",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "description": "Monitor logs for errors, background jobs, communications, and user activity",
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udcdc System Logs",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Background Jobs",
+   "link_count": 0,
+   "link_to": "RQ Job",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -56,19 +128,134 @@
    "hidden": 0,
    "icon": "es-line-table-view",
    "is_query_report": 0,
-   "label": "Event",
+   "label": "Scheduled Jobs Logs",
    "link_count": 0,
-   "link_to": "Event",
+   "link_to": "Scheduled Job Log",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   },
   {
    "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Error Logs",
+   "link_count": 0,
+   "link_to": "Error Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Communication Logs",
+   "link_count": 0,
+   "link_to": "Communication",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Activity Log",
+   "link_count": 0,
+   "link_to": "Activity Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "description": "Packages are lightweight apps (collection of Module Defs) that can be created, imported, or released right from the UI",
+   "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
-   "label": "📁 Insights",
+   "label": "\ud83d\udd27 Packages",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Package",
    "link_count": 0,
+   "link_to": "Package",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Package Import",
+   "link_count": 0,
+   "link_to": "Package Import",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "description": "Automate processes and extend standard functionality using scripts and background jobs",
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\u2699\ufe0f Scripting",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Server Script",
+   "link_count": 0,
+   "link_to": "Server Script",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Client Script",
+   "link_count": 0,
+   "link_to": "Client Script",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Scheduled Job Type",
+   "link_count": 0,
+   "link_to": "Scheduled Job Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "description": "Build your own reports, print formats, and dashboards. Create personalized workspaces for easier navigation",
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udc41\ufe0f Views",
+   "link_count": 5,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
@@ -81,97 +268,142 @@
    "link_to": "Report",
    "link_type": "DocType",
    "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Print Format",
+   "link_count": 0,
+   "link_to": "Print Format",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Workspace",
+   "link_count": 0,
+   "link_to": "Workspace",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-chart",
+   "is_query_report": 0,
+   "label": "Dashboard Chart",
+   "link_count": 0,
+   "link_to": "Dashboard Chart",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "description": "Create new forms and views with doctypes. Set up multi-level workflows for approval",
+   "hidden": 0,
+   "icon": "es-line-zap",
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Models",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "DocType",
+   "link_count": 0,
+   "link_to": "DocType",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-table-view",
+   "is_query_report": 0,
+   "label": "Workflow",
+   "link_count": 0,
+   "link_to": "Workflow",
+   "link_type": "DocType",
+   "onboard": 0,
+   "only_for": "",
    "type": "Link"
   }
  ],
- "modified": "2026-12-14 08:12:11.280766",
+ "modified": "2026-12-15 22:29:15.060245",
  "modified_by": "Administrator",
  "module": "Core",
  "name": "Build",
- "number_cards": [
-  {
-   "label": "Workspace",
-   "number_card_name": "Workspace"
-  },
-  {
-   "label": "ToDo",
-   "number_card_name": "ToDo"
-  },
-  {
-   "label": "Event",
-   "number_card_name": "Event"
-  },
-  {
-   "label": "Report",
-   "number_card_name": "Report"
-  },
-  {
-   "label": "Access Change Log",
-   "number_card_name": "Access Change Log"
-  },
-  {
-   "label": "Activity",
-   "number_card_name": "Activity"
-  },
-  {
-   "label": "Activity Field Visibility",
-   "number_card_name": "Activity Field Visibility"
-  },
-  {
-   "label": "Activity Manifest",
-   "number_card_name": "Activity Manifest"
-  },
-  {
-   "label": "Branch",
-   "number_card_name": "Branch"
-  },
-  {
-   "label": "Branch Activity",
-   "number_card_name": "Branch Activity"
-  },
-  {
-   "label": "Company",
-   "number_card_name": "Company"
-  },
-  {
-   "label": "Company Partner",
-   "number_card_name": "Company Partner"
-  }
- ],
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "Settings",
  "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 47,
+ "sequence_id": 47.0,
  "shortcuts": [
   {
    "color": "Cyan",
-   "doc_view": "List",
+   "doc_view": "",
    "icon": "es-line-filetype",
-   "label": "Workspace",
-   "link_to": "Workspace",
-   "type": "DocType"
+   "label": "Print Format Builder",
+   "link_to": "print-format-builder",
+   "type": "Page"
   },
   {
    "color": "Blue",
    "doc_view": "List",
    "icon": "es-line-filetype",
-   "label": "ToDo",
-   "link_to": "ToDo",
+   "label": "System Settings",
+   "link_to": "System Settings",
    "type": "DocType"
   },
   {
    "color": "Purple",
    "doc_view": "List",
    "icon": "es-line-filetype",
-   "label": "Event",
-   "link_to": "Event",
+   "label": "Client Script",
+   "link_to": "Client Script",
    "type": "DocType"
   },
   {
    "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "DocType",
+   "link_to": "DocType",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Customize Form",
+   "link_to": "Customize Form",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Server Script",
+   "link_to": "Server Script",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
    "doc_view": "List",
    "icon": "es-line-filetype",
    "label": "Report",
@@ -179,31 +411,60 @@
    "type": "DocType"
   },
   {
+   "color": "Pink",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Custom Field",
+   "link_to": "Custom Field",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Custom Translation",
+   "link_to": "Translation",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Navbar Settings",
+   "link_to": "Navbar Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Module Def",
+   "link_to": "Module Def",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Module Onboarding",
+   "link_to": "Module Onboarding",
+   "type": "DocType"
+  },
+  {
    "color": "Green",
-   "doc_view": "",
-   "icon": "es-line-reports",
-   "label": "Compliance Exceptions Dashboard",
-   "link_to": "Compliance Exceptions Dashboard",
-   "report_ref_doctype": "Error Log",
-   "type": "Report"
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Background Jobs",
+   "link_to": "RQ Job",
+   "type": "DocType"
   },
   {
    "color": "Red",
-   "doc_view": "",
-   "icon": "es-line-reports",
-   "label": "Inventory KPI Dashboard",
-   "link_to": "Inventory KPI Dashboard",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "",
-   "icon": "es-line-reports",
-   "label": "Finance Control Exceptions",
-   "link_to": "Finance Control Exceptions",
-   "report_ref_doctype": "Error Log",
-   "type": "Report"
+   "doc_view": "List",
+   "icon": "es-line-filetype",
+   "label": "Scheduled Jobs Logs",
+   "link_to": "Scheduled Job Log",
+   "type": "DocType"
   }
  ],
  "title": "Build"

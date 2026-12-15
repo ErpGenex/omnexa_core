@@ -25,7 +25,7 @@ import frappe
 #   not listed (e.g. "X Governance" desks).
 APP_NAVIGATION_REGISTRY: list[dict] = [
 	{"application_id": "dashboard", "application_name": "Dashboard", "sort_order": 1, "is_core": True,
-	 "app_slug": "frappe", "workspace_names": ["Dashboard Home"]},
+	 "app_slug": "frappe", "workspace_names": ["Dashboard"]},
 	{"application_id": "accounting", "application_name": "Accounting", "sort_order": 2, "is_core": True,
 	 "app_slug": "omnexa_accounting", "workspace_names": ["Accounting"]},
 	{"application_id": "sell", "application_name": "Sell", "sort_order": 3, "is_core": True,
