@@ -1,6 +1,23 @@
 {
- "charts": [],
- "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Buy\", \"col\": 12}}, {\"id\": \"buy-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Buy</b></span>\", \"col\": 12}}, {\"id\": \"buy-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"buy-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Settings\", \"col\": 4}}, {\"id\": \"buy-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier quotations (RFQ)\", \"col\": 4}}, {\"id\": \"buy-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request for Quotation\", \"col\": 4}}, {\"id\": \"buy-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Requests\", \"col\": 4}}, {\"id\": \"buy-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Management\", \"col\": 4}}, {\"id\": \"buy-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Orders\", \"col\": 4}}, {\"id\": \"buy-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Goods Receipt\", \"col\": 4}}, {\"id\": \"buy-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Invoices\", \"col\": 4}}, {\"id\": \"buy-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Payments\", \"col\": 4}}, {\"id\": \"buy-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"buy-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency Exchange Rate\", \"col\": 4}}, {\"id\": \"buy-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Approval Rule\", \"col\": 4}}, {\"id\": \"buy-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Scorecards\", \"col\": 4}}, {\"id\": \"buy-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Categories\", \"col\": 4}}, {\"id\": \"buy-op14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Landed Cost Voucher\", \"col\": 4}}, {\"id\": \"buy-op15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal stock requests\", \"col\": 4}}, {\"id\": \"buy-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"buy-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Summary Report\", \"col\": 4}}, {\"id\": \"buy-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Performance Report\", \"col\": 4}}, {\"id\": \"buy-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cost Analysis Report\", \"col\": 4}}, {\"id\": \"buy-rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Orders Report\", \"col\": 4}}, {\"id\": \"buy-rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Delay Report\", \"col\": 4}}, {\"id\": \"buy-rp5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotation comparison\", \"col\": 4}}, {\"id\": \"buy-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"buy-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier quotations (RFQ)\", \"col\": 4}}, {\"id\": \"buy-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase Requests\", \"col\": 4}}, {\"id\": \"buy-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier Management\", \"col\": 4}}, {\"id\": \"buy-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase Orders\", \"col\": 4}}, {\"id\": \"buy-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Goods Receipt\", \"col\": 4}}, {\"id\": \"buy-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase Invoices\", \"col\": 4}}, {\"id\": \"buy-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Supplier Payments\", \"col\": 4}}, {\"id\": \"buy-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"buy-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"buy-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}]",
+ "charts": [
+  {
+   "chart_name": "Buy \u00b7 Purchase Order Trend",
+   "label": "Buy \u00b7 Purchase Order Trend"
+  },
+  {
+   "chart_name": "Buy \u00b7 Purchase Receipt Trend",
+   "label": "Buy \u00b7 Purchase Receipt Trend"
+  },
+  {
+   "chart_name": "Buy \u00b7 Purchase Invoice Trend",
+   "label": "Buy \u00b7 Purchase Invoice Trend"
+  },
+  {
+   "chart_name": "Buy \u00b7 Purchase Order Vol",
+   "label": "Buy \u00b7 Purchase Order Vol"
+  }
+ ],
+ "content": "[{\"id\": \"erpgenex-onboarding\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"ERPGENEX \\u2014 Buy\", \"col\": 12}}, {\"id\": \"buy-h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Buy</b></span>\", \"col\": 12}}, {\"id\": \"buy-ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"buy-op0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Settings\", \"col\": 4}}, {\"id\": \"buy-op1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier quotations (RFQ)\", \"col\": 4}}, {\"id\": \"buy-op2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request for Quotation\", \"col\": 4}}, {\"id\": \"buy-op3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Requests\", \"col\": 4}}, {\"id\": \"buy-op4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Management\", \"col\": 4}}, {\"id\": \"buy-op5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Orders\", \"col\": 4}}, {\"id\": \"buy-op6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Goods Receipt\", \"col\": 4}}, {\"id\": \"buy-op7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Invoices\", \"col\": 4}}, {\"id\": \"buy-op8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Payments\", \"col\": 4}}, {\"id\": \"buy-op9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tax Rule\", \"col\": 4}}, {\"id\": \"buy-op10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Currency Exchange Rate\", \"col\": 4}}, {\"id\": \"buy-op11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Approval Rule\", \"col\": 4}}, {\"id\": \"buy-op12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Scorecards\", \"col\": 4}}, {\"id\": \"buy-op13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Categories\", \"col\": 4}}, {\"id\": \"buy-op14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Landed Cost Voucher\", \"col\": 4}}, {\"id\": \"buy-op15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal stock requests\", \"col\": 4}}, {\"id\": \"buy-rpt\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"buy-rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Summary Report\", \"col\": 4}}, {\"id\": \"buy-rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Supplier Performance Report\", \"col\": 4}}, {\"id\": \"buy-rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cost Analysis Report\", \"col\": 4}}, {\"id\": \"buy-rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Orders Report\", \"col\": 4}}, {\"id\": \"buy-rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Delay Report\", \"col\": 4}}, {\"id\": \"buy-rp5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotation comparison\", \"col\": 4}}, {\"id\": \"buy-kpi\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>KPIs</b></span>\", \"col\": 12}}, {\"id\": \"buy-nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Suppliers\", \"col\": 4}}, {\"id\": \"buy-nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase requests\", \"col\": 4}}, {\"id\": \"buy-nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase orders\", \"col\": 4}}, {\"id\": \"buy-nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase receipts\", \"col\": 4}}, {\"id\": \"buy-nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase invoices\", \"col\": 4}}, {\"id\": \"buy-nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Landed cost vouchers\", \"col\": 4}}, {\"id\": \"buy-nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase approval rules\", \"col\": 4}}, {\"id\": \"buy-nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Access Change Log\", \"col\": 4}}, {\"id\": \"buy-nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Activity\", \"col\": 4}}, {\"id\": \"buy-chr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Charts</b></span>\", \"col\": 12}}, {\"id\": \"buy-ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Order Trend\", \"col\": 4}}, {\"id\": \"buy-ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Receipt Trend\", \"col\": 4}}, {\"id\": \"buy-ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Invoice Trend\", \"col\": 4}}, {\"id\": \"buy-ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Buy \\u00b7 Purchase Order Vol\", \"col\": 4}}]",
  "creation": "2026-07-20 03:54:13.619135",
  "custom_blocks": [],
  "docstatus": 0,
@@ -301,42 +318,38 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-14 08:21:39.204646",
+ "modified": "2026-12-15 11:33:38.678688",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "Buy",
  "number_cards": [
   {
-   "label": "Supplier quotations (RFQ)",
-   "number_card_name": "Supplier quotations (RFQ)"
+   "label": "Suppliers",
+   "number_card_name": "Suppliers"
   },
   {
-   "label": "Purchase Requests",
+   "label": "Purchase requests",
    "number_card_name": "Purchase requests"
   },
   {
-   "label": "Supplier Management",
-   "number_card_name": "Supplier Management"
-  },
-  {
-   "label": "Purchase Orders",
+   "label": "Purchase orders",
    "number_card_name": "Purchase orders"
   },
   {
-   "label": "Goods Receipt",
-   "number_card_name": "Goods Receipt"
+   "label": "Purchase receipts",
+   "number_card_name": "Purchase receipts"
   },
   {
-   "label": "Purchase Invoices",
+   "label": "Purchase invoices",
    "number_card_name": "Purchase invoices"
   },
   {
-   "label": "Supplier Payments",
-   "number_card_name": "Supplier Payments"
+   "label": "Landed cost vouchers",
+   "number_card_name": "Landed cost vouchers"
   },
   {
-   "label": "Tax Rule",
-   "number_card_name": "Tax Rule"
+   "label": "Purchase approval rules",
+   "number_card_name": "Purchase approval rules"
   },
   {
    "label": "Access Change Log",
@@ -353,6 +366,10 @@
   {
    "label": "Activity Manifest",
    "number_card_name": "Activity Manifest"
+  },
+  {
+   "label": "Branch",
+   "number_card_name": "Branch"
   }
  ],
  "owner": "Administrator",
@@ -544,6 +561,14 @@
    "label": "Internal stock requests",
    "link_to": "Stock Transfer Request",
    "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "icon": "es-line-link",
+   "label": "Accounting \u2014 global financials",
+   "type": "URL",
+   "url": "/app/accounting"
   }
  ],
  "title": "Buy"

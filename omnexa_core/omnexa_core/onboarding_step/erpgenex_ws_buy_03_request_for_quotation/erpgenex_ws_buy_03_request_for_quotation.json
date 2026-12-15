@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-15 11:15:04.559513",
+ "description": "Create or review your first **Request for Quotation** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-15 11:15:04.559513",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-buy-03-request_for_quotation",
+ "owner": "Administrator",
+ "reference_document": "Request for Quotation",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Request for Quotation",
+ "validate_action": 1
+}

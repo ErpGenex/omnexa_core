@@ -1746,7 +1746,10 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 
 
 def _doctype_ready(name: str) -> bool:
-	return bool(name and frappe.db.exists("DocType", name))
+	"""DocType exists and is a navigable (non-child-table) document."""
+	if not (name and frappe.db.exists("DocType", name)):
+		return False
+	return not frappe.db.get_value("DocType", name, "istable")
 
 
 def _aggregatable_doctype(name: str) -> bool:
@@ -3289,7 +3292,7 @@ def sync_workspace_kpi_generic(ws_name: str) -> None:
 	prefix = _chart_prefix_for(ws)
 	_apply_kpi_to_workspace(ws, spec, prefix)
 	prune_workspace_stale_links(ws)
-	ws.save(ignore_permissions=True)
+	ws.save(ignore_permissions=True, ignore_version=True)
 
 
 def _ensure_asset_insurance_workspace() -> None:
@@ -3542,7 +3545,7 @@ def _save_workspace_with_control_tower(ws, spec: dict[str, Any], prefix: str) ->
 	_apply_kpi_to_workspace(ws, spec, prefix)
 	prune_workspace_stale_links(ws)
 	try:
-		ws.save(ignore_permissions=True)
+		ws.save(ignore_permissions=True, ignore_version=True)
 	except Exception:
 		if spec.get("extra_sections"):
 			frappe.log_error(
@@ -3554,7 +3557,7 @@ def _save_workspace_with_control_tower(ws, spec: dict[str, Any], prefix: str) ->
 			ws = frappe.get_doc("Workspace", spec.get("workspace") or ws.name)
 			_apply_kpi_to_workspace(ws, spec2, prefix)
 			prune_workspace_stale_links(ws)
-			ws.save(ignore_permissions=True)
+			ws.save(ignore_permissions=True, ignore_version=True)
 		else:
 			frappe.log_error(
 				frappe.get_traceback(),

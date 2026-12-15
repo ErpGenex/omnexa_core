@@ -442,7 +442,6 @@ SETTINGS_DESK: list[DeskSection] = [
 		"Chart of accounts & numbering",
 		[
 			("CoA Settings", "DocType", "CoA Settings", None),
-			("Account Numbering", "DocType", "COA Numbering Segment", None),
 			("Chart of Accounts", "DocType", "Chart of Account", None),
 			("Fiscal Years", "DocType", "Fiscal Year", None),
 		],

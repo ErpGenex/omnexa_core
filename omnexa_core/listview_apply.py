@@ -277,6 +277,17 @@ def _apply_one(doctype, use_fallback=True, commit=False, enrich_only=False):
     fields_payload = [
         {"fieldname": fn, "label": _field_label(meta, fn)} for fn in ordered
     ]
+    new_total_fields = str(visible) if visible != 10 else "10"
+
+    # Skip the save entirely when the stored settings already match — every
+    # migrate re-runs this sweep and unconditional saves flood tabVersion.
+    if (
+        existing
+        and existing_fields == fields_payload
+        and (existing.total_fields or "") == new_total_fields
+        and int(existing.allow_edit or 0) == 1
+    ):
+        return {"doctype": doctype, "status": "skipped", "reason": "unchanged"}
 
     # create or update the List View Settings doc
     if frappe.db.exists("List View Settings", doctype):
@@ -286,7 +297,7 @@ def _apply_one(doctype, use_fallback=True, commit=False, enrich_only=False):
         doc.name = doctype
 
     doc.fields = json.dumps(fields_payload)
-    doc.total_fields = str(visible) if visible != 10 else "10"
+    doc.total_fields = new_total_fields
     # allow_edit enables the per-user column customization (spec req 7)
     doc.allow_edit = 1
     doc.save(ignore_permissions=True)

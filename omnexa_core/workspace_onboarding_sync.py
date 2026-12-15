@@ -218,7 +218,7 @@ def _upsert_module_onboarding(ws, specs: list[dict[str, Any]]) -> str:
 		mo.append("allow_roles", {"role": role
 	})
 
-	mo.save(ignore_permissions=True)
+	mo.save(ignore_permissions=True, ignore_version=True)
 	return mo_name
 
 

@@ -202,7 +202,10 @@ def _resolve_module(app_name: str) -> str | None:
 
 def _link_exists(link_type: str, link_to: str) -> bool:
 	if link_type == "DocType":
-		return bool(frappe.db.exists("DocType", link_to))
+		return bool(
+			frappe.db.exists("DocType", link_to)
+			and not frappe.db.get_value("DocType", link_to, "istable")
+		)
 	if link_type == "Report":
 		return bool(frappe.db.exists("Report", link_to))
 	if link_type == "Page":
@@ -245,7 +248,11 @@ def _links_from_gap_register(app_name: str) -> list[tuple[str, str, str, str]]:
 		detect = (gap.get("detect") or "").strip()
 		domain = (gap.get("domain") or "operations").strip()
 		if detect.startswith("doctype:"):
-			out.append(("DocType", detect.split(":", 1)[1], gap.get("title") or detect.split(":", 1)[1], domain))
+			link_to = detect.split(":", 1)[1]
+			# Child-table doctypes (istable=1) have no list view — never surface them in sidebars.
+			if frappe.db.get_value("DocType", link_to, "istable"):
+				continue
+			out.append(("DocType", link_to, gap.get("title") or link_to, domain))
 		elif detect.startswith("report:"):
 			out.append(("Report", detect.split(":", 1)[1], gap.get("title") or detect.split(":", 1)[1], domain))
 		elif detect.startswith("page:"):

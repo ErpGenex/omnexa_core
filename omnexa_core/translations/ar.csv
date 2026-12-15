@@ -69,7 +69,7 @@ Accounting Executive,المحاسبة تنفيذي
 Accounting Policies,المحاسبة سياسات
 Accounting Settings,إعدادات المحاسبة
 Accounting Template,المحاسبة قالب
-Accounting Workspace,المحاسبة مساحة العمل
+Accounting Workspace,مساحة العمل المحاسبية
 Accounts Manager,حسابات مدير
 Accounts Payable,الذمم الدائنة
 Accounts Receivable,الذمم المدينة
@@ -83,7 +83,7 @@ Active Records,نشط سجلات
 Activities,أنشطة
 Activity,النشاط
 activity,نشاط
-Activity Accounts,النشاط حسابات
+Activity Accounts,حسابات الأنشطة
 Activity Booking,النشاط حجز
 Activity Code,رمز النشاط
 Activity code {0} already exists.,النشاط الرمز {0} موجود بالفعل
@@ -103,7 +103,7 @@ Activity Overview,النشاط نظرة عامة
 Activity Partner,النشاط شريك
 Activity Partners,النشاط الشركاء
 Activity scope blocked,النشاط نطاق محظور
-Activity Setup Wizard,النشاط الإعداد معالج
+Activity Setup Wizard,معالج إعداد النشاط
 Activity Summary,ملخص النشاط
 Activity Tags,النشاط وسوم
 Activity Template {0} not found.,لم يُعثر على النشاط قالب {0}
@@ -2717,7 +2717,7 @@ Restaurant POS,المطاعم نقطة البيع
 Restaurant Reservation,المطاعم حجز
 Resync COA labels (names from template),Resync COA التسميات (أسماء من قالب)
 RETAIL,تجزئة
-Retail POS,تجزئة نقطة البيع
+Retail POS,نقطة البيع
 RetailLend,تجزئة Lend
 retain,retain
 Retention %,احتفاظ %

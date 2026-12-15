@@ -20,7 +20,10 @@ _SHORTCUT_COLORS = ("Blue", "Green", "Orange", "Red", "Cyan", "Purple", "Teal", 
 
 def _link_exists(link_type: str, link_to: str) -> bool:
 	if link_type == "DocType":
-		return bool(frappe.db.exists("DocType", link_to))
+		return bool(
+			frappe.db.exists("DocType", link_to)
+			and not frappe.db.get_value("DocType", link_to, "istable")
+		)
 	if link_type == "Report":
 		return bool(frappe.db.exists("Report", link_to))
 	if link_type == "Page":
