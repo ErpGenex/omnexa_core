@@ -47,16 +47,30 @@ def _workspace_sections(app: str) -> list[tuple[str, list]]:
 		return []
 
 
+def _link_exists_cache() -> dict:
+	cache = getattr(frappe.local, "_omnexa_link_exists_cache", None)
+	if cache is None:
+		cache = frappe.local._omnexa_link_exists_cache = {}
+	return cache
+
+
 def _link_exists(link_type: str, link_to: str) -> bool:
+	cache = _link_exists_cache()
+	key = (link_type, link_to)
+	if key in cache:
+		return cache[key]
 	if link_type == "DocType":
-		return bool(frappe.db.exists("DocType", link_to))
-	if link_type == "Report":
-		return bool(frappe.db.exists("Report", link_to))
-	if link_type == "Page":
-		return bool(frappe.db.exists("Page", link_to))
-	if link_type == "Workspace":
-		return bool(frappe.db.exists("Workspace", link_to))
-	return True
+		result = bool(frappe.db.exists("DocType", link_to))
+	elif link_type == "Report":
+		result = bool(frappe.db.exists("Report", link_to))
+	elif link_type == "Page":
+		result = bool(frappe.db.exists("Page", link_to))
+	elif link_type == "Workspace":
+		result = bool(frappe.db.exists("Workspace", link_to))
+	else:
+		return True
+	cache[key] = result
+	return result
 
 
 def _route_for_link(link_type: str, link_to: str) -> str:

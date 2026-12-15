@@ -676,6 +676,11 @@ def _catalog_keys(portal: dict) -> list[str]:
 def _build_catalog_icon_index(app: str) -> dict[str, str]:
 	if app in _catalog_icon_cache:
 		return _catalog_icon_cache[app]
+	# Reentrancy guard: building the index enriches catalog portals, which calls
+	# resolve_portal_icon -> _build_catalog_icon_index again. Seed an empty index
+	# first so nested calls short-circuit instead of recursing until the DB
+	# connection dies (Packet sequence number wrong / InterfaceError).
+	_catalog_icon_cache[app] = {}
 	index: dict[str, str] = {}
 	try:
 		from omnexa_core.vertical_workcenter.default_portal_catalog import get_grouped_portal_catalog_for_app
