@@ -9,6 +9,8 @@ import json
 import frappe
 from frappe import _
 
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
+
 WORKSPACE_NAME = "Industry Solutions"
 INDUSTRY_SOLUTIONS_ROUTE = "/app/industry-solutions"
 
@@ -195,7 +197,7 @@ def sync_industry_solutions_home(*, save: bool = True) -> dict:
 	ws.content = _build_content()
 	if save:
 		ws.flags.ignore_permissions = True
-		ws.save()
+		save_workspace(ws)
 	return {"ok": True, "workspace": WORKSPACE_NAME, "links": len(links), "shortcuts": len(ws.shortcuts)
 	}
 

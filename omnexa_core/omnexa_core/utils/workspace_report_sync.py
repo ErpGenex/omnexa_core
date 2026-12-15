@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import frappe
 
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
+
 
 def _existing_report_links(ws) -> set[str]:
 	out: set[str] = set()
@@ -62,7 +64,7 @@ def append_module_reports(
 	if save and stats["added"]:
 		ws.flags.ignore_permissions = True
 		ws.flags.ignore_version = True
-		ws.save()
+		save_workspace(ws)
 		frappe.clear_cache(doctype="Workspace")
 	stats["workspace"] = workspace_name
 	return stats

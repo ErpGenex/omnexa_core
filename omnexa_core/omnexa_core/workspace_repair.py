@@ -12,6 +12,7 @@ from omnexa_core.omnexa_core.vertical_workspace_sync import (
 	build_shortcuts_from_link_rows,
 	drop_missing_workspace_dashboard_links,
 )
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
 
 
 def _links_to_rows(ws) -> list[dict]:
@@ -55,7 +56,7 @@ def repair_workspace_shortcuts(ws_name: str, *, save: bool = True) -> dict:
 	if save:
 		ws.flags.ignore_permissions = True
 		ws.flags.ignore_version = True
-		ws.save()
+		save_workspace(ws)
 	return {"workspace": ws_name, "repaired": True, "shortcuts": len(shortcuts), "links": len(link_rows)
 	}
 

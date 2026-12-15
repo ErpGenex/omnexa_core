@@ -13,6 +13,8 @@ import json
 
 import frappe
 
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
+
 
 def prune_workspace_stale_links(ws) -> None:
 	"""Remove invalid links from a Workspace document before ``save``."""
@@ -117,7 +119,7 @@ def prune_all_workspaces_stale_references(*, commit: bool = True) -> int:
 	}
 			)
 			if before != after or (ws.content and ws.has_value_changed("content")):
-				ws.save(ignore_permissions=True)
+				save_workspace(ws)
 				fixed += 1
 		except Exception:
 			frappe.log_error(frappe.get_traceback(), f"Omnexa: prune workspace failed ({row})")

@@ -23,6 +23,7 @@ from omnexa_core.omnexa_core.workspace_desk_layouts import (
 	resolve_desk_sections_for_workspace_doc,
 )
 from omnexa_core.workspace_onboarding_sync import onboarding_name_for
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
 
 from omnexa_core.omnexa_core.app_uninstall_groups import get_group_apps
 
@@ -3283,7 +3284,7 @@ def sync_workspace_kpi_generic(ws_name: str) -> None:
 		_apply_vertical_workspace_kpis_only(ws, spec, prefix)
 		prune_workspace_stale_links(ws)
 		ws.flags.ignore_version = True
-		ws.save(ignore_permissions=True)
+		save_workspace(ws)
 		return
 	spec = infer_workspace_spec(ws)
 	canonical = resolve_desk_sections_for_workspace_doc(ws) or get_desk_sections_for_workspace(ws_name)
@@ -3292,7 +3293,7 @@ def sync_workspace_kpi_generic(ws_name: str) -> None:
 	prefix = _chart_prefix_for(ws)
 	_apply_kpi_to_workspace(ws, spec, prefix)
 	prune_workspace_stale_links(ws)
-	ws.save(ignore_permissions=True, ignore_version=True)
+	save_workspace(ws, ignore_version=True)
 
 
 def _ensure_asset_insurance_workspace() -> None:
@@ -3317,7 +3318,7 @@ def _ensure_asset_insurance_workspace() -> None:
 			ws.icon = "es-line-security"
 			changed = True
 		if changed:
-			ws.save(ignore_permissions=True)
+			save_workspace(ws)
 		if float(frappe.db.get_value("Workspace", "Asset Insurance", "sequence_id") or 0) != 3.1:
 			frappe.db.set_value("Workspace", "Asset Insurance", "sequence_id", 3.1, update_modified=False)
 		return
@@ -3545,7 +3546,7 @@ def _save_workspace_with_control_tower(ws, spec: dict[str, Any], prefix: str) ->
 	_apply_kpi_to_workspace(ws, spec, prefix)
 	prune_workspace_stale_links(ws)
 	try:
-		ws.save(ignore_permissions=True, ignore_version=True)
+		save_workspace(ws, ignore_version=True)
 	except Exception:
 		if spec.get("extra_sections"):
 			frappe.log_error(
@@ -3557,7 +3558,7 @@ def _save_workspace_with_control_tower(ws, spec: dict[str, Any], prefix: str) ->
 			ws = frappe.get_doc("Workspace", spec.get("workspace") or ws.name)
 			_apply_kpi_to_workspace(ws, spec2, prefix)
 			prune_workspace_stale_links(ws)
-			ws.save(ignore_permissions=True, ignore_version=True)
+			save_workspace(ws, ignore_version=True)
 		else:
 			frappe.log_error(
 				frappe.get_traceback(),

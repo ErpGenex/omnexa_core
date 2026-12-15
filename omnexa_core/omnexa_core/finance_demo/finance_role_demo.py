@@ -16,6 +16,7 @@ from omnexa_core.omnexa_core.vertical_workspace_sync import (
 	build_shortcuts_from_link_rows,
 	drop_missing_workspace_dashboard_links,
 )
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
 
 DEMO_PASSWORD = "Finance@Demo2026"
 
@@ -330,7 +331,7 @@ def sync_role_workspace(spec: dict) -> str:
 	ws.icon = spec.get("icon") or _FINANCE_ROLE_ICONS.get(ws_name) or "es-line-dashboard"
 	ws.content = build_content_from_link_rows(rows, ws, title=ws.title, slug=frappe.scrub(ws_name))
 	ws.flags.ignore_permissions = True
-	ws.save()
+	save_workspace(ws)
 	return ws.name
 
 

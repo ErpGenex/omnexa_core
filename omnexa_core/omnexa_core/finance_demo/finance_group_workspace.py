@@ -11,6 +11,7 @@ from frappe import _
 from omnexa_core.omnexa_core.finance_demo.finance_app_registry import FINANCE_APP_REGISTRY
 from omnexa_core.omnexa_core.finance_demo.finance_group_sidebar import sync_finance_group_sidebar
 from omnexa_core.omnexa_core.workspace_control_tower import _append_finance_group_workspace_nav_link
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
 
 WORKSPACE_NAME = "Finance Group"
 FINANCE_GROUP_ROUTE = "/app/finance-group"
@@ -180,7 +181,7 @@ def sync_finance_group_home(*, save: bool = True) -> dict:
 	ws.content = _build_content()
 	if save:
 		ws.flags.ignore_permissions = True
-		ws.save()
+		save_workspace(ws)
 	sync_finance_group_sidebar(save=save)
 	return {"ok": True, "workspace": WORKSPACE_NAME, "links": len(links), "shortcuts": len(ws.shortcuts)
 	}

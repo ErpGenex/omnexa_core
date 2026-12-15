@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import frappe
 
+from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
+
 
 def _ensure_workspace_link(ws, *, label: str, link_to: str) -> None:
 	for row in ws.links or []:
@@ -55,5 +57,5 @@ def execute():
 	_ensure_workspace_shortcut(ws, label="Company Settings", link_to="Company")
 	_ensure_workspace_shortcut(ws, label="Branches", link_to="Branch")
 
-	ws.save(ignore_permissions=True)
+	save_workspace(ws)
 
