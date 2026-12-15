@@ -18,7 +18,7 @@ SKIP_DOCTYPES = frozenset(
 		"Report",
 		"Print Format",
 		"Workspace",
-		"Dashboard",
+		"Dashboard Home",
 		"Dashboard Chart",
 		"Number Card",
 	}

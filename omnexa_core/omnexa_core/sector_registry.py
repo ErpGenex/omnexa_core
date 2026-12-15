@@ -235,7 +235,7 @@ FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
 
 # Core ERP main menus — pinned to the top of the flat sidebar, in this order.
 FLAT_SIDEBAR_CORE_ORDER: list[str] = [
-	"Dashboard",
+	"Dashboard Home",
 	"Accounting",
 	"Sell",
 	"Buy",
@@ -254,7 +254,7 @@ FLAT_SIDEBAR_CORE_ORDER: list[str] = [
 # missing from this list are appended at the end (pending review).
 # ---------------------------------------------------------------------------
 OFFICIAL_APP_NAVIGATION_ORDER: list[tuple[str, str, tuple[str, ...]]] = [
-	("dashboard", "Dashboard", ("Dashboard",)),
+	("dashboard", "Dashboard", ("Dashboard Home",)),
 	("accounting", "Accounting", ("Accounting", "📒 Accounting")),
 	("sell", "Sell", ("Sell",)),
 	("buy", "Buy", ("Buy",)),
@@ -321,7 +321,7 @@ PRESERVE_EXISTING_PARENT: frozenset[str] = frozenset(
 # Always stay at sidebar root.
 ALWAYS_ROOT_WORKSPACES: frozenset[str] = frozenset(
 	{
-		"Dashboard",
+		"Dashboard Home",
 		"Welcome Workspace",
 		"Home",
 	}
