@@ -54,7 +54,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
 	"/assets/omnexa_core/css/master_data_screens.css?v=20261210",
 	"/assets/omnexa_core/css/workspace_compact_header.css?v=20261214a",
-	"/assets/omnexa_core/css/workspace_kpi_charts_panel.css?v=20261215a",
+	"/assets/omnexa_core/css/workspace_kpi_charts_panel.css?v=20261215b",
 ]
 app_include_js = [
 	"/assets/omnexa_core/js/route_aliases.js?v=20261209b",

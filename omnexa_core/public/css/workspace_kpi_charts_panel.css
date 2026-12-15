@@ -62,6 +62,14 @@
 	transition: max-height 0.2s ease;
 }
 
+/* Moved .ce-block widgets rely on Bootstrap col-* flex-basis/max-width rules,
+   which only work inside a flex container (the original .codex-editor__redactor
+   is display:flex). Without this they stack one-per-row inside the panel. */
+.egx-kpi-charts-panel .egx-kpi-body:has(> .ce-block) {
+	display: flex;
+	flex-wrap: wrap;
+}
+
 .egx-kpi-charts-panel.egx-open .egx-kpi-body {
 	max-height: 4000px;
 }
