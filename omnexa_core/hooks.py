@@ -41,7 +41,7 @@ from omnexa_core.omnexa_core.doctype_event_registry import build_global_doc_even
 app_include_css = [
 	"/assets/omnexa_core/css/egx_desk_design_system.css?v=20261206",
 	"/assets/omnexa_core/css/portal_theme.css?v=20261206",
-	"/assets/omnexa_core/css/omnexa_core.css?v=20261206",
+	"/assets/omnexa_core/css/omnexa_core.css?v=20261216a",
 	"/assets/omnexa_core/css/workspace_help_panel.css?v=20261206",
 	"/assets/omnexa_core/css/classic_form_tabs.css?v=20261206",
 	"/assets/omnexa_core/css/desk_context_switcher.css?v=20261215a",
@@ -65,7 +65,7 @@ app_include_js = [
 	"/assets/omnexa_core/js/model_with_doctype_guard.js?v=20261206",
 	"/assets/omnexa_core/js/workspace_shortcut_icons.js?v=20261206",
 	"/assets/omnexa_core/js/workspace_desk_get_data_charts.js?v=20261206",
-	"/assets/omnexa_core/js/form_layout_optimizer.js?v=20261206",
+	"/assets/omnexa_core/js/form_layout_optimizer.js?v=20261216d",
 	"/assets/omnexa_core/js/erpgenex_brand_desk.js?v=20261206",
 	# "/assets/omnexa_core/js/desk_license_guard.js",  # DISABLED
 	"/assets/omnexa_core/js/global_long_ops_progress.js?v=20261206",

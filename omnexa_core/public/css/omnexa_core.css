@@ -323,6 +323,67 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	}
 }
 
+/* Compact sections: pair two small sections side-by-side to reduce vertical waste */
+.layout-main-section .omnexa-form-optimized .omnexa-duo-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--omnexa-section-gap);
+	align-items: start;
+	margin-bottom: var(--omnexa-section-gap);
+}
+
+.layout-main-section .omnexa-form-optimized .omnexa-duo-row > .form-section {
+	margin-bottom: 0;
+	height: 100%;
+}
+
+.layout-main-section .omnexa-form-optimized .form-section.omnexa-section-compact .section-body {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.layout-main-section .omnexa-form-optimized .form-section.omnexa-section-compact .section-body > .frappe-control[data-fieldtype="Attach"] {
+	grid-column: 1 / -1;
+}
+
+/* Collapsible sections on long forms */
+.layout-main-section .omnexa-form-optimized .form-section .omnexa-collapse-btn {
+	float: inline-end;
+	margin-inline-start: auto;
+	padding: 2px 8px;
+	line-height: 1.4;
+	color: #64748b;
+}
+
+.layout-main-section .omnexa-form-optimized .form-section .omnexa-collapse-btn .fa {
+	transition: transform 0.15s ease;
+}
+
+.layout-main-section .omnexa-form-optimized .form-section .omnexa-collapse-btn.omnexa-collapsed .fa {
+	transform: rotate(-90deg);
+}
+
+[dir="rtl"] .layout-main-section .omnexa-form-optimized .form-section .omnexa-collapse-btn,
+.layout-main-section .omnexa-form-optimized[dir="rtl"] .form-section .omnexa-collapse-btn {
+	float: inline-start;
+}
+
+.layout-main-section .omnexa-form-optimized .form-section.omnexa-collapsed > .section-body {
+	display: none;
+}
+
+.layout-main-section .omnexa-form-optimized .form-section.omnexa-section-empty > .section-head {
+	margin-bottom: 0;
+}
+
+@media (max-width: 1199px) {
+	.layout-main-section .omnexa-form-optimized .omnexa-duo-row {
+		grid-template-columns: 1fr;
+	}
+	.layout-main-section .omnexa-form-optimized .form-section.omnexa-section-compact .section-body {
+		grid-template-columns: 1fr;
+	}
+}
+
 @media (prefers-color-scheme: dark) {
 	.layout-main-section .form-layout.omnexa-form-optimized .form-section {
 		border-color: rgba(148, 163, 184, 0.24);

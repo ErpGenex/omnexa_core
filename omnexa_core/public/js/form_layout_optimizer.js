@@ -452,6 +452,103 @@
 		observer.observe(document.body, { childList: true, subtree: true });
 	}
 
+	const COMPACT_CAP = 4;
+	const COLLAPSIBLE_SECTION_MIN = 12;
+
+	function visible_controls(section) {
+		const skip = ["Section Break","Column Break","HTML","Table","Table MultiSelect","Text Editor","Code","Markdown Editor","Geolocation","Attach Image"];
+		const sel = ".frappe-control" + skip.map((t) => `:not([data-fieldtype='${t}'])`).join("");
+		const nodes = section.querySelectorAll(`.section-body ${sel}`);
+		// Count controls hidden by field logic (inline/class display:none) but IGNORE
+		// ancestor visibility — inactive tab panes must not mark sections as empty.
+		// Exclude controls belonging to child grids (grid rows are not section fields).
+		return Array.from(nodes).filter((el) => {
+			if (el.closest(".grid-row, .grid-section, .form-grid, .grid-static-section")) return false;
+			const cs = window.getComputedStyle(el);
+			return cs.display !== "none" && cs.visibility !== "hidden" && !el.hidden;
+		});
+	}
+
+	function mark_compact_sections(wrapper) {
+		wrapper.querySelectorAll(".form-section").forEach((section) => {
+			if (section.closest(".grid-static-section, .grid-section")) return;
+			const hasWide = section.querySelector(
+				".frappe-control[data-fieldtype='Table'], .frappe-control[data-fieldtype='Text Editor'], .frappe-control[data-fieldtype='Code'], .frappe-control[data-fieldtype='Markdown Editor']"
+			);
+			if (hasWide) {
+				section.classList.remove("omnexa-section-compact", "omnexa-section-empty");
+				return;
+			}
+			const count = visible_controls(section).length;
+			section.classList.toggle("omnexa-section-compact", count > 0 && count <= COMPACT_CAP);
+			section.classList.toggle("omnexa-section-empty", count === 0);
+		});
+	}
+
+	function pair_compact_sections(wrapper) {
+		// Idempotent per scope: pair only runs of ADJACENT compact sections.
+		// Frappe re-renders destroy the wrapper divs, so fresh renders get re-paired.
+		const scopes = wrapper.querySelectorAll(".form-page, .tab-pane");
+		const roots = scopes.length ? Array.from(scopes) : [wrapper];
+		roots.forEach((root) => {
+			if (root.querySelector(":scope > .omnexa-duo-row")) return;
+			let run = [];
+			const flush = () => {
+				for (let i = 0; i + 1 < run.length; i += 2) {
+					const first = run[i];
+					const second = run[i + 1];
+					if (!first.parentNode || first.parentNode !== second.parentNode) continue;
+					const duo = document.createElement("div");
+					duo.className = "omnexa-duo-row";
+					first.parentNode.insertBefore(duo, first);
+					duo.appendChild(first);
+					duo.appendChild(second);
+				}
+				run = [];
+			};
+			Array.from(root.children).forEach((el) => {
+				if (el.classList && el.classList.contains("form-section") && el.classList.contains("omnexa-section-compact")) {
+					run.push(el);
+				} else {
+					flush();
+				}
+			});
+			flush();
+		});
+	}
+
+	function add_collapse_toggles(frm, wrapper) {
+		const total = wrapper.querySelectorAll(".form-section").length;
+		wrapper.querySelectorAll(".form-section").forEach((section) => {
+			const head = section.querySelector(":scope > .section-head");
+			if (!head) return;
+			const isEmpty = section.classList.contains("omnexa-section-empty");
+			if (total >= COLLAPSIBLE_SECTION_MIN && !head.querySelector(".omnexa-collapse-btn")) {
+				const btn = document.createElement("button");
+				btn.type = "button";
+				btn.className = "omnexa-collapse-btn btn btn-xs btn-default";
+				btn.setAttribute("aria-label", "Toggle section");
+				btn.innerHTML = '<i class="fa fa-chevron-down"></i>';
+				btn.addEventListener("click", (e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					section.classList.toggle("omnexa-collapsed");
+					section.classList.remove("omnexa-auto-collapsed");
+					btn.classList.toggle("omnexa-collapsed", section.classList.contains("omnexa-collapsed"));
+				});
+				head.appendChild(btn);
+			}
+			const btn = head.querySelector(".omnexa-collapse-btn");
+			if (isEmpty && !section.classList.contains("omnexa-collapsed")) {
+				section.classList.add("omnexa-collapsed", "omnexa-auto-collapsed");
+				if (btn) btn.classList.add("omnexa-collapsed");
+			} else if (!isEmpty && section.classList.contains("omnexa-auto-collapsed")) {
+				section.classList.remove("omnexa-collapsed", "omnexa-auto-collapsed");
+				if (btn) btn.classList.remove("omnexa-collapsed");
+			}
+		});
+	}
+
 	function apply_form_layout(frm) {
 		if (!frm || !frm.wrapper || !frm.meta) return;
 		const wrapper = frm.wrapper;
@@ -481,6 +578,14 @@
 		place_supporting_attachment_in_currency_section(wrapper);
 		mark_table_sections(wrapper);
 		enforce_section_density(wrapper);
+		if (wrapper.getClientRects().length > 0) {
+			frm.__omnexa_layout_retries = 0;
+			mark_compact_sections(wrapper);
+			pair_compact_sections(wrapper);
+			add_collapse_toggles(frm, wrapper);
+		} else if ((frm.__omnexa_layout_retries = (frm.__omnexa_layout_retries || 0) + 1) < 20) {
+			window.requestAnimationFrame(() => apply_form_layout(frm));
+		}
 		ensure_accessibility(wrapper);
 		apply_transaction_form_density(frm, wrapper);
 		setup_gl_account_link_formatter();
@@ -503,13 +608,12 @@
 		frm.__omnexa_layout_observer = observer;
 	}
 
-	frappe.ui.form.on("*", {
-		onload_post_render(frm) {
-			apply_form_layout(frm);
-			setup_lazy_reflow(frm);
-		},
-		refresh(frm) {
-			apply_form_layout(frm);
-		},
+	// frappe.ui.form.on("*") handlers never fire — ScriptManager only resolves
+	// handlers registered under the concrete doctype name. Bind the document-level
+	// form-load/form-refresh events Frappe triggers for every DocType form instead.
+	$(document).on("form-load form-refresh", function (e, frm) {
+		if (!frm || !frm.wrapper || !frm.meta) return;
+		apply_form_layout(frm);
+		setup_lazy_reflow(frm);
 	});
 })();
