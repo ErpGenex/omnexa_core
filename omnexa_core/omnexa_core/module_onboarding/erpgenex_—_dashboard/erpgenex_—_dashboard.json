@@ -13,23 +13,23 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-15 23:10:36.862902",
+ "modified": "2026-12-16 11:33:34.626675",
  "modified_by": "Administrator",
  "module": "Omnexa Core",
  "name": "ERPGENEX \u2014 Dashboard",
  "owner": "Administrator",
  "steps": [
   {
-   "step": "ERPGENEX-WS-build-01-workspace"
+   "step": "ERPGENEX-WS-dashboard-01-workspace"
   },
   {
-   "step": "ERPGENEX-WS-build-02-todo"
+   "step": "ERPGENEX-WS-dashboard-02-todo"
   },
   {
-   "step": "ERPGENEX-WS-build-03-event"
+   "step": "ERPGENEX-WS-dashboard-03-event"
   },
   {
-   "step": "ERPGENEX-WS-build-04-report"
+   "step": "ERPGENEX-WS-dashboard-04-report"
   },
   {
    "step": "ERPGENEX-WS-dashboard-home"
