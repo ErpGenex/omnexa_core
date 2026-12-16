@@ -414,7 +414,7 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body {
  * Activity, Project). Scoped to .form-layout so bespoke pages are untouched.
  */
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout {
-	--omx-control-h: 34px;
+	--omx-control-h: var(--omnexa-input-height, 40px);
 }
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[type="text"],
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control input[type="number"],
@@ -426,7 +426,7 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .fr
 	border: 1px solid var(--omx-border);
 	border-radius: 8px;
 	background: #ffffff;
-	font-size: 13px;
+	font-size: var(--omnexa-fs-input, 15px);
 	padding: 0 10px;
 }
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .frappe-control textarea {
@@ -442,7 +442,7 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .se
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .section-head h6,
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .section-head .section-head-text {
 	color: var(--omx-heading);
-	font-size: 13.5px;
+	font-size: var(--omnexa-fs-section, 17px);
 	font-weight: 700;
 }
 /* Read-only / computed fields: quiet gray surface */
@@ -468,7 +468,7 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .fo
 	border-radius: 8px 8px 0 0;
 	color: var(--omx-text-secondary);
 	font-weight: 600;
-	font-size: 13px;
+	font-size: var(--omnexa-fs-menu, 14px);
 }
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .form-tabs .nav-tabs > li.active > a,
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .form-layout .form-tabs .nav-tabs > li.nav-item.active > a {
@@ -482,10 +482,10 @@ html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-heading-row .grid-static-col {
 	padding-top: 4px;
 	padding-bottom: 4px;
-	font-size: 13px;
+	font-size: var(--omnexa-fs-table-body, 14px);
 }
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-row .data-row .frappe-control input,
 html:not([data-theme="dark"]):not([data-egx-theme="dark"]) body .grid-form .grid-row .data-row .frappe-control select {
 	height: 30px;
-	font-size: 13px;
+	font-size: var(--omnexa-fs-table-body, 14px);
 }

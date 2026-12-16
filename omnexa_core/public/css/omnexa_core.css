@@ -3,35 +3,35 @@ Global desk card shadows for ErpGenEx.
 Keep existing color palette untouched; only depth and hover elevation are added.
 */
 
-.desk-container .widget,
-.desk-container .widget.links-widget-box,
-.desk-container .widget.shortcut-widget-box,
-.desk-container .widget.number-widget-box,
-.desk-container .widget.dashboard-widget-box,
-.desk-container .report-summary,
-.desk-container .form-dashboard-section,
-.desk-container .form-dashboard-wrapper {
+.layout-main-section .widget,
+.layout-main-section .widget.links-widget-box,
+.layout-main-section .widget.shortcut-widget-box,
+.layout-main-section .widget.number-widget-box,
+.layout-main-section .widget.dashboard-widget-box,
+.layout-main-section .report-summary,
+.layout-main-section .form-dashboard-section,
+.layout-main-section .form-dashboard-wrapper {
 	box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
 	transition: box-shadow 0.2s ease;
 }
 
-.desk-container .widget:hover,
-.desk-container .widget.links-widget-box:hover,
-.desk-container .widget.shortcut-widget-box:hover,
-.desk-container .widget.number-widget-box:hover,
-.desk-container .widget.dashboard-widget-box:hover,
-.desk-container .report-summary:hover {
+.layout-main-section .widget:hover,
+.layout-main-section .widget.links-widget-box:hover,
+.layout-main-section .widget.shortcut-widget-box:hover,
+.layout-main-section .widget.number-widget-box:hover,
+.layout-main-section .widget.dashboard-widget-box:hover,
+.layout-main-section .report-summary:hover {
 	box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
 }
 
 /* Leading icon on control-tower workspace shortcuts (workspace_shortcut_icons.js) */
-.desk-container .shortcut-widget-box .widget-head .widget-label .widget-title {
+.layout-main-section .shortcut-widget-box .widget-head .widget-label .widget-title {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
 }
 
-.desk-container .shortcut-widget-box .widget-head .widget-label .widget-title .omnexa-ws-sc-ic {
+.layout-main-section .shortcut-widget-box .widget-head .widget-label .widget-title .omnexa-ws-sc-ic {
 	flex: none;
 }
 
@@ -53,6 +53,23 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	--omnexa-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
 	--omnexa-zebra: rgba(241, 245, 249, 0.72);
 	--omnexa-zebra-list: rgba(241, 245, 249, 0.45);
+
+	/* Typography scale (px) — ERPGenex Readability Standard.
+	   Never go below 12px for user-facing content. */
+	--omnexa-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		"Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", Tahoma,
+		"Segoe UI Arabic", sans-serif;
+	--omnexa-fs-page-title: 21px;
+	--omnexa-fs-form-title: 20px;
+	--omnexa-fs-section: 17px;
+	--omnexa-fs-label: 15px;
+	--omnexa-fs-input: 15px;
+	--omnexa-fs-menu: 14px;
+	--omnexa-fs-table-head: 14px;
+	--omnexa-fs-table-body: 14px;
+	--omnexa-fs-helper: 12.5px;
+	--omnexa-fs-breadcrumb: 13px;
+	--omnexa-input-height: 40px;
 }
 
 .layout-main-section .omnexa-form-optimized .form-page {
@@ -248,17 +265,27 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 .layout-main-section .omnexa-form-optimized .frappe-control .control-label {
 	margin-bottom: var(--omnexa-micro);
 	font-weight: 600;
-	font-size: 0.8125rem;
+	font-size: var(--omnexa-fs-label);
+	line-height: 1.3;
 }
 
-.layout-main-section .omnexa-form-optimized .frappe-control input,
+.layout-main-section .omnexa-form-optimized .frappe-control .help-box,
+.layout-main-section .omnexa-form-optimized .frappe-control .control-help {
+	font-size: var(--omnexa-fs-helper);
+}
+
+.layout-main-section .omnexa-form-optimized .frappe-control input:not([type="checkbox"]):not([type="radio"]),
 .layout-main-section .omnexa-form-optimized .frappe-control select,
 .layout-main-section .omnexa-form-optimized .frappe-control textarea,
 .layout-main-section .omnexa-form-optimized .frappe-control .control-value,
 .layout-main-section .omnexa-form-optimized .frappe-control .like-disabled-input {
 	border-radius: var(--omnexa-radius-input);
-	min-height: 34px;
-	font-size: 0.875rem;
+	min-height: var(--omnexa-input-height);
+	font-size: var(--omnexa-fs-input);
+}
+
+.layout-main-section .omnexa-form-optimized .frappe-control textarea {
+	min-height: calc(var(--omnexa-input-height) * 1.5);
 }
 
 .layout-main-section .omnexa-form-optimized .frappe-control input:focus,
@@ -295,9 +322,9 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 }
 
 .layout-main-section .omnexa-form-optimized .frappe-control.omnexa-je-remarks textarea {
-	min-height: 34px !important;
-	max-height: 34px !important;
-	height: 34px !important;
+	min-height: 38px !important;
+	max-height: 38px !important;
+	height: 38px !important;
 	resize: none;
 	overflow-y: auto;
 }
@@ -445,9 +472,286 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 
 /* -------- Document title + status (page head inside form wrapper) -------- */
 .omnexa-form-optimized .page-head .title-area .title-text {
-	font-size: clamp(1.125rem, 0.6vw + 1rem, 1.5rem);
+	font-size: var(--omnexa-fs-form-title);
 	font-weight: 700;
 	line-height: 1.25;
+}
+
+/* =====================================================================
+   ERPGenex Global Typography & Readability Engine
+   Scoped to desk surfaces only — does not touch portals/print unless
+   explicitly targeted. All sizes come from the :root variables above.
+   ===================================================================== */
+
+/* Page titles (list views, workspaces, reports): 20–22px */
+.layout-main-section .page-head .title-area .title-text,
+.layout-main-section .page-head .title-area .title-text h1,
+.layout-main-section .page-head .title-area .title-text .title-text {
+	font-size: var(--omnexa-fs-page-title);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+/* Form titles (new/edit document): 19–21px */
+.layout-main-section .form-layout .page-head .title-area .title-text,
+.layout-main-section .form-layout .page-head .title-area .title-text h1 {
+	font-size: var(--omnexa-fs-form-title);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+/* Breadcrumbs / subtitles: 13–14px */
+.layout-main-section .breadcrumb,
+.layout-main-section .page-head .title-area .title-text .subtitle,
+.layout-main-section .title-area .subtitle,
+.layout-main-section .page-form .page-head .title-area .title-text .text-muted {
+	font-size: var(--omnexa-fs-breadcrumb);
+}
+
+/* Section headings outside optimized forms: 16–18px */
+.layout-main-section .section-head,
+.layout-main-section .form-section .section-head {
+	font-size: var(--omnexa-fs-section);
+	font-weight: 700;
+}
+
+/* Tabs: 14–15px */
+.layout-main-section .form-tabs .nav-tabs .nav-link,
+.layout-main-section .form-tabs-list .nav-tabs .nav-link,
+.layout-main-section .nav-tabs .nav-link {
+	font-size: var(--omnexa-fs-menu);
+	font-weight: 500;
+}
+
+/* Buttons: 14–15px */
+.layout-main-section .btn,
+.layout-main-section .page-head .btn,
+.layout-main-section .form-actions .btn,
+.modal .modal-footer .btn {
+	font-size: var(--omnexa-fs-menu);
+	font-weight: 500;
+}
+
+/* Helper / muted text: 12–13px, never below */
+.layout-main-section .text-muted,
+.layout-main-section .help-box,
+.layout-main-section .control-label small,
+.layout-main-section .form-message,
+.layout-main-section .validation-message,
+.layout-main-section .indicator-label,
+.layout-main-section .alert,
+.layout-main-section .text-muted.small,
+.layout-main-section .small.text-muted {
+	font-size: var(--omnexa-fs-helper);
+}
+
+/* ---------- Field labels & values on ALL desk forms (not only optimized) ---------- */
+.layout-main-section .frappe-control .control-label {
+	font-size: var(--omnexa-fs-label);
+	font-weight: 600;
+	color: var(--text-color, #4b5563);
+}
+
+.layout-main-section .frappe-control input:not([type="checkbox"]):not([type="radio"]),
+.layout-main-section .frappe-control select,
+.layout-main-section .frappe-control textarea,
+.layout-main-section .frappe-control .control-value,
+.layout-main-section .frappe-control .like-disabled-input {
+	font-size: var(--omnexa-fs-input);
+	border-radius: var(--omnexa-radius-input);
+}
+
+/* Text-like static values keep readable size */
+.layout-main-section .frappe-control[data-fieldtype="Read Only"],
+.layout-main-section .frappe-control[data-fieldtype="Date"],
+.layout-main-section .frappe-control[data-fieldtype="Datetime"],
+.layout-main-section .frappe-control[data-fieldtype="Time"],
+.layout-main-section .frappe-control[data-fieldtype="Float"],
+.layout-main-section .frappe-control[data-fieldtype="Int"],
+.layout-main-section .frappe-control[data-fieldtype="Currency"],
+.layout-main-section .frappe-control[data-fieldtype="Percent"],
+.layout-main-section .frappe-control[data-fieldtype="Check"] .checkbox input[type="checkbox"] + span,
+.layout-main-section .frappe-control[data-fieldtype="Data"],
+.layout-main-section .frappe-control[data-fieldtype="Small Text"],
+.layout-main-section .frappe-control[data-fieldtype="Phone"],
+.layout-main-section .frappe-control[data-fieldtype="Email"],
+.layout-main-section .frappe-control[data-fieldtype="URL"],
+.layout-main-section .frappe-control[data-fieldtype="Barcode"],
+.layout-main-section .frappe-control[data-fieldtype="Duration"],
+.layout-main-section .frappe-control[data-fieldtype="JSON"] {
+	font-size: var(--omnexa-fs-input);
+}
+
+/* ---------- Dropdowns: Link/Select autocomplete + option lists ---------- */
+.layout-main-section .frappe-control[data-fieldtype="Link"] .like-disabled-input,
+.layout-main-section .link-field input,
+.layout-main-section .frappe-control .search input {
+	font-size: var(--omnexa-fs-input);
+}
+
+/* Autocomplete result rows (Link field suggestions) */
+.layout-main-section .frappe-control .awesomplete > ul > li,
+.layout-main-section .frappe-control .awesomplete ul li,
+.layout-main-section .frappe-control[data-fieldtype="Link"] ul li,
+.layout-main-section .frappe-control[data-fieldtype="Link"] .results .result,
+.layout-main-section .link-field .results .result,
+.modal .modal-content .link-selector .results .result {
+	font-size: var(--omnexa-fs-menu);
+	padding: 8px 12px;
+	line-height: 1.45;
+}
+
+/* Select dropdown (control-select / Bootstrap dropdown menus) */
+.layout-main-section .frappe-control[data-fieldtype="Select"] .dropdown-menu li a,
+.layout-main-section .dropdown-menu li > a,
+.layout-main-section .dropdown-menu li button,
+.layout-main-section .dropdown-item,
+.layout-main-section .select-group .dropdown-menu li a {
+	font-size: var(--omnexa-fs-menu);
+	padding: 8px 14px;
+	line-height: 1.45;
+}
+
+/* Full-page Link selector dialog rows */
+.modal .link-selector .list-group-item,
+.modal .link-selector .list-row,
+.modal-content .frappe-list .list-row {
+	font-size: var(--omnexa-fs-table-body);
+}
+
+/* ---------- Tables: list views + child grids + report tables ---------- */
+/* List view headers & cells */
+.layout-main-section .frappe-list .list-row-head .list-header-subject,
+.layout-main-section .frappe-list .result .list-row-head .list-header-subject,
+.layout-main-section .frappe-list .list-header-subject {
+	font-size: var(--omnexa-fs-table-head);
+	font-weight: 600;
+}
+
+.layout-main-section .frappe-list .list-row .list-row-col,
+.layout-main-section .frappe-list .result .list-row .list-row-col,
+.layout-main-section .frappe-list .list-row-col {
+	font-size: var(--omnexa-fs-table-body);
+}
+
+/* Child table grid (DataTable) inside forms */
+.layout-main-section .form-grid .grid-heading-row .dt-cell,
+.layout-main-section .form-grid .grid-heading-row .dt-cell .dt-cell-content,
+.layout-main-section .form-grid .grid-row .dt-cell,
+.layout-main-section .form-grid .grid-row .dt-cell .dt-cell-content {
+	font-size: var(--omnexa-fs-table-body);
+}
+
+.layout-main-section .form-grid .grid-heading-row .dt-cell,
+.layout-main-section .form-grid .grid-heading-row .dt-cell .dt-cell-content {
+	font-weight: 600;
+	font-size: var(--omnexa-fs-table-head);
+}
+
+/* Report tables (Query/Script reports use DataTables) */
+.layout-main-section .report-wrapper .datatable .dt-cell,
+.layout-main-section .report-wrapper .datatable th,
+.layout-main-section .report-wrapper .datatable td,
+.layout-main-section .report-wrapper table.dataTable thead th,
+.layout-main-section .report-wrapper table.dataTable tbody td {
+	font-size: var(--omnexa-fs-table-body);
+}
+
+/* ---------- Workspaces, dashboards, widgets ---------- */
+/* Workspace title */
+.layout-main-section .workspace-page .workspace-title,
+.layout-main-section .module-page .module-title,
+.layout-main-section .page-head .workspace-title {
+	font-size: var(--omnexa-fs-page-title);
+	font-weight: 700;
+}
+
+/* Shortcut card titles + labels */
+.layout-main-section .shortcut-widget-box .widget-head .widget-label,
+.layout-main-section .shortcut-widget-box .widget-title,
+.layout-main-section .links-widget-box .widget-head .widget-label {
+	font-size: var(--omnexa-fs-menu);
+	font-weight: 600;
+}
+
+/* KPI / number widget values prominent, captions readable */
+.layout-main-section .number-widget-box .widget-content,
+.layout-main-section .number-widget-box .number,
+.layout-main-section .number-widget-box .widget-number,
+.layout-main-section .number-widget-box .widget-content .widget-title-value {
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.layout-main-section .number-widget-box .widget-caption,
+.layout-main-section .number-widget-box .widget-desc,
+.layout-main-section .number-widget-box .widget-content .widget-caption {
+	font-size: var(--omnexa-fs-helper);
+}
+
+/* Chart axis/legend labels readable */
+.layout-main-section .chart-container text,
+.layout-main-section .frappe-chart text,
+.layout-main-section .dashboard-widget-box svg text {
+	font-size: 12px;
+}
+
+/* Sidebar entries */
+.desk-sidebar .desk-sidebar-item,
+.desk-sidebar .module-sidebar-item,
+.desk-sidebar-item .item-anchor,
+.layout-main-section .module-sidebar-item .item-anchor {
+	font-size: var(--omnexa-fs-menu);
+}
+
+/* Navbar / top bar text */
+.navbar .nav-link,
+.navbar .dropdown-toggle {
+	font-size: var(--omnexa-fs-menu);
+}
+
+/* Notifications / alerts readable */
+.notification-item,
+.toast-message,
+.msgprint,
+.modal .modal-content .modal-body {
+	font-size: var(--omnexa-fs-menu);
+}
+
+/* ---------- Print formats: keep readable on paper ---------- */
+@media print {
+	.print-format, .print-format * {
+		font-family: var(--omnexa-font-sans);
+		font-size: 13px;
+	}
+	.print-format .company-details,
+	.print-format .letter-head,
+	.print-format h1, .print-format h2, .print-format h3,
+	.print-format .print-heading {
+		font-size: 18px;
+		font-weight: 700;
+	}
+	.print-format table.data, .print-format table {
+		font-size: 13px;
+	}
+}
+
+/* Arabic readability: ensure clear Arabic rendering across desk surfaces */
+[dir="rtl"] .layout-main-section,
+.layout-main-section[dir="rtl"],
+body[dir="rtl"] .layout-main-section {
+	font-family: var(--omnexa-font-sans);
+	letter-spacing: 0;
+}
+
+/* Mixed Arabic/English numerals + currency keep tabular alignment */
+.layout-main-section .currency-input,
+.layout-main-section .frappe-control[data-fieldtype="Currency"] input,
+.layout-main-section .frappe-control[data-fieldtype="Float"] input,
+.layout-main-section .frappe-control[data-fieldtype="Int"] input,
+.layout-main-section .frappe-control[data-fieldtype="Percent"] input {
+	font-variant-numeric: tabular-nums;
 }
 
 /* -------- Child tables: sticky heading + zebra (items grid) -------- */

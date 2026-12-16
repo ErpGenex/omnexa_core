@@ -41,7 +41,7 @@ from omnexa_core.omnexa_core.doctype_event_registry import build_global_doc_even
 app_include_css = [
 	"/assets/omnexa_core/css/egx_desk_design_system.css?v=20261206",
 	"/assets/omnexa_core/css/portal_theme.css?v=20261206",
-	"/assets/omnexa_core/css/omnexa_core.css?v=20261216b",
+	"/assets/omnexa_core/css/omnexa_core.css?v=20261216d",
 	"/assets/omnexa_core/css/workspace_help_panel.css?v=20261206",
 	"/assets/omnexa_core/css/classic_form_tabs.css?v=20261206",
 	"/assets/omnexa_core/css/desk_context_switcher.css?v=20261215a",
@@ -51,7 +51,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/unified_report_layout.css?v=20261213c",
 	"/assets/omnexa_core/css/omnexa_navbar_scope.css?v=20261206",
 	"/assets/omnexa_core/css/omnexa-desk.css?v=20261206",
-	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261206b",
+	"/assets/omnexa_core/css/omnexa-enterprise.css?v=20261216a",
 	"/assets/omnexa_core/css/master_data_screens.css?v=20261210",
 	"/assets/omnexa_core/css/workspace_compact_header.css?v=20261214a",
 	"/assets/omnexa_core/css/workspace_kpi_charts_panel.css?v=20261215b",
