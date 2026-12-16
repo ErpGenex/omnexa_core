@@ -384,6 +384,38 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	}
 }
 
+/* Long forms: distribute sections into balanced side-by-side columns so the
+   default view does not require scrolling through stacked sections. */
+.layout-main-section .omnexa-form-optimized .omnexa-multicol {
+	column-width: 460px;
+	column-gap: var(--omnexa-section-gap, 16px);
+}
+
+.layout-main-section .omnexa-form-optimized .omnexa-multicol > * {
+	break-inside: avoid;
+}
+
+/* Inside newspaper columns each section is narrower: drop field grids to 2
+   columns and un-pair duo rows so nothing overflows or gets too cramped. */
+.layout-main-section .omnexa-form-optimized .omnexa-multicol .section-body {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.layout-main-section .omnexa-form-optimized .omnexa-multicol > .omnexa-duo-row {
+	grid-template-columns: 1fr;
+}
+
+.layout-main-section .omnexa-form-optimized .omnexa-multicol .omnexa-duo-row > .form-section {
+	margin-bottom: var(--omnexa-section-gap);
+}
+
+@media (max-width: 1199px) {
+	.layout-main-section .omnexa-form-optimized .omnexa-multicol {
+		column-count: 1;
+		column-width: auto;
+	}
+}
+
 @media (prefers-color-scheme: dark) {
 	.layout-main-section .form-layout.omnexa-form-optimized .form-section {
 		border-color: rgba(148, 163, 184, 0.24);

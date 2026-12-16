@@ -549,6 +549,29 @@
 		});
 	}
 
+	function apply_section_multicol(frm, wrapper) {
+		// Long forms: flow sections into balanced side-by-side columns so the
+		// user does not have to scroll past stacked single-column sections.
+		// Evaluate each container that directly holds form sections (tab panes,
+		// form pages, or inner wrappers) independently.
+		const MULTICOL_MIN_SECTIONS = 6;
+		// owner element -> Set of visual blocks (section or duo-row)
+		const blockOwners = new Map();
+		wrapper.querySelectorAll(".form-section").forEach((section) => {
+			if (section.closest(".grid-static-section, .grid-section")) return;
+			if (section.classList.contains("omnexa-section-empty")) return;
+			// Duo rows wrap pairs of sections: the duo's parent owns the block.
+			const duo = section.closest(".omnexa-duo-row");
+			const owner = duo ? duo.parentElement : section.parentElement;
+			if (!owner || !owner.classList || owner === wrapper) return;
+			if (!blockOwners.has(owner)) blockOwners.set(owner, new Set());
+			blockOwners.get(owner).add(duo || section);
+		});
+		blockOwners.forEach((blocks, el) => {
+			el.classList.toggle("omnexa-multicol", blocks.size >= MULTICOL_MIN_SECTIONS);
+		});
+	}
+
 	function apply_form_layout(frm) {
 		if (!frm || !frm.wrapper || !frm.meta) return;
 		const wrapper = frm.wrapper;
@@ -583,6 +606,7 @@
 			mark_compact_sections(wrapper);
 			pair_compact_sections(wrapper);
 			add_collapse_toggles(frm, wrapper);
+			apply_section_multicol(frm, wrapper);
 		} else if ((frm.__omnexa_layout_retries = (frm.__omnexa_layout_retries || 0) + 1) < 20) {
 			window.requestAnimationFrame(() => apply_form_layout(frm));
 		}
