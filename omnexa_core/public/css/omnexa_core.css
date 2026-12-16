@@ -99,6 +99,15 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	display: contents;
 }
 
+/* `.form-column` contains a `form` element that itself wraps the controls.
+   Flatten it too (direct-child paths only, so grid/table internals are
+   untouched) so `.frappe-control` nodes become real grid items — otherwise
+   each `form` is one grid cell and fields stack vertically inside it. */
+.layout-main-section .omnexa-form-optimized .section-body > .form-column > form,
+.layout-main-section .omnexa-form-optimized .section-body > .row > .form-column > form {
+	display: contents;
+}
+
 .layout-main-section .omnexa-form-optimized .section-body > .form-column > .frappe-control {
 	min-width: 0;
 }
@@ -107,9 +116,20 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	min-width: 0;
 }
 
-.layout-main-section .omnexa-form-optimized.omnexa-layout-dense .section-body,
-.layout-main-section .omnexa-form-optimized.omnexa-layout-complex .section-body {
+.layout-main-section .omnexa-form-optimized.omnexa-layout-dense .section-body {
 	grid-template-columns: repeat(3, minmax(180px, 1fr));
+}
+
+.layout-main-section .omnexa-form-optimized.omnexa-layout-complex .section-body {
+	grid-template-columns: repeat(4, minmax(160px, 1fr));
+}
+
+/* Frappe's `.input-max-width` caps controls at 50% inside `.form-column` wrappers.
+   Our grid already bounds each cell, so the cap only creates dead space
+   ("empty columns"). Restore full cell width; wide standalone fields are
+   still constrained by their grid span. */
+.layout-main-section .omnexa-form-optimized .frappe-control.input-max-width {
+	max-width: 100%;
 }
 
 .layout-main-section .omnexa-form-optimized.omnexa-layout-single .section-body {
