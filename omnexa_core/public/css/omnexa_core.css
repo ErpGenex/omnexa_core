@@ -675,7 +675,11 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 }
 
 /* KPI / number widget values prominent, captions readable */
-.layout-main-section .number-widget-box .widget-content,
+.layout-main-section .number-widget-box,
+.layout-main-section .dashboard-widget-box {
+	font-size: var(--omnexa-fs-table-body);
+}
+
 .layout-main-section .number-widget-box .number,
 .layout-main-section .number-widget-box .widget-number,
 .layout-main-section .number-widget-box .widget-content .widget-title-value {
@@ -684,10 +688,13 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	line-height: 1.2;
 }
 
+.layout-main-section .number-widget-box .widget-label,
 .layout-main-section .number-widget-box .widget-caption,
 .layout-main-section .number-widget-box .widget-desc,
-.layout-main-section .number-widget-box .widget-content .widget-caption {
+.layout-main-section .number-widget-box .widget-content .widget-caption,
+.layout-main-section .dashboard-widget-box .widget-label {
 	font-size: var(--omnexa-fs-helper);
+	font-weight: 600;
 }
 
 /* Chart axis/legend labels readable */
