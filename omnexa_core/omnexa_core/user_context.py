@@ -202,7 +202,11 @@ def _apply_activity_default(doc, ctx: dict | None = None, navbar_fallback: bool 
 				# Static/system activities belong to Company/Branch settings only —
 				# never auto-assign them to transactional documents.
 				act = None
-			doc.activity = act or ""
+		if act:
+			from omnexa_core.omnexa_core.activity_catalog import canonical_activity
+
+			act = canonical_activity(act)
+		doc.activity = act or ""
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "activity default resolution failed")
 
@@ -335,6 +339,10 @@ def pin_org_dimensions_from_context(doc, method=None):
 	branch = (ctx.get("branch") or "").strip()
 	view_all = bool(ctx.get("view_all_branches"))
 	activity = (ctx.get("selected_activity") or "").strip()
+	if activity:
+		from omnexa_core.omnexa_core.activity_catalog import canonical_activity
+
+		activity = canonical_activity(activity)
 
 	try:
 		if company and meta.has_field("company"):

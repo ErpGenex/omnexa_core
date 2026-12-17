@@ -825,6 +825,34 @@ def after_any_app_install(app_name: str):
 	run_workspace_desk_sync()
 
 
+
+def ensure_default_activity():
+	"""Seed the canonical dynamic ``general`` Activity.
+
+	Transactional docs auto-receive the company activity (``General`` by
+	default). Without this record every save fails link validation, and the
+	record must stay ``is_system=0`` — static activities are blocked from
+	operational documents by ``static_activity_guard``.
+	"""
+	try:
+		if frappe.db.exists("Activity", "general"):
+			return
+		doc = frappe.get_doc(
+			{
+				"doctype": "Activity",
+				"activity_code": "general",
+				"activity_name_en": "General",
+				"activity_name_ar": "عام",
+				"status": "Active",
+				"is_system": 0,
+				"sector": "general",
+			}
+		)
+		doc.insert(ignore_permissions=True)
+		frappe.db.commit()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: ensure default activity")
+
 def after_install():
 	enforce_supported_frappe_version()
 	ensure_global_defaults_compat()
@@ -836,6 +864,7 @@ def after_install():
 		_maybe_run_full_site_migration_for_stack()
 	ensure_omnexa_roles()
 	apply_default_branding()
+	ensure_default_activity()
 	run_site_hardening_after_app_changes()
 	if _auto_bench_build_after_core_bootstrap_enabled():
 		_maybe_run_bench_build_best_effort()
@@ -870,6 +899,10 @@ def after_migrate():
 		seed_role_templates()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa Core: role template seed")
+	try:
+		ensure_default_activity()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Core: ensure default activity")
 	try:
 		from omnexa_core.omnexa_core.activity_manifest import sync_activity_manifests
 
