@@ -2866,6 +2866,12 @@ def apply_default_branding():
 				target_logo_url = "/assets/omnexa_core/images/erpgenex-logo.svg"
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa: set navbar app_logo")
+		# save_file() can fail when site_path is relative in hook context
+		# (FileNotFoundError on ./<site>/public/files). The packaged asset
+		# always exists — use the real brand logo instead of leaving
+		# app_logo empty (empty falls back to the tiny placeholder).
+		if app_logo_svg_path.exists():
+			target_logo_url = "/assets/omnexa_core/images/logo.svg"
 
 	try:
 		frappe.db.set_single_value("Navbar Settings", "app_logo", target_logo_url)
