@@ -24,7 +24,6 @@ class Branch(Document):
 
 		if " — " in country_code:
 			country_code = country_code.split(" — ")[0].strip()
-			self.country_code = country_code
 
 		if not country_code:
 			frappe.throw(_("Country is required."), title=_("Validation"))
