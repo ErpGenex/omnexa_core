@@ -11,6 +11,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
+from omnexa_core.omnexa_core.access_mgmt import change_log
 from omnexa_core.omnexa_core.portal_registry import (
 	default_portal,
 	get_portal_or_404,
@@ -76,11 +77,14 @@ def admin_set_access(portal, role=None, user=None, is_default=0, name=None):
 	}
 	if name:
 		doc = frappe.get_doc("Portal Access", name)
+		before = {k: doc.get(k) for k in values}
 		doc.update(values)
 		doc.save()
+		change_log.log_change("set_portal_access", "Portal Access", doc.name, before, values)
 		return doc.name
 	doc = frappe.get_doc({"doctype": "Portal Access", **values})
 	doc.insert()
+	change_log.log_change("set_portal_access", "Portal Access", doc.name, after=values)
 	return doc.name
 
 
@@ -120,6 +124,10 @@ def admin_publish(portal, release_notes=None):
 			"release_notes": release_notes or "",
 		}
 	).insert(ignore_permissions=True)
+	change_log.log_change(
+		"publish_portal", "Portal", doc.name,
+		after={"version": doc.version, "status": doc.status, "release_notes": release_notes or ""},
+	)
 	return {"portal": doc.name, "status": doc.status, "version": doc.version}
 
 
@@ -155,4 +163,8 @@ def admin_rollback(portal, version):
 	doc.config = snap.config_snapshot
 	doc.status = "Draft"
 	doc.save()
+	change_log.log_change(
+		"rollback_portal", "Portal", doc.name,
+		after={"restored_version": snap.version, "status": doc.status},
+	)
 	return {"portal": doc.name, "restored_version": snap.version, "status": doc.status}
