@@ -226,7 +226,7 @@ FLAT_SIDEBAR_GROUPS: dict[str, list[str]] = {
 		"Backup",
 		"Platform Integrations",
 		"Workflow Engine",
-		"engineering-consulting",
+		"Engineering Consulting",
 		"E-Invoice",
 		"ZATCA",
 		"Tax Officer Dashboard",

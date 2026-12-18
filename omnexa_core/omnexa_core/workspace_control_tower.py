@@ -1392,7 +1392,7 @@ _APP_SPECS: dict[str, dict[str, Any]] = {
 	},
 	"omnexa_engineering_consulting": {
 		"_requires_app": "omnexa_engineering_consulting",
-		"workspace": "engineering-consulting",
+		"workspace": "Engineering Consulting",
 		# Shipped ``workspace/.../engineering_consulting.json`` body (EditorJS cards + section headers).
 		"packaged_workspace_content": (
 			"omnexa_engineering_consulting",
@@ -2855,7 +2855,7 @@ def _apply_packaged_workspace_editor_payload(ws, pdata: dict[str, Any]) -> bool:
 	except Exception:
 		return False
 	pn = (pdata.get("name") or "").strip()
-	if pn == "engineering-consulting":
+	if pn in ("engineering-consulting", "Engineering Consulting"):
 		_ensure_engineering_consulting_packaged_number_card_docs()
 	elif pn == "Asset Insurance":
 		try:
@@ -3060,7 +3060,7 @@ _VERTICAL_APP_OWNED_WORKSPACES: dict[str, str] = {
 	"Trading": "omnexa_trading",
 	"Manufacturing": "omnexa_manufacturing",
 	"Tourism": "omnexa_tourism",
-	"engineering-consulting": "omnexa_engineering_consulting",
+	"Engineering Consulting": "omnexa_engineering_consulting",
 	"Restaurant": "omnexa_restaurant",
 	"Services": "omnexa_services",
 	"Agriculture": "omnexa_agriculture",
