@@ -23,6 +23,7 @@ def suggest_bank_reconciliation_matches(
 	- submitted payment entries
 	- posting date window around statement date
 	"""
+	frappe.has_permission("Payment Entry", "read", throw=True)
 	if not company or not bank_account:
 		return []
 	tolerance_days = max(1, min(cint(tolerance_days or 7), 31))

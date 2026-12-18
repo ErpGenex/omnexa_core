@@ -2553,6 +2553,7 @@ def debug_workspace_payload(workspace_name="Trading"):
 
 @frappe.whitelist()
 def force_repair_workspace_charts():
+	frappe.only_for("System Manager")
 	"""Force-repair Workspace Chart rows from workspace content blocks.
 
 	This bypasses full Workspace save/validation (which may fail on unrelated broken links)
