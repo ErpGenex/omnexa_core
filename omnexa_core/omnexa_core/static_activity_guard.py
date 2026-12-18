@@ -74,6 +74,7 @@ ADMIN_ACTIVITY_DOCTYPES = frozenset({
 	# Portal registry is platform-level configuration, not operational data.
 	"Portal",
 	"Portal Access",
+	"Portal Version",
 })
 
 _FIELD_CACHE: dict[str, list[str]] = {}

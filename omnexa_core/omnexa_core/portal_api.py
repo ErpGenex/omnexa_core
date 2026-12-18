@@ -85,14 +85,74 @@ def admin_set_access(portal, role=None, user=None, is_default=0, name=None):
 
 
 @frappe.whitelist()
-def admin_publish(portal):
-	"""Mark a portal Published and stamp publish metadata."""
+def admin_publish(portal, release_notes=None):
+	"""Publish a portal: bump version, snapshot config into Portal Version,
+	and supersede the previous published snapshot (rollback source)."""
 	_require_access_manager()
 	doc = frappe.get_doc("Portal", portal)
 	if doc.status == "Published":
 		return {"portal": doc.name, "status": doc.status, "version": doc.version}
+
+	# supersede previous published snapshot
+	for v in frappe.get_all(
+		"Portal Version",
+		filters={"portal": doc.name, "status": "Published"},
+		pluck="name",
+	):
+		vdoc = frappe.get_doc("Portal Version", v)
+		vdoc.status = "Superseded"
+		vdoc.save(ignore_permissions=True)
+
 	doc.status = "Published"
 	doc.version = (doc.version or 0) + 1
 	doc.published_at = frappe.utils.now()
 	doc.save()
+
+	frappe.get_doc(
+		{
+			"doctype": "Portal Version",
+			"portal": doc.name,
+			"version": doc.version,
+			"status": "Published",
+			"published_by": frappe.session.user,
+			"published_at": doc.published_at,
+			"config_snapshot": doc.config or "{}",
+			"release_notes": release_notes or "",
+		}
+	).insert(ignore_permissions=True)
 	return {"portal": doc.name, "status": doc.status, "version": doc.version}
+
+
+@frappe.whitelist()
+def admin_versions(portal):
+	"""Version history for a portal (newest first)."""
+	_require_access_manager()
+	return frappe.get_all(
+		"Portal Version",
+		filters={"portal": portal},
+		fields=["name", "version", "status", "published_by", "published_at", "release_notes"],
+		order_by="version desc",
+	)
+
+
+@frappe.whitelist()
+def admin_rollback(portal, version):
+	"""Restore a portal's config from a published/superseded snapshot.
+
+	Sets the portal back to Draft with the snapshot config so the change
+	must be reviewed and re-published — rollback never auto-publishes.
+	"""
+	_require_access_manager()
+	vname = frappe.db.get_value(
+		"Portal Version",
+		{"portal": portal, "version": cint(version)},
+		"name",
+	)
+	if not vname:
+		frappe.throw(_("Portal Version {0} v{1} not found.").format(portal, version), frappe.DoesNotExistError)
+	snap = frappe.get_doc("Portal Version", vname)
+	doc = frappe.get_doc("Portal", portal)
+	doc.config = snap.config_snapshot
+	doc.status = "Draft"
+	doc.save()
+	return {"portal": doc.name, "restored_version": snap.version, "status": doc.status}

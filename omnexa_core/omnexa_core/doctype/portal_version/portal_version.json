@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-18 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-18 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "Portal Version",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_virtual": 0,
+ "field_order": [
+  "portal",
+  "version",
+  "status",
+  "published_by",
+  "published_at",
+  "config_snapshot",
+  "release_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "portal",
+   "fieldtype": "Link",
+   "label": "Portal",
+   "options": "Portal",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nPublished\nRolled Back\nSuperseded",
+   "default": "Published",
+   "reqd": 1
+  },
+  {
+   "fieldname": "published_by",
+   "fieldtype": "Link",
+   "label": "Published By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_at",
+   "fieldtype": "Datetime",
+   "label": "Published At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "config_snapshot",
+   "fieldtype": "Code",
+   "label": "Config Snapshot",
+   "options": "JSON",
+   "reqd": 1,
+   "description": "Full Portal.config at publish time \u2014 rollback source."
+  },
+  {
+   "fieldname": "release_notes",
+   "fieldtype": "Small Text",
+   "label": "Release Notes"
+  }
+ ],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Access Manager"
+  }
+ ]
+}
