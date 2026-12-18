@@ -22,12 +22,16 @@ from omnexa_core.omnexa_core.portal_registry import default_portal
 def _portal_url(portal: dict) -> str:
 	engine = (portal.get("engine") or "").strip()
 	route = (portal.get("route") or portal.get("portal_id") or "").strip()
+	name = portal.get("name") or portal.get("portal") or route
 	if engine == "Public Shell":
 		return f"/portal/{route}"
-	if engine == "Multi-Portal":
+	# A real desk page/workspace wins for Desk Page portals; everything else
+	# renders through the generic portal-view shell.
+	if engine == "Desk Page" and route and (
+		frappe.db.exists("Page", route) or frappe.db.exists("Workspace", route)
+	):
 		return f"/app/{route}"
-	# Desk Page / Custom default to desk route
-	return f"/app/{route}"
+	return f"/app/portal-view/{name}"
 
 
 def on_login(login_manager=None) -> None:

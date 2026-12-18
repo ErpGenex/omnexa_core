@@ -32,8 +32,12 @@ frappe.pages["portal-view"].on_page_load = function (wrapper) {
 
 function render(page, portal) {
 	const cfg = portal.config || {};
-	const roleCfg = (cfg.role_configs || {})[portal.portal_id] || Object.values(cfg.role_configs || {})[0] || {};
-	const sidebar = roleCfg.sidebar || cfg.sidebar || [];
+	const roleCfg = (cfg.role_configs || {})[portal.portal_id]
+		|| (cfg.role_configs || {})[portal.name]
+		|| Object.values(cfg.role_configs || {})[0]
+		|| {};
+	const sidebar = roleCfg.sidebar || cfg.sidebar || {};
+	const sections = Array.isArray(sidebar) ? [{ items: sidebar }] : (sidebar.sections || []);
 	const dashboard = roleCfg.dashboard || cfg.dashboard || {};
 	const kpis = dashboard.kpis || [];
 	const actions = dashboard.quick_actions || [];
@@ -47,10 +51,15 @@ function render(page, portal) {
 	const $side = $wrap.find(".portal-side");
 	$side.append(`<div class="portal-card" style="background:#fff;border:1px solid #E2E6EF;border-radius:10px;padding:10px">
 		<div style="font-weight:700;padding:6px 8px">${frappe.utils.escape_html(portal.title)}</div></div>`);
-	(sidebar || []).forEach((item) => {
-		const label = item.title || item.label || item.name || "";
-		const href = item.route || item.href || item.doctype ? `/app/${item.doctype || item.route}` : "#";
-		$side.append(`<a class="portal-nav-item" href="${href}" style="display:block;padding:8px 10px;border-radius:6px;color:#3D4A5C;text-decoration:none">${frappe.utils.escape_html(label)}</a>`);
+	sections.forEach((section) => {
+		if (section.title) {
+			$side.append(`<div style="font-size:11px;font-weight:600;color:#8A94A6;text-transform:uppercase;padding:10px 8px 4px">${frappe.utils.escape_html(section.title)}</div>`);
+		}
+		(section.items || []).forEach((item) => {
+			const label = item.title || item.label || item.name || "";
+			const href = item.route || item.href || (item.doctype ? `/app/${frappe.router.slug(item.doctype)}` : "#");
+			$side.append(`<a class="portal-nav-item" href="${frappe.utils.escape_html(href)}" style="display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:6px;color:#3D4A5C;text-decoration:none">${item.icon ? `<span>${frappe.utils.escape_html(item.icon)}</span>` : ""}<span>${frappe.utils.escape_html(label)}</span></a>`);
+		});
 	});
 
 	// dashboard

@@ -87,10 +87,22 @@ def user_can_access_portal(user: str, portal: str) -> bool:
 	return any(p["portal"] == portal for p in portals_for_user(user))
 
 
+def resolve_portal(portal: str) -> str | None:
+	"""Resolve a portal identifier (name, route, or portal_id) to its name."""
+	name = frappe.db.get_value("Portal", portal, "name")
+	if name:
+		return name
+	for field in ("route", "portal_id"):
+		name = frappe.db.get_value("Portal", {field: portal}, "name")
+		if name:
+			return name
+	return None
+
+
 def get_portal_or_404(portal: str, user: str | None = None) -> dict:
 	"""Portal detail for an authorized user; throws PermissionError otherwise."""
 	user = user or frappe.session.user
-	name = frappe.db.get_value("Portal", portal, "name")
+	name = resolve_portal(portal)
 	if not name:
 		frappe.throw(_("Portal {0} not found.").format(portal), frappe.DoesNotExistError)
 	if user != "Administrator" and not user_can_access_portal(user, name):
