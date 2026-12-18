@@ -526,7 +526,10 @@ elif _hp_star != _IAM_HP:
 	has_permission["*"] = [_hp_star, _IAM_HP]
 
 # Session/login audit (supported auth hooks).
-on_login = ["omnexa_core.omnexa_core.iam.audit_hooks.on_login"]
+on_login = [
+	"omnexa_core.omnexa_core.iam.audit_hooks.on_login",
+	"omnexa_core.omnexa_core.portal_login_redirect.on_login",
+]
 on_logout = ["omnexa_core.omnexa_core.iam.audit_hooks.on_logout"]
 
 after_migrate = list(after_migrate) + ["omnexa_core.omnexa_core.iam.install.bootstrap"]
