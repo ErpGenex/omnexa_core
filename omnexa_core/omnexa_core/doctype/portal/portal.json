@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:portal_id",
+ "creation": "2026-12-18 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-18 13:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Core",
+ "name": "Portal",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_virtual": 0,
+ "field_order": [
+  "portal_id",
+  "title",
+  "title_ar",
+  "column_break_p1",
+  "app",
+  "portal_type",
+  "status",
+  "route",
+  "engine",
+  "version",
+  "published_at",
+  "config",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "portal_id",
+   "fieldtype": "Data",
+   "label": "Portal ID",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Stable machine slug, e.g. customer-portal."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "column_break_p1",
+   "fieldtype": "Column Break",
+   "label": "Column Break P1"
+  },
+  {
+   "fieldname": "app",
+   "fieldtype": "Data",
+   "label": "Application",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "App slug, e.g. omnexa_trading."
+  },
+  {
+   "fieldname": "portal_type",
+   "fieldtype": "Select",
+   "label": "Portal Type",
+   "options": "Customer\nSupplier\nEmployee\nDoctor\nPatient\nStudent\nPartner\nInvestor\nPublic\nCustom",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nPublished\nDisabled",
+   "default": "Draft",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route",
+   "unique": 1,
+   "description": "Public URL slug under /portal/ or desk path."
+  },
+  {
+   "fieldname": "engine",
+   "fieldtype": "Select",
+   "label": "Runtime Engine",
+   "options": "\nDesk Page\nPublic Shell\nMulti-Portal\nCustom",
+   "default": "Desk Page",
+   "reqd": 1,
+   "description": "Which runtime renders this portal."
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_at",
+   "fieldtype": "Datetime",
+   "label": "Published At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "config",
+   "fieldtype": "Code",
+   "label": "Portal Config",
+   "options": "JSON",
+   "description": "Engine-specific JSON configuration (theme, menus, widgets)."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
+  }
+ ],
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Access Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ]
+}
