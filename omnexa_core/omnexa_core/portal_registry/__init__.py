@@ -64,6 +64,7 @@ def portals_for_user(user: str | None = None, include_unpublished: bool = False)
 		fields=["name", "portal_id", "title", "title_ar", "app", "portal_type", "status", "route", "engine", "version"],
 	)
 	for d in docs:
+		d["portal"] = d["name"]
 		d.update({"is_default": portals[d.name]["is_default"], "priority": portals[d.name]["priority"]})
 	return sorted(docs, key=lambda d: (-d["is_default"], -d["priority"], d["title"] or d["name"]))
 

@@ -71,6 +71,9 @@ ADMIN_ACTIVITY_DOCTYPES = frozenset({
 	"Activity Field Visibility",
 	"Role Template Activity",
 	"Workflow Template",
+	# Portal registry is platform-level configuration, not operational data.
+	"Portal",
+	"Portal Access",
 })
 
 _FIELD_CACHE: dict[str, list[str]] = {}

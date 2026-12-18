@@ -37,6 +37,44 @@ _APP_TO_PORTAL_TYPE = {
 }
 
 
+def _norm_role(name: str) -> str:
+	return (name or "").lower().replace(" ", "_").replace("-", "_")
+
+
+def _frappe_roles_for_portal_role(app: str, portal_role_id: str) -> list[str]:
+	"""Actual Frappe Role names mapped to ``portal_role_id`` via
+	``FRAPPE_ROLE_PORTAL_MAP``. Role DocType names are matched by their
+	normalized form so 'Sales User' satisfies key 'sales_user'."""
+	try:
+		from omnexa_core.multi_portal.user_resolver import FRAPPE_ROLE_PORTAL_MAP
+	except Exception:
+		return []
+	keys = {
+		key
+		for key, portal_role in FRAPPE_ROLE_PORTAL_MAP.get(app, {}).items()
+		if portal_role == portal_role_id
+	}
+	if not keys:
+		return []
+	out = []
+	for role_name in frappe.get_all("Role", pluck="name"):
+		if _norm_role(role_name) in keys:
+			out.append(role_name)
+	return out
+
+
+def _ensure_binding(portal: str, role: str) -> bool:
+	if frappe.db.exists(
+		"Portal Access",
+		{"portal": portal, "role": role, "user": ["is", "not set"]},
+	):
+		return False
+	frappe.get_doc(
+		{"doctype": "Portal Access", "portal": portal, "role": role}
+	).insert(ignore_permissions=True)
+	return True
+
+
 def _iter_configs():
 	for fname in sorted(os.listdir(CONFIG_DIR)):
 		if not fname.endswith(".json") or fname.endswith(".json.json"):
@@ -102,26 +140,23 @@ def import_multi_portal_configs(publish: bool = False) -> dict:
 			doc.insert(ignore_permissions=True)
 			created_portals.append(portal_id)
 
-		# Bind each role_id's Frappe Role to this portal
-		for role_id, cfg in role_configs.items():
+		# Bind Frappe Roles to this portal. Sources, in order:
+		#  1. FRAPPE_ROLE_PORTAL_MAP (authoritative role→portal-role mapping)
+		#  2. role_name when it happens to be a real Frappe Role
+		bound_roles = set()
+		for role_id_inner, cfg in role_configs.items():
+			for frappe_role in _frappe_roles_for_portal_role(app, role_id_inner):
+				if _ensure_binding(doc.name, frappe_role):
+					created_bindings.append({"portal": portal_id, "role": frappe_role})
+				bound_roles.add(frappe_role)
 			frappe_role = cfg.get("role_name")
-			if not frappe_role or not frappe.db.exists("Role", frappe_role):
-				skipped_roles.append({"portal": portal_id, "role": frappe_role, "role_id": role_id})
+			if not frappe_role or frappe_role in bound_roles:
 				continue
-			exists = frappe.db.exists(
-				"Portal Access",
-				{"portal": doc.name, "role": frappe_role, "user": ["is", "not set"]},
-			)
-			if exists:
+			if not frappe.db.exists("Role", frappe_role):
+				skipped_roles.append({"portal": portal_id, "role": frappe_role, "role_id": role_id_inner})
 				continue
-			frappe.get_doc(
-				{
-					"doctype": "Portal Access",
-					"portal": doc.name,
-					"role": frappe_role,
-				}
-			).insert(ignore_permissions=True)
-			created_bindings.append({"portal": portal_id, "role": frappe_role})
+			if _ensure_binding(doc.name, frappe_role):
+				created_bindings.append({"portal": portal_id, "role": frappe_role})
 
 	frappe.db.commit()
 	return {
