@@ -5,8 +5,13 @@
 
 Builds the effective doctype x role permission picture from the real
 Frappe tables — `tabDocPerm` + `tabCustom DocPerm` — so the UI never
-reads DocPerm by hand. Custom DocPerm rows override standard DocPerm
-for the same (doctype, role, permlevel).
+reads DocPerm by hand.
+
+Frappe semantics (``Meta.set_custom_permissions``): if *any*
+``Custom DocPerm`` row exists for a doctype, it **replaces** the whole
+standard ``DocPerm`` matrix for that doctype — custom rows are NOT
+merged per role. The effective matrix is therefore: custom rows when
+present, otherwise standard rows.
 """
 
 import frappe
@@ -23,33 +28,27 @@ def _norm(row):
 
 
 def _perm_rows(doctype_filter=None):
-	"""Yield {doctype, role, permlevel, perms} with Custom DocPerm applied."""
-	std = frappe.get_all(
-		"DocPerm",
-		filters={"parenttype": "DocType"},
-		fields=["parent", "role", "permlevel"] + PERM_FLAGS + ["if_owner"],
-	)
+	"""Yield {doctype, role, permlevel, perms} reflecting Frappe semantics:
+	Custom DocPerm replaces the entire DocPerm matrix per doctype."""
 	custom = frappe.get_all(
 		"Custom DocPerm",
 		fields=["parent", "role", "permlevel"] + PERM_FLAGS + ["if_owner"],
 	)
+	custom_parents = {r["parent"] for r in custom}
 
-	merged = {}
-	for r in std:
-		key = (r["parent"], r["role"], r.get("permlevel") or 0)
-		merged[key] = _norm(r)
-	# Custom DocPerm overrides per flag it sets (non-null values win).
-	for r in custom:
-		key = (r["parent"], r["role"], r.get("permlevel") or 0)
-		base = merged.setdefault(key, {"permlevel": key[2], **{f: 0 for f in PERM_FLAGS}, "if_owner": 0})
-		for f in PERM_FLAGS + ["if_owner"]:
-			if r.get(f) is not None:
-				base[f] = 1 if r.get(f) else 0
+	rows = list(custom)
+	std = frappe.get_all(
+		"DocPerm",
+		filters={"parenttype": "DocType", "parent": ["not in", list(custom_parents) or ["_"]]},
+		fields=["parent", "role", "permlevel"] + PERM_FLAGS + ["if_owner"],
+	)
+	rows.extend(std)
 
-	for (dt, role, permlevel), perms in merged.items():
-		if doctype_filter and dt not in doctype_filter:
+	for r in rows:
+		if doctype_filter and r["parent"] not in doctype_filter:
 			continue
-		yield {"doctype": dt, "role": role, "permlevel": permlevel, "perms": perms}
+		yield {"doctype": r["parent"], "role": r["role"],
+			   "permlevel": r.get("permlevel") or 0, "perms": _norm(r)}
 
 
 def build_matrix(roles=None, doctype=None):
