@@ -10,6 +10,7 @@ from omnexa_core.omnexa_core.feature_flags import is_feature_enabled
 @frappe.whitelist()
 def execute_stock_transfer_request(transfer_request: str):
 	"""Create and submit Stock Entry from approved Stock Transfer Request."""
+	frappe.has_permission("Stock Transfer Request", "write", throw=True)
 	if not transfer_request or not frappe.db.exists("Stock Transfer Request", transfer_request):
 		frappe.throw(_("Stock Transfer Request not found."))
 

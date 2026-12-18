@@ -302,6 +302,7 @@ def _serialize_invoice(invoice_name: str) -> dict[str, Any]:
 
 @frappe.whitelist()
 def get_retail_pos_session():
+	frappe.has_permission("Sales Invoice", "read", throw=True)
 	return {
 		"can_edit_price": _user_can_edit_pos_price(),
 		"user": frappe.session.user,
@@ -311,6 +312,7 @@ def get_retail_pos_session():
 
 @frappe.whitelist()
 def get_retail_catalog(category: str | None = None, search: str | None = None):
+	frappe.has_permission("Sales Invoice", "read", throw=True)
 	company, _branch = resolve_retail_pos_company_branch()
 	visible_types = _pos_visible_product_types()
 	filters: dict[str, Any] = {"disabled": 0, "company": company
@@ -367,6 +369,7 @@ def get_retail_catalog(category: str | None = None, search: str | None = None):
 
 @frappe.whitelist()
 def get_open_retail_pos_invoices():
+	frappe.has_permission("Sales Invoice", "read", throw=True)
 	company, _branch = resolve_retail_pos_company_branch()
 	return frappe.get_all(
 		"Sales Invoice",
@@ -379,6 +382,7 @@ def get_open_retail_pos_invoices():
 
 @frappe.whitelist()
 def create_retail_pos_invoice(customer: str | None = None):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	company, branch = resolve_retail_pos_company_branch()
 	profile = resolve_pos_profile(company, branch)
 	inv = frappe.new_doc("Sales Invoice")
@@ -407,6 +411,7 @@ def create_retail_pos_invoice(customer: str | None = None):
 
 @frappe.whitelist()
 def get_retail_pos_invoice_detail(invoice_name: str):
+	frappe.has_permission("Sales Invoice", "read", throw=True)
 	if not frappe.db.exists("Sales Invoice", invoice_name):
 		frappe.throw(_("Invoice not found."))
 	return _serialize_invoice(invoice_name)
@@ -414,6 +419,7 @@ def get_retail_pos_invoice_detail(invoice_name: str):
 
 @frappe.whitelist()
 def add_item_to_retail_pos(invoice_name: str, item_code: str, qty: float | int = 1, rate: float | int | None = None):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	invoice = frappe.get_doc("Sales Invoice", invoice_name)
 	if invoice.docstatus != 0:
 		frappe.throw(_("Invoice is already submitted."))
@@ -466,6 +472,7 @@ def add_item_to_retail_pos(invoice_name: str, item_code: str, qty: float | int =
 
 @frappe.whitelist()
 def update_retail_pos_line_rate(invoice_name: str, row_name: str, rate: float | int):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	if not _user_can_edit_pos_price():
 		frappe.throw(_("You are not allowed to change item price."), frappe.PermissionError)
 	invoice = frappe.get_doc("Sales Invoice", invoice_name)
@@ -487,6 +494,7 @@ def update_retail_pos_line_rate(invoice_name: str, row_name: str, rate: float | 
 
 @frappe.whitelist()
 def remove_item_from_retail_pos(invoice_name: str, row_name: str):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	invoice = frappe.get_doc("Sales Invoice", invoice_name)
 	if invoice.docstatus != 0:
 		frappe.throw(_("Invoice is already submitted."))
@@ -498,12 +506,14 @@ def remove_item_from_retail_pos(invoice_name: str, row_name: str):
 
 @frappe.whitelist()
 def apply_retail_pos_discount(invoice_name: str, discount_amount: float | int = 0):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	frappe.cache().set_value(_pos_discount_key(invoice_name), flt(discount_amount))
 	return _serialize_invoice(invoice_name)
 
 
 @frappe.whitelist()
 def set_retail_pos_customer(invoice_name: str, customer: str):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	invoice = frappe.get_doc("Sales Invoice", invoice_name)
 	if invoice.docstatus != 0:
 		frappe.throw(_("Invoice is already submitted."))
@@ -515,6 +525,7 @@ def set_retail_pos_customer(invoice_name: str, customer: str):
 
 @frappe.whitelist()
 def complete_retail_pos_sale(invoice_name: str):
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	invoice = frappe.get_doc("Sales Invoice", invoice_name)
 	if invoice.docstatus != 0:
 		frappe.throw(_("Invoice is already submitted."))
@@ -558,6 +569,7 @@ def complete_retail_pos_sale(invoice_name: str):
 
 @frappe.whitelist()
 def get_retail_receipt_html(invoice_name: str):
+	frappe.has_permission("Sales Invoice", "read", throw=True)
 	invoice = frappe.get_doc("Sales Invoice", invoice_name)
 	company_ctx = _company_receipt_context(invoice.company)
 	address_line = _branch_address_line(invoice.branch) or company_ctx["address"]
@@ -600,6 +612,7 @@ def get_retail_receipt_html(invoice_name: str):
 @frappe.whitelist()
 def sync_retail_pos_item_visibility(company: str | None = None):
 	"""Enable real items for Retail POS and hide demo/simulation rows for a company."""
+	frappe.has_permission("Sales Invoice", "write", throw=True)
 	if not _item_has_show_in_retail_pos_field():
 		frappe.throw(_("Item field Show in Retail POS is not installed. Run migrate on omnexa_core."))
 	company = company or resolve_retail_pos_company_branch()[0]

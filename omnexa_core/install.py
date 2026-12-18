@@ -2533,6 +2533,7 @@ def export_bench_app_git_heads():
 @frappe.whitelist()
 def debug_workspace_payload(workspace_name="Trading"):
 	"""Diagnostics: inspect workspace payload as served by Desk API."""
+	frappe.has_permission("Workspace", "read", throw=True)
 	from frappe.desk.desktop import get_desktop_page
 
 	ws = frappe.get_doc("Workspace", workspace_name)
@@ -2649,6 +2650,7 @@ def force_repair_workspace_charts():
 @frappe.whitelist()
 def force_seed_workspace_charts(workspace_name="Fixed Assets", limit=4):
 	"""Seed charts for one workspace when chart blocks/rows are missing."""
+	frappe.has_permission("Workspace", "write", throw=True)
 	limit = max(1, min(cint(limit), 8))
 	if not frappe.db.exists("Workspace", workspace_name):
 		return {"workspace": workspace_name, "seeded": 0, "reason": "workspace_not_found"

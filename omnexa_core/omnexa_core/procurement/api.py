@@ -51,6 +51,7 @@ def get_best_quotations_for_purchase_request(purchase_request: str):
 
 	Returns a list of rows with: item/item_code/qty, supplier, quotation, effective_rate, rate, discount_percentage, currency.
 	"""
+	frappe.has_permission("Purchase Request", "read", throw=True)
 	if not purchase_request:
 		return []
 	if not frappe.db.exists("Purchase Request", purchase_request):

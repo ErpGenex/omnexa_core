@@ -262,6 +262,7 @@ def cancel_demo_execution(log_name):
     Returns:
         Result dictionary
     """
+    frappe.has_permission("Demo Execution Log", "write", throw=True)
     try:
         log = frappe.get_doc("Demo Execution Log", log_name)
         
@@ -291,6 +292,7 @@ def rollback_demo_execution(log_name):
     Returns:
         Result dictionary
     """
+    frappe.has_permission("Demo Execution Log", "write", throw=True)
     try:
         log = frappe.get_doc("Demo Execution Log", log_name)
         

@@ -133,6 +133,8 @@ def _dynamic_code_name_title(doctype, docname):
 @frappe.whitelist()
 def get_link_title(doctype, docname):
 	"""Global link-title policy: show code+name where available."""
+	if not frappe.has_permission(doctype, "read", docname):
+		return docname
 	if not doctype or not docname:
 		return docname
 	if not _link_title_style_enabled():

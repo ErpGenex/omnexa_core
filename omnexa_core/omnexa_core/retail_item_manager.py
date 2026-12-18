@@ -142,6 +142,7 @@ def get_retail_items_for_manager(product_type: str | None = None, search: str | 
 
 @frappe.whitelist()
 def get_retail_item_detail(name: str):
+	frappe.has_permission("Item", "read", throw=True)
 	if not frappe.db.exists("Item", name):
 		frappe.throw(_("Item not found."))
 	doc = frappe.get_doc("Item", name)
