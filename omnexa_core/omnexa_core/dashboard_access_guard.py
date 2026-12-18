@@ -50,13 +50,12 @@ def before_request() -> None:
 	if has_global_dashboard_access():
 		return
 
-	frappe.local.flags.ignore_permissions = False
-	frappe.respond_as_web_page(
-		_("Access Denied"),
+	frappe.throw(
 		_(
 			"The General Manager dashboard requires the explicit "
 			"'Global Dashboard Access' permission. Please request access "
 			"from your system administrator."
 		),
-		http_status_code=403,
+		title=_("Access Denied"),
+		exc=frappe.PermissionError,
 	)
