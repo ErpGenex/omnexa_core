@@ -183,6 +183,7 @@ def save_retail_item(data: str | dict):
 
 @frappe.whitelist()
 def toggle_retail_item_active(name: str, disabled: int = 0):
+	frappe.has_permission("Item", "write", throw=True)
 	doc = frappe.get_doc("Item", name)
 	doc.disabled = cint(disabled)
 	doc.flags.ignore_permissions = True
