@@ -402,7 +402,17 @@ def _marketplace_license_settings() -> dict[str, str]:
 	if pem and "BEGIN PUBLIC KEY" in pem:
 		out["license_public_key_pem"] = pem
 	try:
-		bypass = (doc.get_password("developer_bypass_code") or "").strip()
+		from frappe.utils.password import get_decrypted_password
+
+		bypass = (
+			get_decrypted_password(
+				"Omnexa Marketplace Settings",
+				"Omnexa Marketplace Settings",
+				"developer_bypass_code",
+				raise_exception=False,
+			)
+			or ""
+		).strip()
 	except Exception:
 		bypass = (doc.get("developer_bypass_code") or "").strip()
 	if bypass:

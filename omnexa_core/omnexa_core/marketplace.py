@@ -483,8 +483,14 @@ def _github_auth_token() -> str:
 			return str(val).strip()
 	if frappe.db.exists("DocType", "Omnexa Marketplace Settings"):
 		try:
-			doc = frappe.get_single("Omnexa Marketplace Settings")
-			pw = doc.get_password("github_personal_access_token")
+			from frappe.utils.password import get_decrypted_password
+
+			pw = get_decrypted_password(
+				"Omnexa Marketplace Settings",
+				"Omnexa Marketplace Settings",
+				"github_personal_access_token",
+				raise_exception=False,
+			)
 			if pw and str(pw).strip():
 				return str(pw).strip()
 		except Exception:
