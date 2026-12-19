@@ -23,12 +23,21 @@ def _is_public_workspace(ws) -> bool:
 	return cint(ws.public) == 1 and not (getattr(ws, "for_user", None) or "").strip()
 
 
+def _comparable_state(doc) -> dict:
+	"""Field-value snapshot for change detection (ignores surrogate/volatile keys)."""
+	from omnexa_core.omnexa_core.workspace_control_tower import _comparable_workspace_state
+
+	return _comparable_workspace_state(doc)
+
+
 def _ensure_onboarding_step(name: str, fields: dict[str, Any]) -> None:
 	if frappe.db.exists("Onboarding Step", name):
 		doc = frappe.get_doc("Onboarding Step", name)
+		before = _comparable_state(doc)
 		for k, v in fields.items():
 			setattr(doc, k, v)
-		doc.save(ignore_permissions=True)
+		if _comparable_state(doc) != before:
+			doc.save(ignore_permissions=True)
 	else:
 		doc = frappe.get_doc({"doctype": "Onboarding Step", "name": name, **fields})
 		doc.insert(ignore_permissions=True)
@@ -197,9 +206,11 @@ def _upsert_module_onboarding(ws, specs: list[dict[str, Any]]) -> str:
 	mo_name = onboarding_name_for(ws.label)
 	if frappe.db.exists("Module Onboarding", mo_name):
 		mo = frappe.get_doc("Module Onboarding", mo_name)
+		baseline = _comparable_state(mo)
 	else:
 		mo = frappe.new_doc("Module Onboarding")
 		mo.name = mo_name
+		baseline = None
 
 	mo.module = ws.module
 	# Sidebar already shows branding; onboarding title mirrors the workspace (no EG / duplicate prefix).
@@ -218,6 +229,8 @@ def _upsert_module_onboarding(ws, specs: list[dict[str, Any]]) -> str:
 		mo.append("allow_roles", {"role": role
 	})
 
+	if baseline is not None and _comparable_state(mo) == baseline:
+		return mo_name
 	_save_module_onboarding(mo)
 	return mo_name
 
