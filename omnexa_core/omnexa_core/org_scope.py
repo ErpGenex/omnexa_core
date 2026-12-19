@@ -92,6 +92,12 @@ _SCOPE_EXEMPT_DOCTYPES = {
 	"Audit Alert", "Audit Balance Snapshot", "Audit Engagement",
 	"Audit Evidence", "Audit Finding", "Audit Opinion Draft",
 	"ALM Daily Run", "ALM Position Snapshot",
+	# IAM registry/config — global security configuration, not org-scoped data.
+	"IAM Application Registry", "IAM Access Exception", "IAM Access Review",
+	"IAM Access Review Item", "IAM Approval Policy", "IAM Field Policy",
+	"IAM Security Event",
+	# Unified portal engine config (Portal Studio).
+	"Portal", "Portal Access", "Portal Version",
 }
 
 
