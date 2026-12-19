@@ -247,3 +247,30 @@ def dashboard_data(username=None):
 	from omnexa_core.omnexa_core.access_mgmt.dashboard_engine import dashboard_for_user
 
 	return dashboard_for_user(user)
+
+
+# ------------------------------------------------- dashboard grant UP-8
+
+
+@frappe.whitelist(methods=["POST"])
+def set_dashboard_access(username, enabled=0):
+	"""Grant/revoke ``global_dashboard_access`` — the explicit flag required
+	for ``/app/dashboard`` (General Manager dashboard). Access-Manager gated;
+	never implied by role."""
+	_require_access_manager()
+	if not frappe.db.exists("User", username):
+		frappe.throw(_("User {0} not found.").format(username), frappe.DoesNotExistError)
+	frappe.db.set_value("User", username, "global_dashboard_access", 1 if cint(enabled) else 0)
+	return {"user": username, "global_dashboard_access": cint(enabled)}
+
+
+@frappe.whitelist()
+def get_dashboard_access(username):
+	"""Current ``global_dashboard_access`` flag for a user."""
+	_require_access_manager()
+	return {
+		"user": username,
+		"global_dashboard_access": cint(
+			frappe.db.get_value("User", username, "global_dashboard_access") or 0
+		),
+	}
