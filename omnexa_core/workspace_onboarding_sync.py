@@ -25,9 +25,9 @@ def _is_public_workspace(ws) -> bool:
 
 def _comparable_state(doc) -> dict:
 	"""Field-value snapshot for change detection (ignores surrogate/volatile keys)."""
-	from omnexa_core.omnexa_core.workspace_control_tower import _comparable_workspace_state
+	from omnexa_core.omnexa_core.utils.doc_state import comparable_doc_state
 
-	return _comparable_workspace_state(doc)
+	return comparable_doc_state(doc)
 
 
 def _ensure_onboarding_step(name: str, fields: dict[str, Any]) -> None:

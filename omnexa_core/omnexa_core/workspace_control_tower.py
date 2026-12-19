@@ -23,6 +23,7 @@ from omnexa_core.omnexa_core.workspace_desk_layouts import (
 	resolve_desk_sections_for_workspace_doc,
 )
 from omnexa_core.workspace_onboarding_sync import onboarding_name_for
+from omnexa_core.omnexa_core.utils.doc_state import comparable_doc_state as _comparable_workspace_state
 from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
 
 from omnexa_core.omnexa_core.app_uninstall_groups import get_group_apps
@@ -3556,44 +3557,6 @@ def sync_workspace_for_app(app_name: str) -> None:
 			frappe.db.get_value("Workspace", ws_label, "parent_page"), parent_token
 		):
 			frappe.db.set_value("Workspace", ws_label, "parent_page", parent_token, update_modified=False)
-
-
-_COMPARE_DROP_KEYS = {"creation", "modified", "modified_by", "owner", "idx"}
-
-
-def _comparable_workspace_state(doc) -> dict:
-	"""Doc state with volatile/surrogate keys stripped, for change detection.
-
-	Child rows are rebuilt from scratch on every sync (new ``name`` hashes),
-	so raw ``as_dict()`` never compares equal. Comparing field values only —
-	order via list position — keeps the check honest: identical business
-	content means the DB write (and JSON re-export) can be skipped safely.
-	"""
-	data = doc.as_dict()
-	for key in list(data):
-		if key.startswith("__"):
-			data.pop(key, None)
-	# ``content`` is a JSON string; escaping differences (\u2014 vs —) must not
-	# count as changes. Compare the parsed structure instead.
-	_content = data.get("content")
-	if isinstance(_content, str) and _content.strip().startswith(("[", "{")):
-		try:
-			import json as _json
-
-			data["content"] = _json.loads(_content)
-		except Exception:
-			pass
-	for df in doc.meta.get_table_fields():
-		rows = data.get(df.fieldname)
-		if not isinstance(rows, list):
-			continue
-		for row in rows:
-			if isinstance(row, dict):
-				row.pop("name", None)
-				for k in list(row):
-					if k.startswith("__") or k in _COMPARE_DROP_KEYS:
-						row.pop(k, None)
-	return data
 
 
 def _save_workspace_with_control_tower(
