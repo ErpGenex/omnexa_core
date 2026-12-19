@@ -16,8 +16,50 @@ import frappe
 from omnexa_core.omnexa_core.utils.safe_workspace_save import save_workspace
 
 
+def _prune_invalid_child_links(ws) -> None:
+	"""Clear Link-field values on Workspace child rows whose target document
+	does not exist on this site.
+
+	Subset installs (not all vertical apps present) leave child rows pointing
+	at DocTypes/Roles/Pages from uninstalled apps; Frappe link validation then
+	rejects the whole Workspace save. Non-required link fields are cleared;
+	required ones cause the row to be removed.
+	"""
+	for df in ws.meta.get_table_fields():
+		try:
+			child_meta = frappe.get_meta(df.options)
+		except Exception:
+			continue
+		for cdf in child_meta.fields:
+			if cdf.fieldtype != "Link" or not cdf.options:
+				continue
+			target = cdf.options
+			try:
+				frappe.get_meta(target)
+			except Exception:
+				continue  # cannot validate links to unknown doctypes
+			for row in list(ws.get(df.fieldname) or []):
+				val = row.get(cdf.fieldname)
+				if not val:
+					continue
+				try:
+					missing = not frappe.db.exists(target, val)
+				except Exception:
+					missing = False
+				if not missing:
+					continue
+				if cdf.reqd:
+					ws.remove(row)
+				else:
+					try:
+						setattr(row, cdf.fieldname, None)
+					except Exception:
+						row[cdf.fieldname] = None
+
+
 def prune_workspace_stale_links(ws) -> None:
 	"""Remove invalid links from a Workspace document before ``save``."""
+	_prune_invalid_child_links(ws)
 	for row in list(ws.get("number_cards") or []):
 		name = getattr(row, "number_card_name", None) or (row or {}).get("number_card_name")
 		if name and not frappe.db.exists("Number Card", name):
