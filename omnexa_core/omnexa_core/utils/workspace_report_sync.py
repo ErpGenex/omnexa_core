@@ -56,7 +56,7 @@ def append_module_reports(
 			"is_query_report": 1
 	}
 		ref = frappe.db.get_value("Report", name, "ref_doctype")
-		if ref:
+		if ref and frappe.db.exists("DocType", ref):
 			row["report_ref_doctype"] = ref
 		ws.append("links", row)
 		stats["added"] += 1

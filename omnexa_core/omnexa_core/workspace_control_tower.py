@@ -2248,7 +2248,7 @@ def _merge_link_sections(ws, sections: list[tuple[str, list[tuple[str, str, str,
 					if fourth and frappe.db.exists("DocType", fourth)
 					else frappe.db.get_value("Report", link_to, "ref_doctype")
 				)
-				if ref:
+				if ref and frappe.db.exists("DocType", ref):
 					row["report_ref_doctype"] = ref
 			ws.append("links", row)
 
@@ -2704,7 +2704,7 @@ def _apply_desk_link_sections(ws, sections: list[tuple[str, list[tuple[str, str,
 					if ref_doc and frappe.db.exists("DocType", ref_doc)
 					else frappe.db.get_value("Report", link_to, "ref_doctype")
 				)
-				if ref_for:
+				if ref_for and frappe.db.exists("DocType", ref_for):
 					row["report_ref_doctype"] = ref_for
 			if link_type == "Report":
 				rt = frappe.db.get_value("Report", link_to, "report_type")
@@ -2920,7 +2920,7 @@ def _merge_packaged_workspace_shortcuts(ws, pdata: dict[str, Any]) -> None:
 			if rt in ("Query Report", "Script Report", "Custom Report"):
 				row["is_query_report"] = 1
 			ref = frappe.db.get_value("Report", lto, "ref_doctype")
-			if ref:
+			if ref and frappe.db.exists("DocType", ref):
 				row["report_ref_doctype"] = ref
 		if not (row.get("icon") or "").strip():
 			row["icon"] = _workspace_shortcut_es_icon(st, row.get("link_to"))
@@ -3239,7 +3239,7 @@ def _apply_kpi_to_workspace(ws, spec: dict[str, Any], prefix: str) -> None:
 			row["doc_view"] = "List"
 		if ltype == "Report":
 			rt_ref = frappe.db.get_value("Report", lto, "ref_doctype")
-			if rt_ref:
+			if rt_ref and frappe.db.exists("DocType", rt_ref):
 				row["report_ref_doctype"] = rt_ref
 		shortcut_rows.append(row)
 

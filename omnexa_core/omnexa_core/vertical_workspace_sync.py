@@ -25,7 +25,10 @@ def _link_exists(link_type: str, link_to: str) -> bool:
 			and not frappe.db.get_value("DocType", link_to, "istable")
 		)
 	if link_type == "Report":
-		return bool(frappe.db.exists("Report", link_to))
+		if not frappe.db.exists("Report", link_to):
+			return False
+		ref_doctype = frappe.db.get_value("Report", link_to, "ref_doctype")
+		return not ref_doctype or bool(frappe.db.exists("DocType", ref_doctype))
 	if link_type == "Page":
 		return bool(frappe.db.exists("Page", link_to))
 	return False
