@@ -92,8 +92,9 @@ def _enforce_roles(workspace_name: str, desired_roles: list[str]) -> bool:
 			filters={"parent": workspace_name, "parenttype": "Workspace"},
 			fields=["role"],
 		)
+		if r.role
 	)
-	desired = sorted(desired_roles or [])
+	desired = sorted(r for r in (desired_roles or []) if r)
 	if current == desired:
 		return False
 	frappe.db.delete("Has Role", {"parent": workspace_name, "parenttype": "Workspace"})

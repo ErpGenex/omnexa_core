@@ -44,6 +44,8 @@ def _report_rb_json(columns: list[tuple[str, str]]) -> str:
 def _upsert_report(*, module: str, name: str, ref_doctype: str, columns: list[tuple[str, str]]) -> None:
 	if frappe.db.exists("Report", name):
 		return
+	if not frappe.db.exists("DocType", ref_doctype) or not frappe.db.exists("Module Def", module):
+		return
 	frappe.get_doc(
 		{
 			"doctype": "Report",
