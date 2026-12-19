@@ -153,6 +153,13 @@ def _delete_docs(doctype: str, names: list[str], stats: dict) -> None:
 			frappe.delete_doc(doctype, name, force=True, ignore_permissions=True)
 			stats[doctype] = stats.get(doctype, 0) + 1
 		except Exception as exc:  # noqa: BLE001 - cleanup must never break uninstall
+			if doctype == "Report":
+				try:
+					frappe.db.delete("Report", name)
+					stats[doctype] = stats.get(doctype, 0) + 1
+					continue
+				except Exception:
+					pass
 			frappe.log_error(f"orphan cleanup: delete {doctype} {name}: {exc}")
 
 
