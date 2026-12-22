@@ -206,7 +206,7 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 }
 
 /* If a section has a Table, keep section body block to avoid grid squeezing. */
-.layout-main-section .omnexa-form-optimized .form-section.omnexa-has-table-section .section-body {
+.layout-main-section .omnexa-form-optimized .form-section.omnexa-has-table-section:not(.sis-collapsed) .section-body {
 	display: block !important;
 }
 
@@ -214,8 +214,8 @@ Keep existing color palette untouched; only depth and hover elevation are added.
    own tab/flatten layout — forcing block here squeezes every table section
    (items, charges, payment terms) into a single grid cell. Let the skin's
    display:contents flattening win instead. */
-.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .form-section.omnexa-has-table-section .section-body,
-.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .sis-always .form-section.omnexa-has-table-section .section-body {
+.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .form-section.omnexa-has-table-section:not(.sis-collapsed) .section-body,
+.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .sis-always .form-section.omnexa-has-table-section:not(.sis-collapsed) .section-body {
 	display: contents !important;
 }
 
