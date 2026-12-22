@@ -971,3 +971,53 @@ body[dir="rtl"] .layout-main-section {
 	height: 24px;
 	white-space: nowrap;
 }
+
+/* =====================================================================
+ * Wide-viewport desk layout — reclaim horizontal space
+ *
+ * Root cause: Bootstrap `.container.page-body` caps desk content at the
+ * `xl` breakpoint (1290px) and centers it, leaving ~600px unused on
+ * 1920px screens. The form side rail (.layout-side-section, Connections)
+ * then takes another 16.67% inside that capped box, squeezing fields.
+ *
+ * Fix (desk pages only, project CSS — frappe core untouched):
+ *  1. Let `.page-body` use the available width like Frappe's built-in
+ *     `body.full-width` mode, but always on for ERPGenex desk.
+ *  2. Add a wide-viewport column step so the 3/4-col field grids keep a
+ *     sane cell width instead of stretching cells past readability.
+ * ===================================================================== */
+
+@media screen and (min-width: 768px) {
+	.page-container .page-body.container {
+		max-width: 100%;
+	}
+}
+
+/* Wide screens: add one more grid column so cells stay compact
+   (~300-380px) instead of ~500px stretched inputs. */
+@media screen and (min-width: 1400px) {
+	.layout-main-section .omnexa-form-optimized .section-body,
+	.layout-main-section .omnexa-form-optimized.omnexa-layout-dense .section-body {
+		grid-template-columns: repeat(4, minmax(200px, 1fr));
+	}
+	.layout-main-section .omnexa-form-optimized.omnexa-layout-complex .section-body {
+		grid-template-columns: repeat(5, minmax(170px, 1fr));
+	}
+	/* duo/compact sections keep their intentional 2-up pairing */
+	.layout-main-section .omnexa-form-optimized .form-section.omnexa-section-compact .section-body {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	/* newspaper columns: narrower min so more columns fit the wider page */
+	.layout-main-section .omnexa-form-optimized .omnexa-multicol {
+		column-width: 420px;
+	}
+}
+
+/* The form side rail (Connections/assignments) stays proportional but
+   never starves the form: cap it once the page is very wide. */
+@media screen and (min-width: 1600px) {
+	.layout-main .layout-side-section {
+		flex: 0 0 240px;
+		max-width: 240px;
+	}
+}
