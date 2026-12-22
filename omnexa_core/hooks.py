@@ -41,7 +41,7 @@ from omnexa_core.omnexa_core.doctype_event_registry import build_global_doc_even
 app_include_css = [
 	"/assets/omnexa_core/css/egx_desk_design_system.css?v=20261206",
 	"/assets/omnexa_core/css/portal_theme.css?v=20261206",
-	"/assets/omnexa_core/css/omnexa_core.css?v=20261222a",
+	"/assets/omnexa_core/css/omnexa_core.css?v=20261222b",
 	"/assets/omnexa_core/css/workspace_help_panel.css?v=20261206",
 	"/assets/omnexa_core/css/classic_form_tabs.css?v=20261206",
 	"/assets/omnexa_core/css/desk_context_switcher.css?v=20261215a",

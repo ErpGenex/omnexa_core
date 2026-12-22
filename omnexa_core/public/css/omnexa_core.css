@@ -210,6 +210,15 @@ Keep existing color palette untouched; only depth and hover elevation are added.
 	display: block !important;
 }
 
+/* Exception: studio-skinned forms (.sis-skinned, e.g. Sales Invoice) run their
+   own tab/flatten layout — forcing block here squeezes every table section
+   (items, charges, payment terms) into a single grid cell. Let the skin's
+   display:contents flattening win instead. */
+.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .form-section.omnexa-has-table-section .section-body,
+.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .sis-always .form-section.omnexa-has-table-section .section-body {
+	display: contents !important;
+}
+
 .layout-main-section .omnexa-form-optimized .form-section.omnexa-has-table-section .frappe-control[data-fieldtype="Table"] {
 	display: block !important;
 	width: 100% !important;
