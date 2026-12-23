@@ -143,6 +143,16 @@ def canonical_activity(raw: str | None) -> str:
 	key = _normalize_key(raw)
 	if not key:
 		return "general"
+	# An existing Activity record always wins — dynamic/custom activities
+	# (SIM-A1, COF-MFG, …) must never collapse into the "general" fallback.
+	# ``get_value`` returns the stored name, so case variants resolve too.
+	if raw:
+		try:
+			actual = frappe.db.get_value("Activity", raw, "name")
+			if actual:
+				return actual
+		except Exception:
+			pass
 	# exact canonical match first (covers snake_case DB names directly)
 	for name in CANONICAL_ACTIVITIES:
 		if _normalize_key(name) == key and frappe.db.exists("Activity", name):
