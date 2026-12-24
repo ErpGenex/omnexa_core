@@ -57,6 +57,7 @@ app_include_css = [
 	"/assets/omnexa_core/css/workspace_kpi_charts_panel.css?v=20261215b",
 ]
 app_include_js = [
+	"/assets/omnexa_core/js/csrf_token_guard.js?v=20261224a",
 	"/assets/omnexa_core/js/route_aliases.js?v=20261209b",
 	"/assets/omnexa_core/js/frappe_ready_shim.js?v=20261206",
 	"/assets/omnexa_core/js/egx_desk_page_boot.js?v=20261206",
