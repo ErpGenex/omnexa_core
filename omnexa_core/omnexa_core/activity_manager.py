@@ -315,6 +315,7 @@ _ACTIVITY_GL_SET = (
 	("EXP", "Expense", "Operating Expense"),
 	("INT-AR", "Asset", "Due from Other Activities"),
 	("INT-AP", "Liability", "Due to Other Activities"),
+	("BANK", "Asset", "Bank / Cash"),
 )
 
 
