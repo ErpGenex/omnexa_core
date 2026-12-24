@@ -147,8 +147,9 @@ def _selected_desk_activity(user: str | None = None) -> str | None:
 	"""
 	try:
 		from omnexa_core.omnexa_core.session_context import get_view_context
+		from omnexa_core.omnexa_core.user_context import _coerce_activity_scalar
 
-		return (get_view_context(user).get("selected_activity") or "").strip() or None
+		return _coerce_activity_scalar(get_view_context(user).get("selected_activity")) or None
 	except Exception:
 		return None
 

@@ -44,6 +44,22 @@
 		});
 	}
 
+	function coerce_activity_scalar(value) {
+		if (value === null || value === undefined) return "";
+		if (typeof value === "string") return value.trim();
+		if (typeof value === "object") {
+			for (const key of ["activity", "selected_activity", "name", "value"]) {
+				const inner = value[key];
+				if (typeof inner === "string" && inner.trim()) return inner.trim();
+			}
+			if (value.message && typeof value.message === "object") {
+				return coerce_activity_scalar(value.message);
+			}
+			return "";
+		}
+		return String(value).trim();
+	}
+
 	function resolve_scope_values(defaults) {
 		const scope = frappe.omnexa_core?.view_scope?.get?.() || {};
 		return {
@@ -51,7 +67,7 @@
 			branch:
 				defaults?.branch ||
 				(scope.view_all_branches ? defaults?.branch || "" : scope.branch || defaults?.branch || ""),
-			activity: scope.activity || "",
+			activity: coerce_activity_scalar(scope.activity),
 			view_all_branches: Boolean(scope.view_all_branches),
 		};
 	}
@@ -92,6 +108,7 @@
 		}
 		if (
 			values?.activity &&
+			typeof values.activity === "string" &&
 			frm.fields_dict.activity &&
 			frm.doc.activity !== values.activity
 		) {

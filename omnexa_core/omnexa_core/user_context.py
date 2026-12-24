@@ -187,17 +187,62 @@ def _is_system_activity(name: str | None) -> bool:
 		return False
 
 
+def _coerce_activity_scalar(value) -> str:
+	"""Normalize an activity value to a plain string.
+
+	Client scope code has occasionally shipped the whole call payload
+	(e.g. ``{"message": {"activity": "SIM-A4"}}``) into the ``activity``
+	field; a non-string here breaks Link validation with a SQL error.
+	"""
+	if value is None:
+		return ""
+	if isinstance(value, str):
+		return value.strip()
+	if isinstance(value, dict):
+		for key in ("activity", "selected_activity", "name", "value"):
+			inner = value.get(key)
+			if isinstance(inner, str) and inner.strip():
+				return inner.strip()
+		msg = value.get("message")
+		if isinstance(msg, dict):
+			return _coerce_activity_scalar(msg)
+		return ""
+	return str(value).strip()
+
+
+def _sanitize_doc_activity(doc) -> None:
+	"""Force ``doc.activity`` to a scalar string before validation runs."""
+	try:
+		if not getattr(doc, "meta", None) or not doc.meta.has_field("activity"):
+			return
+		current = doc.get("activity")
+		if current is None or isinstance(current, str):
+			return
+		coerced = _coerce_activity_scalar(current)
+		doc.activity = coerced
+		if coerced != current:
+			frappe.log_error(
+				f"Coerced non-scalar activity on {getattr(doc, 'doctype', '?')} "
+				f"{getattr(doc, 'name', '?')}: {current!r} -> {coerced!r}",
+				"activity scalar coercion",
+			)
+	except Exception:
+		pass
+
+
 def _apply_activity_default(doc, ctx: dict | None = None, navbar_fallback: bool = True) -> None:
 	"""Auto-fill ``activity``: linked project/party masters first, then the
 	activity selected in the top-bar (navbar) scope filter."""
 	try:
+		_sanitize_doc_activity(doc)
 		if not doc.meta.has_field("activity"):
 			return
 		if (doc.get("activity") or "").strip():
 			return
 		act = _resolve_activity_from_links(doc)
 		if not act and navbar_fallback and ctx:
-			act = (ctx.get("selected_activity") or ctx.get("activity") or "").strip() or None
+			act = (_coerce_activity_scalar(ctx.get("selected_activity"))
+				   or _coerce_activity_scalar(ctx.get("activity"))) or None
 		if act:
 			from omnexa_core.omnexa_core.activity_catalog import canonical_activity
 
@@ -327,6 +372,7 @@ def pin_org_dimensions_from_context(doc, method=None):
 			return
 	except Exception:
 		return
+	_sanitize_doc_activity(doc)
 	if not _is_interactive_form_save():
 		return
 	try:
@@ -335,10 +381,10 @@ def pin_org_dimensions_from_context(doc, method=None):
 	except Exception:
 		return
 
-	company = (ctx.get("company") or "").strip()
-	branch = (ctx.get("branch") or "").strip()
+	company = _coerce_activity_scalar(ctx.get("company"))
+	branch = _coerce_activity_scalar(ctx.get("branch"))
 	view_all = bool(ctx.get("view_all_branches"))
-	activity = (ctx.get("selected_activity") or "").strip()
+	activity = _coerce_activity_scalar(ctx.get("selected_activity"))
 	if activity:
 		from omnexa_core.omnexa_core.activity_catalog import canonical_activity
 
